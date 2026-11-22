@@ -3,7 +3,7 @@ library(jsonlite)
 library(dplyr)
 library(ggplot2)
 
-query <- '("China" OR "Chinese") Bolivia'
+query <- '("Cerimedo" OR "fernando cerimedo") Bolivia'
 
 #Operators
 #"..."	Searches for an exact phrase	"strategic partnership"
@@ -47,3 +47,5 @@ gdelt_data <- fromJSON(
 )
 
 articles <- as_tibble(gdelt_data$articles)
+
+View(articles)
