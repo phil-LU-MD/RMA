@@ -1,0 +1,5 @@
+.Rproj.user
+.Rhistory
+.RData
+# Service account key — never commit
+helical-sled-345619-d374e4163e7a.json
