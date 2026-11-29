@@ -641,9 +641,11 @@ ggsave(file.path("export", "mercosur_china_eu_usa_2025.png"), p_mercosur,
 # pushed down only as far as needed, so full category names never collide.
 plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
                               type = c("goods", "services"), refresh = FALSE,
-                              title = NULL) {
+                              title = NULL, detail_n = 3, detail_min = 0.08) {
   iso <- toupper(iso); partner <- toupper(partner); type <- match.arg(type)
   level <- if (type == "goods") 2 else 1
+  # HS4 lines, collected alongside the chapters and used for the in-band detail text
+  subs <- tibble()
 
   get_items <- function(flow) {
     raw <- get_commodity_trade(iso, partner, year, flow, type, refresh)
@@ -655,6 +657,13 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
       summarise(value = sum(primary_value, na.rm = TRUE), .by = c(cmd_code, cmd_desc)) |>
       filter(value > 0) |>
       arrange(desc(value))
+    if (type == "goods") {
+      subs <<- bind_rows(subs, raw |>
+        filter(!is.na(primary_value), aggr_level == level + 2) |>
+        summarise(value = sum(primary_value, na.rm = TRUE), .by = c(cmd_code, cmd_desc)) |>
+        filter(value > 0) |>
+        mutate(dir = if (flow == "Export") "ex" else "im"))
+    }
     if (nrow(items) > n) {
       items <- bind_rows(
         items[seq_len(n), ],
@@ -780,6 +789,43 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
                         5.0)) |>
     arrange(yc)
 
+  # Top HS4 subheadings of each chapter, listed under the chapter label where the band is tall
+  # enough to hold them: one line each, biggest first, the code kept so truncated names stay traceable.
+  # The text is sized to fit the band, and dropped rather than shrunk below reading size.
+  if (nrow(subs) > 0) {
+    sub_txt <- subs |>
+      mutate(chapter = substr(cmd_code, 1, 2)) |>
+      mutate(ch_total = sum(value), .by = c(dir, chapter)) |>
+      slice_max(value, n = detail_n, by = c(dir, chapter), with_ties = FALSE) |>
+      filter(value / ch_total >= 0.05) |>
+      arrange(desc(value)) |>
+      summarise(txt_sub = paste0(cmd_code, "  ", shorten_label(cmd_desc, 40), "  ",
+                                 percent(value / ch_total, accuracy = 1), collapse = "\n"),
+                .by = c(dir, chapter))
+    lab <- lab |>
+      mutate(chapter = substr(cmd_code, 1, 2)) |>
+      left_join(sub_txt, by = c("dir", "chapter")) |>
+      mutate(txt_sub = if_else(inside & value / H >= detail_min, txt_sub, NA_character_))
+  } else {
+    lab <- mutate(lab, txt_sub = NA_character_)
+  }
+
+  # ~0.0042 data units per mm of text (1050px tall panel, y range 1.06)
+  mm_y <- 0.0042
+  lab <- lab |>
+    mutate(
+      frac = value / H,
+      nlines = if_else(is.na(txt_sub), 1, str_count(txt_sub, "\n") + 1),
+      widest = if_else(is.na(txt_sub), 1, map_int(str_split(txt_sub, "\n"), \(s) max(nchar(s)))),
+      sz_sub = pmin(sz * 0.5,
+                    fit_pt / (1.59 * widest),
+                    0.45 * frac / (nlines * mm_y)),
+      sz_sub = if_else(is.na(txt_sub) | sz_sub < 2.6, NA_real_, sz_sub),
+      txt_sub = if_else(is.na(sz_sub), NA_character_, txt_sub),
+      # chapter label above, HS4 block centred below it
+      y_main = if_else(is.na(sz_sub), yc, yc - nlines * mm_y * sz_sub / 2),
+      y_sub = yc + sz * mm_y / 2)
+
   # Hovering a label scales it to the largest label in the chart (size in ggplot mm -> CSS px)
   sz_max <- max(lab$sz)
   hover_css <- sprintf("font-size: %spx; font-weight: bold; cursor: default;",
@@ -841,10 +887,14 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
               linewidth = 0.25) +
     # Main chapters: name and value inside their own band, text scaled to the band
     geom_text_interactive(data = filter(lab, inside),
-              aes(y = yc, label = txt, colour = key, size = sz,
+              aes(y = y_main, label = txt, colour = key, size = sz,
                   data_id = paste0(key, "_in")),
               x = x_in, hjust = 0.5, vjust = 0.5, fontface = "bold",
               hover_css = hover_css) +
+    # Main chapters: their largest HS4 lines, one size down, inside the same band
+    geom_text(data = filter(lab, !is.na(txt_sub)),
+              aes(y = y_sub, label = txt_sub, colour = key, size = sz_sub),
+              x = x_in, hjust = 0.5, vjust = 0.5, fontface = "plain", lineheight = 0.95) +
     # Thin chapters: one layer per hover shift, so each label can move left as far as it needs
     out_layers +
     scale_fill_manual(values = flow_cols, guide = "none") +
