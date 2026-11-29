@@ -469,7 +469,7 @@ plot_partner_heatmap <- function(year = 2025, n = 5, countries = latam) {
         colour = !is.na(share) & share >= 0.35
       ),
       size = 3,
-      hover_css = "font-size: 18px; font-weight: bold; cursor: pointer;"
+      hover_css = "font-size: 18px; font-weight: bold; cursor: default;"
     ) +
     scale_colour_manual(values = c("FALSE" = "#222222", "TRUE" = "white"), guide = "none") +
     scale_x_discrete(position = "top") +
@@ -480,7 +480,7 @@ plot_partner_heatmap <- function(year = 2025, n = 5, countries = latam) {
     labs(
       title = "Who Latin America trades with",
       subtitle = paste0("Share of each country's total trade (exports + imports), ", year),
-      caption = "Source: UN Comtrade. Grey = no data for the year."
+      caption = "Source: UN Comtrade"
     ) +
     bbc_style() +
     theme(
@@ -502,7 +502,7 @@ plot_partner_heatmap <- function(year = 2025, n = 5, countries = latam) {
     ggobj = p,
     width_svg = 12, height_svg = 8.5,
     options = list(
-      opts_hover(css = "cursor: pointer;"),
+      opts_hover(css = "cursor: default;"),
       opts_sizing(rescale = TRUE)
     )
   ) |>
@@ -593,7 +593,7 @@ p_mercosur <- ggplot(bar_data, aes(y = country, x = value / 1e9, fill = partner)
     subtitle = "Pays du Mercosur, 2025. Exportations et importations (hors services)",
     x = "Milliards de dollars US",
     y = NULL,
-    caption = "Source : UN Comtrade"
+    caption = "Source: UN Comtrade"
   ) +
   bbc_style() +
   theme(
@@ -614,3 +614,310 @@ p_mercosur
 dir.create("export", showWarnings = FALSE)
 ggsave(file.path("export", "mercosur_china_eu_usa_2025.png"), p_mercosur,
        width = 640 / 72, height = 480 / 72, dpi = 72)
+
+
+# ---- Sankey: what a country trades with one partner ----
+# plot_trade_sankey(): flow chart of a bilateral relationship in one year:
+#   Left bar   total trade, one thin vertical strip, exports above imports
+#   Flows      pale ribbons run from each direction's block to its HS chapters
+#   Right bar  the chapters, one thin segment each, ordered by size
+# Each chapter gets its own colour, used for its ribbon, its segment and its label, so a
+# flow can be traced end to end; exports are blue, imports salmon, "Other" (the pooled
+# smaller chapters) grey. Chapter labels sit in one column right of the chapter bar, spread
+# down it so they never collide, each tied to its segment by a short comb tick. Values and
+# shares are printed beside every chapter, not just the largest.
+#
+# Arguments
+#   iso      Reporter ISO3 code, e.g. "PER"
+#   partner  Partner ISO3 code or "EU27", e.g. "CHN", "USA"
+#   year     Year to report (default 2025)
+#   n        Main categories kept per flow; the rest are pooled into "Other" (default 12)
+#   type     "goods" (default, HS 2-digit chapters) or "services" (EBOPS top level)
+#   refresh  TRUE forces a new download instead of using the cache in import/
+#   title    Optional title override; the default is "<country>'s trade with <partner>, $bn, <year>"
+#
+# Values come from get_commodity_trade(), so the usual cache in import/ applies.
+# The labels in column 3 are placed one-dimensionally: each starts at its box's height and is
+# pushed down only as far as needed, so full category names never collide.
+plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
+                              type = c("goods", "services"), refresh = FALSE,
+                              title = NULL) {
+  iso <- toupper(iso); partner <- toupper(partner); type <- match.arg(type)
+  level <- if (type == "goods") 2 else 1
+
+  get_items <- function(flow) {
+    raw <- get_commodity_trade(iso, partner, year, flow, type, refresh)
+    if (!"primary_value" %in% names(raw) || nrow(raw) == 0) {
+      stop("No ", type, " data for ", iso, " -> ", partner, " in ", year, " (", flow, ").")
+    }
+    items <- raw |>
+      filter(!is.na(primary_value), aggr_level == level) |>
+      summarise(value = sum(primary_value, na.rm = TRUE), .by = c(cmd_code, cmd_desc)) |>
+      filter(value > 0) |>
+      arrange(desc(value))
+    if (nrow(items) > n) {
+      items <- bind_rows(
+        items[seq_len(n), ],
+        tibble(cmd_code = "OTHER", cmd_desc = "Other", value = sum(items$value[-seq_len(n)]))
+      )
+    }
+    items |> mutate(label = str_wrap(cmd_desc, 95), share = value / sum(value))
+  }
+
+  ex <- get_items("Export"); im <- get_items("Import")
+
+  info <- get_commodity_trade(iso, partner, year, "Export", type)
+  country <- na.omit(info$reporter_desc)[1] |> str_remove(" \\(Plurinational State of\\)")
+  partner_name <- if (partner == "EU27") "the EU" else na.omit(info$partner_desc)[1]
+
+  E <- sum(ex$value); I <- sum(im$value); H <- E + I
+  ex_share <- E / H
+  bh <- 0.006                     # half-width of the two vertical bars
+
+  # Billions, or millions for flows under $0.1bn so small chapters don't read "$0.0bn"
+  bn <- function(v) if_else(
+    v < 1e8,
+    paste0("$", scales::number(v / 1e6, big.mark = ","), "m"),
+    paste0("$", scales::number(v / 1e9, accuracy = 0.1, big.mark = ","), "bn")
+  )
+  short <- function(x) if_else(nchar(x) > 60, paste0(str_sub(x, 1, 59), "\u2026"), x)
+
+  # One colour per HS chapter: blue for exports, salmon for imports, grey for the pooled "Other"
+  grey <- "#9AA5AE"
+  ch_cols <- function(items, ramp) {
+    k <- nrow(items) - as.integer(items$cmd_code[nrow(items)] == "OTHER")
+    c(colorRampPalette(ramp)(k), rep(grey, nrow(items) - k))
+  }
+
+  # Chapters ordered by size along the bottom bar, the pooled "Other" boxes last
+  ch <- bind_rows(
+    ex |> mutate(dir = "ex", col = ch_cols(ex, c("#125A9E", "#5FA3DC")),
+                 tcol = ch_cols(ex, c("#0B3E73", "#1F6CB0"))),
+    im |> mutate(dir = "im", col = ch_cols(im, c("#A6391C", "#D0803F")),
+                 tcol = ch_cols(im, c("#7C2A16", "#A8501F")))
+  ) |>
+    # exports first, then imports; within each block by size, pooled "Other" last
+    arrange(dir, cmd_code == "OTHER", desc(value)) |>
+    mutate(key = paste0(dir, row_number()),
+           y0 = lag(cumsum(value / H), default = 0),
+           y1 = cumsum(value / H),
+           mid = (y0 + y1) / 2,
+           name = if_else(cmd_code == "OTHER",
+                          paste0("Other (", if_else(dir == "ex", "exports", "imports"), ")"),
+                          short(str_remove(cmd_desc, ";.*$"))),
+           val = paste0(bn(value), " \u00b7 ",
+                        if_else(share < 0.01, percent(share, accuracy = 0.1),
+                                percent(share, accuracy = 1))))
+
+  # Two chapters can shorten to the same label (e.g. HS 61 and 62); add the code
+  dup <- duplicated(ch$name) | duplicated(ch$name, fromLast = TRUE)
+  ch$name[dup] <- paste0(ch$name[dup], " (", ch$cmd_code[dup], ")")
+
+  # Left bar: total trade, exports above imports
+  left_bar <- tibble(ymin = c(0, ex_share), ymax = c(ex_share, 1), fill = c("top_ex", "top_im"))
+
+  # Each chapter leaves its direction's block of the left bar, in chapter-bar order
+  seg <- ch |>
+    group_by(dir) |>
+    mutate(w = y1 - y0,
+           s0 = if_else(dir == "ex", 0, ex_share) + lag(cumsum(w), default = 0),
+           s1 = if_else(dir == "ex", 0, ex_share) + cumsum(w)) |>
+    ungroup() |>
+    select(key, s0, s1, t0 = y0, t1 = y1)
+
+  # Ribbons run from the left bar to the chapter bar
+  ribbon <- function(s0, s1, t0, t1, id, npts = 90) {
+    u <- seq(0, 1, length.out = npts)
+    e <- u^2 * (3 - 2 * u)
+    tibble(x = bh + u * (1 - 2 * bh), ymin = s0 + (t0 - s0) * e,
+           ymax = s1 + (t1 - s1) * e, id = id)
+  }
+  flows <- pmap(seg, \(key, s0, s1, t0, t1) ribbon(s0, s1, t0, t1, key)) |>
+    list_rbind() |>
+    reframe(x = c(x, rev(x)), y = c(ymin, rev(ymax)), .by = id)
+
+  flow_cols <- c(set_names(ch$col, ch$key), top_ex = "#1F5FA8", top_im = "#C8860D")
+  text_cols <- c(set_names(ch$tcol, ch$key), top_ex = "#1F5FA8", top_im = "#9A6200")
+
+  # Labels: one column right of the chapter bar, spread down it so they never collide
+  # Two passes so no label is left stranded: push down from the top, then, if the stack
+  # runs past the bottom of the column, pull back up from there keeping the same spacing.
+  spread_col <- function(y, gap = 0.047, lo = 0.02, hi = 0.98) {
+    y <- sort(y)
+    n <- length(y)
+    for (i in seq_len(n)[-1]) y[i] <- max(y[i], y[i - 1] + gap)
+    if (y[n] > hi) {
+      y[n] <- hi
+      for (i in rev(seq_len(n - 1))) y[i] <- min(y[i], y[i + 1] - gap)
+    }
+    # Too many labels to fit at this spacing: spread them evenly over the column
+    if (y[1] < lo) y <- seq(lo, hi, length.out = n)
+    y
+  }
+  # A main chapter (>= 6% of its flow) carries its name and value inside its own band, with the
+  # text scaled to the band. Thinner chapters are listed to the right, spread down their own
+  # block, and each is tied back to its band by a short connector.
+  x_in <- 0.40
+  x_anchor <- 0.48
+  x_out <- 0.56
+  # One data unit is ~1200 SVG points (23.6in wide widget, 15pt margins, x range of 1.39)
+  pt_per_unit <- (1700 - 30) / 1.39
+  # Widest a label may be (in points) and still sit between the left bar and the chapter column.
+  # A character is ~0.56 em wide, i.e. ~1.59 pt per mm of font size.
+  fit_pt <- 2 * min(x_in - 0.03, 0.98 - x_in) * pt_per_unit
+  u <- (x_anchor - bh) / (1 - 2 * bh)
+  e <- u^2 * (3 - 2 * u)
+  lab <- ch |>
+    left_join(seg, by = "key") |>
+    mutate(yc = (s0 + s1) / 2 + (mid - (s0 + s1) / 2) * e,
+           txt = paste0(name, "  \u00b7  ", val),
+           # the label column is narrower than the bands, so its names are cut shorter
+           txt_o = paste0(shorten_label(name, 40), "  \u00b7  ", val),
+           inside = share >= 0.06,
+           # sized to its band, but never wider than the space it has
+           sz = if_else(inside,
+                        pmin(10.5, 4.2 + 16 * share, fit_pt / (1.59 * nchar(txt))),
+                        5.0)) |>
+    arrange(yc)
+
+  # Hovering a label scales it to the largest label in the chart (size in ggplot mm -> CSS px)
+  sz_max <- max(lab$sz)
+  hover_css <- sprintf("font-size: %spx; font-weight: bold; cursor: default;",
+                       round(sz_max * 72.27 / 25.4))
+  # A hovered label is much wider than its resting text, so it is nudged left just far enough to
+  # stay between the exports/imports column and the right edge of the panel. Widths are estimated
+  # from the character count (~0.72 em per character, generous for bold sans-serif).
+  x_left <- 0.03
+  x_right <- 1.10
+  char_pt <- 0.72 * sz_max * 72.27 / 25.4 * 0.75
+
+  out <- lab |>
+    filter(!inside) |>
+    # spread within each direction's block so no label drifts past the exports/imports divide
+    group_by(dir) |>
+    mutate(ly = spread_col(yc, gap = 0.024,
+                           lo = if (first(dir) == "ex") 0.015 else ex_share + 0.012,
+                           hi = if (first(dir) == "ex") ex_share - 0.012 else 0.985)) |>
+    ungroup() |>
+    mutate(txt = txt_o,
+           lid = row_number(),
+           # shift (in SVG points) that keeps the enlarged label inside the panel
+           dx = round((pmax(x_left,
+                            pmin(x_out, x_right - nchar(txt) * char_pt / pt_per_unit)) -
+                         x_out) * pt_per_unit))
+
+  # ggiraph takes one hover style per layer, so labels sharing a shift go in the same layer
+  out_layers <- out |>
+    group_by(dx) |>
+    group_split() |>
+    map(\(d) geom_text_interactive(
+      data = d,
+      aes(y = ly, label = txt, colour = key, size = sz, data_id = paste0(key, "_out")),
+      x = x_out, hjust = 0, vjust = 0.5, fontface = "bold",
+      hover_css = if (d$dx[1] == 0) hover_css else
+        paste0(hover_css, " transform: translateX(", d$dx[1], "px);")
+    ))
+
+  links <- out |>
+    pmap(\(lid, yc, ly, ...) tibble(lid = lid, x = c(x_anchor, x_out), y = c(yc, ly))) |>
+    list_rbind()
+
+  side_lab <- tibble(x = -0.035, y = c(ex_share / 2, ex_share + (1 - ex_share) / 2),
+                     label = paste0(c("Exports ", "Imports "), bn(c(E, I)), "\n",
+                                    percent(c(E, I) / H, accuracy = 1), " of trade"),
+                     colour = c("top_ex", "top_im"))
+
+  ggplot() +
+    # Pale fills: the crossing ribbons carry no weight of their own
+    geom_polygon(data = flows, aes(x = x, y = y, group = id, fill = id), alpha = 0.30) +
+    geom_rect(data = left_bar, aes(xmin = -bh, xmax = bh, ymin = ymin, ymax = ymax, fill = fill),
+              colour = "white", linewidth = 0.4) +
+    geom_rect(data = ch, aes(xmin = 1 - bh, xmax = 1 + bh, ymin = y0, ymax = y1, fill = key),
+              colour = "white", linewidth = 0.4) +
+    geom_text(data = side_lab, aes(x = x, y = y, label = label, colour = colour),
+              hjust = 1, vjust = 0.5, size = 7.5, fontface = "bold", lineheight = 0.95) +
+    # Thin chapters: listed right of the ribbons, each tied back to its band
+    geom_path(data = links, aes(x = x, y = y, group = lid), colour = "#9AA2AA",
+              linewidth = 0.25) +
+    # Main chapters: name and value inside their own band, text scaled to the band
+    geom_text_interactive(data = filter(lab, inside),
+              aes(y = yc, label = txt, colour = key, size = sz,
+                  data_id = paste0(key, "_in")),
+              x = x_in, hjust = 0.5, vjust = 0.5, fontface = "bold",
+              hover_css = hover_css) +
+    # Thin chapters: one layer per hover shift, so each label can move left as far as it needs
+    out_layers +
+    scale_fill_manual(values = flow_cols, guide = "none") +
+    scale_colour_manual(values = text_cols, guide = "none") +
+    scale_size_identity() +
+    scale_x_continuous(limits = c(-0.19, 1.20), expand = expansion(mult = 0)) +
+    scale_y_reverse(limits = c(1.03, -0.03), expand = expansion(mult = 0)) +
+    coord_cartesian(clip = "off") +
+    labs(title = if (is.null(title)) paste0(country, "'s trade with ", partner_name, ", $bn, ", year) else title,
+         subtitle = paste0(if (type == "goods") "Goods only" else "Services only",
+                           ". Total trade ",
+                           bn((round(E / 1e9, 1) + round(I / 1e9, 1)) * 1e9), ". ", year),
+         caption = "Source: UN Comtrade") +
+    bbc_style() +
+    theme(
+      panel.grid.major.x = element_blank(), panel.grid.major.y = element_blank(),
+      panel.grid.minor.x = element_blank(), panel.grid.minor.y = element_blank(),
+      axis.text.x = element_blank(), axis.text.y = element_blank(),
+      axis.title.x = element_blank(), axis.title.y = element_blank(),
+      plot.title = element_text(size = 38, colour = "#121212", face = "bold"),
+      # Same size as the Exports/Imports blocks beside the left bar (7.5mm ~ 21pt)
+      plot.subtitle = element_text(size = 21, colour = "#5A5A5A"),
+      plot.caption = element_text(size = 14, colour = "#6E6E6E", hjust = 1),
+      plot.title.position = "plot", plot.caption.position = "plot",
+      plot.margin = margin(15, 15, 12, 15)
+    )
+}
+
+# Examples
+p_per_chn <- plot_trade_sankey("PER", "CHN", year = 2025, n = 12,
+                               title = "Raw copper ore exports dominate Peru\u2013China trade")
+dir.create("export", showWarnings = FALSE)
+ggsave(file.path("export", "per_chn_trade_sankey_2025.png"), p_per_chn,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+
+# Interactive version: hovering a label scales it to the largest label size.
+# Toolbar (top left) has zoom, fullscreen and PNG download.
+girafe(
+  ggobj = p_per_chn,
+  width_svg = 1700 / 72, height_svg = 1050 / 72,
+  options = list(
+    opts_hover(css = "cursor: default;"),
+    opts_toolbar(saveaspng = TRUE, pngname = "per_chn_trade_sankey_2025"),
+    opts_sizing(rescale = TRUE)
+  )
+) |>
+  htmlwidgets::saveWidget(
+    file.path("export", "per_chn_trade_sankey_2025.html"),
+    selfcontained = TRUE
+  )
+
+p_chl_chn <- plot_trade_sankey("CHL", "CHN", year = 2025, n = 12,
+                               title = "Raw copper ore exports dominate Chile\u2013China trade")
+ggsave(file.path("export", "chl_chn_trade_sankey_2025.png"), p_chl_chn,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+
+p_per_usa <- plot_trade_sankey("PER", "USA", year = 2025, n = 12,
+                               title = "Crude oil and fruit dominate Peru\u2013USA trade")
+ggsave(file.path("export", "per_usa_trade_sankey_2025.png"), p_per_usa,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+girafe(
+  ggobj = p_per_usa,
+  width_svg = 1700 / 72, height_svg = 1050 / 72,
+  options = list(
+    opts_hover(css = "cursor: default;"),
+    opts_toolbar(saveaspng = TRUE, pngname = "per_usa_trade_sankey_2025"),
+    opts_sizing(rescale = TRUE)
+  )
+) |>
+  htmlwidgets::saveWidget(
+    file.path("export", "per_usa_trade_sankey_2025.html"),
+    selfcontained = TRUE
+  )
+
+# plot_trade_sankey("BRA", "USA", 2024, n = 6)   # fewer categories on each side
+# plot_trade_sankey("CHL", "EU27", n = 5)        # the EU is summed from its members

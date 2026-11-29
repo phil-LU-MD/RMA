@@ -472,6 +472,45 @@ The contrast in the nature of US and Chinese engagement with Peru is striking. W
 
 ![](../UN_Comtrade/export/per_top5_partners.png){fig-align="center"}
 
+::: {.callout-note collapse="true"}
+## Peru's 2025 trade flows with China and the United States
+
+```{r}
+#| echo: false
+#| results: asis
+embed_sankey <- function(file) {
+  # Self-contained girafe widgets are inlined via srcdoc so the rendered site needs no external files.
+  html <- paste(readLines(file.path("../UN_Comtrade/export", file), warn = FALSE), collapse = "\n")
+  css <- "<style>html,body{margin:0!important;padding:0!important;overflow:hidden!important}
+#htmlwidget_container,#htmlwidget_container .html-widget,#htmlwidget_container .girafe_container_std{width:100%!important;height:auto!important}
+#htmlwidget_container svg.ggiraph-svg{width:100%!important;height:auto!important;display:block}</style>"
+  # Tell the parent page when ggiraph's fullscreen modal opens/closes, so the iframe can fill the window.
+  js <- "<script>new MutationObserver(function(){
+parent.postMessage({sankeyFullscreen: !!document.querySelector('.ggiraph-fullscreen-modal')}, '*');
+}).observe(document.body, {childList: true});</script>"
+  html <- sub("</head>", paste0(css, "</head>"), html, fixed = TRUE)
+  html <- sub("</body>", paste0(js, "</body>"), html, fixed = TRUE)
+  sprintf(
+    '<iframe class="sankey-frame" srcdoc="%s" scrolling="no" allowfullscreen style="width:100%%;aspect-ratio:1700/1050;border:none;display:block;margin-bottom:1rem;"></iframe>',
+    htmltools::htmlEscape(html, attribute = TRUE)
+  )
+}
+cat(embed_sankey("per_chn_trade_sankey_2025.html"))
+cat(embed_sankey("per_usa_trade_sankey_2025.html"))
+# Expand whichever iframe requested fullscreen to cover the viewport
+cat('<style>iframe.sankey-frame.sankey-full{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;z-index:99999;background:#fff}</style>
+<script>window.addEventListener("message", function(e) {
+  if (!e.data || !("sankeyFullscreen" in e.data)) return;
+  document.querySelectorAll("iframe.sankey-frame").forEach(function(f) {
+    if (f.contentWindow === e.source) f.classList.toggle("sankey-full", e.data.sankeyFullscreen);
+  });
+});</script>')
+```
+:::
+
+::: {style="height: 60px;"}
+:::
+
 ### Suriname
 
 Suriname, with a population of approximately 660.000, is South America's least populous sovereign country. Formerly known as Dutch Guiana, it gained independence from the Netherlands in 1975. Its political development since 2000 has been shaped by ethnic diversity, the legacy of repeated military interventions and dependence on natural resources, particularly gold and oil, which together account for nearly 90 per cent of its exports. The country returned to electoral democracy in 1991, after a decade marked by military rule under Desi Bouterse, who ruled as a dictator from 1980 to 1987. Ronald Venetiaan, who had first served as president from 1991 to 1996, returned to office after the New Front coalition's victory in the 2000 elections. His governments maintained relative political stability until 2010, when former military ruler Bouterse returned to power through democratic elections, leading the multi-ethnic, left-wing populist National Democratic Party (NDP). He was re-elected in 2015 and remained president until 2020, despite his controversial political legacy. In 2019, he was sentenced to 20 years in prison for the 1982 killings of 15 political opponents. The conviction was upheld by Suriname's Court of Justice in December 2023, but Bouterse went into hiding and died in December 2024 [@crs_2025_suriname_us_relations].
