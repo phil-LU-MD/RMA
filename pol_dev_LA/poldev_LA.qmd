@@ -508,7 +508,7 @@ cat('<style>iframe.sankey-frame.sankey-full{position:fixed!important;inset:0;wid
 ```
 :::
 
-::: {style="height: 60px;"}
+::: {style="height: 30px;"}
 :::
 
 ### Suriname
