@@ -3,6 +3,10 @@ library(jsonlite)
 library(dplyr)
 library(ggplot2)
 library(tibble)
+library(stringr)
+library(tidyr)
+library(countrycode)
+
 
 # GDELT DOC 2.0 query operators and observed behaviour
 # ---------------------------------------------------------------------------
