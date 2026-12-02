@@ -631,7 +631,9 @@ ggsave(file.path("export", "mercosur_china_eu_usa_2025.png"), p_mercosur,
 #   iso      Reporter ISO3 code, e.g. "PER"
 #   partner  Partner ISO3 code or "EU27", e.g. "CHN", "USA"
 #   year     Year to report (default 2025)
-#   n        Main categories kept per flow; the rest are pooled into "Other" (default 12)
+#   n        Main categories kept per flow; the rest are pooled into "Other" (default 12).
+#            Use c(exports, imports) when one side is far smaller than the other and would
+#            otherwise carry more labels than its band can hold.
 #   type     "goods" (default, HS 2-digit chapters) or "services" (EBOPS top level)
 #   refresh  TRUE forces a new download instead of using the cache in import/
 #   title    Optional title override; the default is "<country>'s trade with <partner>, $bn, <year>"
@@ -649,7 +651,7 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
   # HS4 lines, collected alongside the chapters and used for the in-band detail text
   subs <- tibble()
 
-  get_items <- function(flow) {
+  get_items <- function(flow, n_flow) {
     raw <- get_commodity_trade(iso, partner, year, flow, type, refresh)
     if (!"primary_value" %in% names(raw) || nrow(raw) == 0) {
       stop("No ", type, " data for ", iso, " -> ", partner, " in ", year, " (", flow, ").")
@@ -666,16 +668,16 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
         filter(value > 0) |>
         mutate(dir = if (flow == "Export") "ex" else "im"))
     }
-    if (nrow(items) > n) {
+    if (nrow(items) > n_flow) {
       items <- bind_rows(
-        items[seq_len(n), ],
-        tibble(cmd_code = "OTHER", cmd_desc = "Other", value = sum(items$value[-seq_len(n)]))
+        items[seq_len(n_flow), ],
+        tibble(cmd_code = "OTHER", cmd_desc = "Other", value = sum(items$value[-seq_len(n_flow)]))
       )
     }
     items |> mutate(label = str_wrap(cmd_desc, 95), share = value / sum(value))
   }
 
-  ex <- get_items("Export"); im <- get_items("Import")
+  ex <- get_items("Export", n[1]); im <- get_items("Import", n[min(2, length(n))])
 
   info <- get_commodity_trade(iso, partner, year, "Export", type)
   country <- na.omit(info$reporter_desc)[1] |> str_remove(" \\(Plurinational State of\\)")
@@ -784,7 +786,13 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
            txt = paste0(name, "  \u00b7  ", val),
            # the label column is narrower than the bands, so its names are cut shorter
            txt_o = paste0(shorten_label(name, 40), "  \u00b7  ", val),
-           inside = share >= 0.06,
+           # A label sits inside its band only if the band is tall enough to hold it: the chapter
+           # needs weight both in its own flow (share) and in total trade (value / H). A side
+           # worth less than 15% of the trade is too short for inside labels -- they would run
+           # into the column on the right -- so every chapter on such a side is listed there,
+           # e.g. Costa Rica's exports to China, which are 9% of that relationship.
+           inside = share >= 0.06 & value / H >= 0.025 &
+             if_else(dir == "ex", ex_share, 1 - ex_share) >= 0.15,
            # sized to its band, but never wider than the space it has
            sz = if_else(inside,
                         pmin(10.5, 4.2 + 16 * share, fit_pt / (1.59 * nchar(txt))),
@@ -855,17 +863,25 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
   out <- lab |>
     filter(!inside) |>
     # spread within each direction's block so no label drifts past the exports/imports divide
+    mutate(lo = if_else(dir == "ex", 0.015, ex_share + 0.012),
+           hi = if_else(dir == "ex", ex_share - 0.012, 0.985)) |>
     group_by(dir) |>
-    mutate(ly = spread_col(yc, gap = 0.024,
-                           lo = if (first(dir) == "ex") 0.015 else ex_share + 0.012,
-                           hi = if (first(dir) == "ex") ex_share - 0.012 else 0.985)) |>
+    # A short block packs its labels tighter; the type shrinks with the spacing so a side worth
+    # only a few hundred million dollars does not print its labels on top of one another.
+    mutate(gap = min(0.024, (first(hi) - first(lo)) / max(n() - 1, 1)),
+           ly = spread_col(yc, gap = gap, lo = first(lo), hi = first(hi)),
+           sz = pmin(sz, 0.85 * gap / mm_y),
+           # A block too short to hold inside labels starts its labels further left, so the
+           # longest of them has room and does not crowd the chapter bar on the right.
+           x_out_i = if_else(if_else(first(dir) == "ex", ex_share, 1 - ex_share) < 0.15,
+                             0.50, x_out)) |>
     ungroup() |>
     mutate(txt = txt_o,
            lid = row_number(),
            # shift (in SVG points) that keeps the enlarged label inside the panel
            dx = round((pmax(x_left,
-                            pmin(x_out, x_right - nchar(txt) * char_pt / pt_per_unit)) -
-                         x_out) * pt_per_unit))
+                            pmin(x_out_i, x_right - nchar(txt) * char_pt / pt_per_unit)) -
+                         x_out_i) * pt_per_unit))
 
   # ggiraph takes one hover style per layer, so labels sharing a shift go in the same layer
   out_layers <- out |>
@@ -873,14 +889,14 @@ plot_trade_sankey <- function(iso, partner, year = 2025, n = 12,
     group_split() |>
     map(\(d) geom_text_interactive(
       data = d,
-      aes(y = ly, label = txt, colour = key, size = sz, data_id = paste0(key, "_out")),
-      x = x_out, hjust = 0, vjust = 0.5, fontface = "bold",
+      aes(x = x_out_i, y = ly, label = txt, colour = key, size = sz, data_id = paste0(key, "_out")),
+      hjust = 0, vjust = 0.5, fontface = "bold",
       hover_css = if (d$dx[1] == 0) hover_css else
         paste0(hover_css, " transform: translateX(", d$dx[1], "px);")
     ))
 
   links <- out |>
-    pmap(\(lid, yc, ly, ...) tibble(lid = lid, x = c(x_anchor, x_out), y = c(yc, ly))) |>
+    pmap(\(lid, yc, ly, x_out_i, ...) tibble(lid = lid, x = c(x_anchor, x_out_i), y = c(yc, ly))) |>
     list_rbind()
 
   side_lab <- tibble(x = -0.035, y = c(ex_share / 2, ex_share + (1 - ex_share) / 2),
@@ -983,6 +999,48 @@ girafe(
     file.path("export", "per_usa_trade_sankey_2025.html"),
     selfcontained = TRUE
   )
+
+# ---- Costa Rica's trade with the USA, the EU and China ----
+# The cached files behind these three charts (import/comtrade_cri_*_goods_*_2025.rds) were built
+# from Comtrade's public preview endpoint at HS 2-digit level, because the subscription key
+# available at the time was rejected (HTTP 401). That endpoint returns codes without
+# descriptions, so the chapter names were joined in from the other cached pulls in import/.
+# Consequence: there is no HS4 detail for these three pairs, hence detail_n stays at 0.
+p_cri_usa <- plot_trade_sankey("CRI", "USA", year = 2025, n = 12,
+                               title = "Medical devices lead Costa Rica\u2013USA trade")
+ggsave(file.path("export", "cri_usa_trade_sankey_2025.png"), p_cri_usa,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+
+p_cri_eu27 <- plot_trade_sankey("CRI", "EU27", year = 2025, n = 12,
+                                title = "Medical devices and fruit dominate Costa Rica\u2013EU trade")
+ggsave(file.path("export", "cri_eu27_trade_sankey_2025.png"), p_cri_eu27,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+
+# Exports to China are only 9% of the relationship, so that side gets fewer chapters in order to
+# leave room for the import bands; the other two charts are balanced enough for one n.
+p_cri_chn <- plot_trade_sankey("CRI", "CHN", year = 2025, n = c(4, 12),
+                               title = "China sells electronics and cars, Costa Rica mostly medical devices")
+ggsave(file.path("export", "cri_chn_trade_sankey_2025.png"), p_cri_chn,
+       width = 1700 / 72, height = 1050 / 72, dpi = 72, bg = "white")
+
+# Interactive versions: hovering a label scales it to the largest label size; the toolbar
+# (top left) has zoom, fullscreen and PNG download.
+cri_sankeys <- list(cri_usa = p_cri_usa, cri_eu27 = p_cri_eu27, cri_chn = p_cri_chn)
+walk2(names(cri_sankeys), cri_sankeys, \(nm, p) {
+  girafe(
+    ggobj = p,
+    width_svg = 1700 / 72, height_svg = 1050 / 72,
+    options = list(
+      opts_hover(css = "cursor: default;"),
+      opts_toolbar(saveaspng = TRUE, pngname = paste0(nm, "_trade_sankey_2025")),
+      opts_sizing(rescale = TRUE)
+    )
+  ) |>
+    htmlwidgets::saveWidget(
+      file.path("export", paste0(nm, "_trade_sankey_2025.html")),
+      selfcontained = TRUE
+    )
+})
 
 # plot_trade_sankey("BRA", "USA", 2024, n = 6)   # fewer categories on each side
 # plot_trade_sankey("CHL", "EU27", n = 5)        # the EU is summed from its members

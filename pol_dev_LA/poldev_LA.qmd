@@ -280,6 +280,46 @@ Costa Rica’s recent trajectory therefore combines domestic political change wi
 
 ![](../UN_Comtrade/export/cri_top5_partners.png){fig-align="center"}
 
+::: {.callout-note collapse="true"}
+## Costa Rica's 2025 trade flows with the United States, the EU and China
+
+```{r}
+#| echo: false
+#| results: asis
+embed_sankey <- function(file) {
+  # Self-contained girafe widgets are inlined via srcdoc so the rendered site needs no external files.
+  html <- paste(readLines(file.path("../UN_Comtrade/export", file), warn = FALSE), collapse = "\n")
+  css <- "<style>html,body{margin:0!important;padding:0!important;overflow:hidden!important}
+#htmlwidget_container,#htmlwidget_container .html-widget,#htmlwidget_container .girafe_container_std{width:100%!important;height:auto!important}
+#htmlwidget_container svg.ggiraph-svg{width:100%!important;height:auto!important;display:block}</style>"
+  # Tell the parent page when ggiraph's fullscreen modal opens/closes, so the iframe can fill the window.
+  js <- "<script>new MutationObserver(function(){
+parent.postMessage({sankeyFullscreen: !!document.querySelector('.ggiraph-fullscreen-modal')}, '*');
+}).observe(document.body, {childList: true});</script>"
+  html <- sub("</head>", paste0(css, "</head>"), html, fixed = TRUE)
+  html <- sub("</body>", paste0(js, "</body>"), html, fixed = TRUE)
+  sprintf(
+    '<iframe class="sankey-frame" srcdoc="%s" scrolling="no" allowfullscreen style="width:100%%;aspect-ratio:1700/1050;border:none;display:block;margin-bottom:1rem;"></iframe>',
+    htmltools::htmlEscape(html, attribute = TRUE)
+  )
+}
+cat(embed_sankey("cri_usa_trade_sankey_2025.html"))
+cat(embed_sankey("cri_eu27_trade_sankey_2025.html"))
+cat(embed_sankey("cri_chn_trade_sankey_2025.html"))
+# Expand whichever iframe requested fullscreen to cover the viewport
+cat('<style>iframe.sankey-frame.sankey-full{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;z-index:99999;background:#fff}</style>
+<script>window.addEventListener("message", function(e) {
+  if (!e.data || !("sankeyFullscreen" in e.data)) return;
+  document.querySelectorAll("iframe.sankey-frame").forEach(function(f) {
+    if (f.contentWindow === e.source) f.classList.toggle("sankey-full", e.data.sankeyFullscreen);
+  });
+});</script>')
+```
+:::
+
+::: {style="height: 30px;"}
+:::
+
 ### Cuba
 
 Since the beginning of 2026, Washington has imposed an oil blockade on Havana alongside intensified economic sanctions. Secretary of State Marco Rubio, the son of Cuban immigrants who has made toppling Cuba's communist government a personal project, described the measures as “the strongest sanctions in the history” of bilateral relations [@colome_2026_cuba_us_strategy]. Heavily reliant on imported oil, Cuba previously received most of its supplies from Venezuela. Those shipments stopped after the United States captured Venezuelan President Nicolás Maduro in January 2026, and no Venezuelan oil has reached the island since. The resulting energy shortage has plunged Cuba into repeated nationwide blackouts. With the exception of the Russian tanker *Anatoly Kolodkin*, which delivered oil to Cuba in March, no significant alternative supplies have reached the island. Even countries sympathetic to Cuba, including Mexico and Brazil, have been reluctant to ship fuel because of the risk of retaliation and sanctions from Washington. The US administration has explicitly threatened tariffs against countries that provide oil to Cuba [@colome_2026_cuba_us_strategy].

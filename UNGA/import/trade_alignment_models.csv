@@ -1,0 +1,6 @@
+"var","fe","est","lo","hi","n"
+"x_share","factor(iso3)",-0.458,-0.833,-0.083,465
+"x_share","factor(iso3) + factor(yr)",-0.346,-1.022,0.33,465
+"L1x","factor(iso3) + factor(yr)",-0.333,-1.073,0.407,442
+"m_share","factor(iso3)",-0.294,-1.035,0.448,465
+"m_share","factor(iso3) + factor(yr)",-0.121,-1.146,0.904,465

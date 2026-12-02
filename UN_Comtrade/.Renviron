@@ -1,0 +1,5 @@
+# UN Comtrade subscription key, read by comtrade_latam.R (line 6) at session start.
+# R only reads .Renviron from the working directory (this project folder) or the home
+# directory -- a copy in import/ would be ignored. Keep this file out of git if the
+# project is ever versioned.
+COMTRADE_PRIMARY_KEY=cSRdMxqACn6pIGqnYG4CfUyDRUHVMInYR8sDR2omMGY=
