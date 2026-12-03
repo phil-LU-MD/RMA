@@ -242,6 +242,19 @@ Caveats: GDELT draws heavily on Western, English-language media, so US interacti
 
 ---
 
+## Huawei in South America
+
+:::: {.columns}
+::: {.column width="50%"}
+![](Export/huawei_framing_overall.png){width=100%}
+:::
+::: {.column width="50%"}
+![](Export/huawei_presence_map.png){width=100%}
+:::
+::::
+
+---
+
 ## What Can We Do With GDELT?
 
 - Conflict monitoring
