@@ -1,0 +1,42 @@
+---
+title: "Understanding GDELT"
+subtitle: "How the Global Database of Events, Language and Tone Works"
+author: "Philippe Decker"
+date: today
+date-format: "DD.MM.YY"
+format:
+  revealjs:
+    theme: sky
+    slide-number: true
+    progress: true
+    chalkboard: false
+    toc: false
+    transition: slide
+    width: 1600
+    height: 900
+    highlight-style: github-dark
+logo: 
+    path: RMA_logo_white.png
+---
+
+---
+## Another example: What happened in Paraguay over the last week?
+
+```{r}
+#| eval: false
+#| echo: true
+
+ev_tbl |>
+  # _PARTITIONTIME keeps the scan to one week
+  filter(sql("_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')")) |>
+  # events that happened in Paraguay, one row per event
+  filter(ActionGeo_CountryCode == "PA", IsRootEvent == 1) |>
+  count(EventCode, sort = TRUE) |>
+  head(10)
+```
+
+![](Export/paraguay_events.png)
+
+
+---
+

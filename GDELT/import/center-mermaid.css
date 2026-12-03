@@ -1,0 +1,10 @@
+/* Centre mermaid diagrams on slides */
+.reveal .cell-output-display {
+  text-align: center;
+}
+
+.reveal .mermaid svg {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

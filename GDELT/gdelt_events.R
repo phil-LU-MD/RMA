@@ -151,25 +151,184 @@ interaction_summary <- interactions |>
   mutate(share = n_events / sum(n_events)) |>
   ungroup()
 
+# Fixed level order so the fill colours run cooperation -> conflict.
+interaction_summary <- interaction_summary |>
+  mutate(event_class = factor(event_class, levels = c(
+    "Verbal cooperation", "Material cooperation",
+    "Verbal conflict", "Material conflict"
+  )))
+
+# Full names for the panel strips and the x axis; the codes alone are cryptic.
+focal_labels <- c(
+  ARG = "Argentina", BRA = "Brazil", CHL = "Chile",
+  COL = "Colombia", PER = "Peru"
+)
+# Two lines, so the two x labels do not collide in the narrow panels.
+partner_labels <- c(USA = "United\nStates", CHN = "China")
+
 interaction_plot <- ggplot(interaction_summary, aes(x = partner, y = share, fill = event_class)) +
-  geom_col() +
-  facet_wrap(~ focal_country) +
+  geom_col(width = 0.7) +
+  # One row of panels, so every panel keeps its own x labels.
+  facet_wrap(~ focal_country, ncol = 5, labeller = labeller(focal_country = focal_labels)) +
+  # Fine black baseline at zero.
+  geom_hline(yintercept = 0, colour = "black", linewidth = 0.3) +
+  scale_x_discrete(labels = partner_labels) +
   scale_y_continuous(labels = scales::label_percent()) +
+  # Cool colours for cooperation, warm for conflict.
+  scale_fill_manual(values = c(
+    "Verbal cooperation" = "#3B7EA1",
+    "Material cooperation" = "#7FB3C8",
+    "Verbal conflict" = "#E8A33D",
+    "Material conflict" = "#C0392B"
+  )) +
   labs(
     title = "Reported interactions with the US and China",
     subtitle = "Breakdown by type of interaction, 2026 year-to-date",
     x = NULL,
-    y = "Share of recorded events",
-    fill = "Interaction type"
+    y = "Share of recorded events"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal",
+    # A title to the left of a horizontal legend gets clipped; the swatch
+    # labels carry the meaning on their own.
+    legend.title = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor.y = element_blank(),
+    # Narrow panels, so keep the x labels small enough to fit.
+    axis.text.x = element_text(size = 8)
+  ) +
+  # Four labels in one row overrun an 8-inch canvas, so wrap to two.
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 
 dir.create("Export", showWarnings = FALSE)
 ggsave("Export/interaction_summary.png", interaction_plot, width = 8, height = 5, dpi = 300)
 ggsave("Export/interaction_summary.pdf", interaction_plot, width = 8, height = 5)
 
-dbDisconnect(con)t", showWarnings = FALSE)
-ggsave("Export/interaction_summary.png", interaction_plot, width = 8, height = 5, dpi = 300)
-ggsave("Export/interaction_summary.pdf", interaction_plot, width = 8, height = 5)
-
 dbDisconnect(con)
+
+
+library(dplyr)
+
+# Top event types with France as actor 1, one week of the partitioned table.
+# _PARTITIONTIME keeps the scan to those days (10 MB); without it the same
+# query scans the whole stream (one unfiltered test cost ~400 GB).
+french_events <- ev_tbl |>
+  filter(sql("_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')")) |>
+  filter(Actor1CountryCode == "FRA") |>
+  select(EventRootCode) |>
+  count(EventRootCode) |>
+  arrange(desc(n)) |>
+  head(5) |>
+  collect()
+
+french_events
+
+# CAMEO root event codes. EventRootCode comes back as a zero-padded string,
+# so the names are keyed the same way.
+cameo_root <- c(
+  "01" = "Make public statement", "02" = "Appeal",
+  "03" = "Express intent to cooperate", "04" = "Consult",
+  "05" = "Engage in material cooperation", "06" = "Provide aid",
+  "07" = "Yield", "08" = "Investigate", "09" = "Agree or accept",
+  "10" = "Demand", "11" = "Disapprove", "12" = "Reject",
+  "13" = "Threaten", "14" = "Protest", "15" = "Exhibit force posture",
+  "16" = "Reduce relations", "17" = "Coerce", "18" = "Assault",
+  "19" = "Fight", "20" = "Use unconventional mass violence"
+)
+
+french_events_table <- french_events |>
+  mutate(Event = cameo_root[EventRootCode], .after = EventRootCode) |>
+  rename(Events = n)
+
+write.csv(french_events_table, "Export/french_events.csv", row.names = FALSE)
+french_events_table
+
+# Same table as an image, for slides and documents. gridExtra is used because
+# gt/webshot need a headless browser, which is not installed here.
+library(gridExtra)
+
+table_theme <- ttheme_minimal(
+  core = list(
+    fg_params = list(fontsize = 16,
+                     hjust = c(rep(0, 10), rep(1, 5)),
+                     x = c(rep(0, 10), rep(1, 5))),
+    padding = grid::unit(c(5, 4.5), "mm")
+  ),
+  colhead = list(
+    fg_params = list(fontsize = 16, fontface = "bold",
+                     hjust = c(0, 0, 1), x = c(0, 0, 1)),
+    padding = grid::unit(c(5, 4.5), "mm")
+  )
+)
+
+# Absolute column widths, wide enough that the longest event name is not cut off
+table_grob <- tableGrob(french_events_table, rows = NULL, theme = table_theme,
+                        widths = grid::unit(c(2.0, 3.7, 1.2), "in"))
+
+table_plot <- ggplot2::ggplot() +
+  ggplot2::annotation_custom(table_grob) +
+  ggplot2::theme_void()
+
+ggsave("Export/french_events_table.png", table_plot,
+       width = 8, height = 2.6, dpi = 300, bg = "white")
+
+# Argentina's partners by event count, with the tone of those events
+arg_tone <- ev_tbl |>
+  filter(sql("_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')")) |>
+  filter(Actor1CountryCode == "ARG", !is.na(Actor2CountryCode)) |>
+  select(Actor2CountryCode, AvgTone) |>
+  group_by(Actor2CountryCode) |>
+  # no na.rm here: dbplyr passes it through to STDDEV_SAMP, which rejects it
+  summarise(n = n(), mean_tone = mean(AvgTone), sd_tone = sd(AvgTone)) |>
+  arrange(desc(n)) |>
+  head(10) |>
+  collect() |>
+  mutate(
+    se = sd_tone / sqrt(n),
+    ci_lo = mean_tone - qt(0.975, n - 1) * se,
+    ci_hi = mean_tone + qt(0.975, n - 1) * se,
+    across(c(mean_tone, ci_lo, ci_hi), \(x) round(x, 2)),
+    sd_tone = round(sd_tone, 1)
+  ) |>
+  select(Actor2CountryCode, n, mean_tone, sd_tone, ci_lo, ci_hi)
+
+arg_tone
+
+# Argentina partner table for the slide deck: country, event count, mean tone
+tone_table <- arg_tone |>
+  select(Actor2CountryCode, n, mean_tone) |>
+  rename(Country = Actor2CountryCode, Events = n, `Mean tone` = mean_tone)
+
+tone_theme <- ttheme_minimal(
+  core = list(
+    # fg_params are recycled column by column, so this is 10 values per column
+    fg_params = list(fontsize = 13,
+                     hjust = c(rep(0, 10), rep(1, 10), rep(1, 10)),
+                     x = c(rep(0, 10), rep(1, 10), rep(1, 10))),
+    padding = grid::unit(c(5, 2.5), "mm")
+  ),
+  colhead = list(
+    fg_params = list(fontsize = 13, fontface = "bold",
+                     hjust = c(0, 1, 1), x = c(0, 1, 1)),
+    padding = grid::unit(c(5, 2.5), "mm")
+  )
+)
+
+tone_grob <- tableGrob(tone_table, rows = NULL, theme = tone_theme,
+                       widths = grid::unit(c(1.9, 1.3, 1.5), "in"))
+
+tone_plot <- ggplot2::ggplot() +
+  ggplot2::annotation_custom(tone_grob) +
+  ggplot2::theme_void()
+
+# 11 rows need this much height; a shorter device clips the text
+ggsave("Export/arg_tone.png", tone_plot, width = 5, height = 2.85, dpi = 300, bg = "white")
+       
+
+ev_tbl |>
+  filter(Actor1CountryCode == "ARG") |>
+  filter(!is.na(Actor2CountryCode)) |>
+  count(Actor2CountryCode, sort = TRUE) |>
+  head(10)

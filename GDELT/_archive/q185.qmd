@@ -1,0 +1,185 @@
+---
+title: "Understanding GDELT"
+subtitle: "How the Global Database of Events, Language and Tone Works"
+author: "Philippe Decker"
+date: today
+date-format: "DD.MM.YY"
+format:
+  revealjs:
+    theme: sky
+    slide-number: true
+    progress: true
+    chalkboard: false
+    toc: false
+    transition: slide
+    width: 1600
+    height: 900
+    highlight-style: github-dark
+logo: 
+    path: RMA_logo_white.png
+---
+
+## The Global Database of Events, Language and Tone
+
+- What GDELT is
+- How it works
+- What researchers and analysts can do with it
+
+---
+
+## Why GDELT?
+
+Every day, millions of news stories are published around the world.
+
+Challenges:
+
+- Monitoring global events in real time
+- Tracking international actors
+- Comparing narratives across countries
+- Detecting emerging crises
+
+GDELT was created to transform this information into structured, searchable data.
+
+---
+
+## What is GDELT?
+
+A Global Open Data Platform that continuously collects and processes news coverage from around the world (every 15 min).
+
+It extracts:
+
+- Events
+- Actors
+- Locations
+- Themes
+- Sentiment (Tone)
+
+---
+
+## How Does GDELT Work?
+
+```{mermaid}
+flowchart TD
+    A[Global News Sources]
+    B[Translation]
+    C[NLP Processing]
+    D[Entity Recognition]
+    E[CAMEO Event Coding]
+    F[GDELT Databases]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+---
+
+## What Data Are Available?
+
+| Dataset | Purpose |
+|----------|----------|
+| Events | Structured political and social events |
+| Mentions | Media attention and visibility |
+| GKG | Themes, persons, organizations |
+| Visual GKG | Information extracted from images |
+| DOC API | Article retrieval and search |
+
+---
+
+## From Text to Data
+
+Example article:
+
+> "France announced new sanctions against Russia."
+
+GDELT extracts:
+
+| Variable | Example |
+|-----------|-----------|
+| Actor 1 | France |
+| Actor 2 | Russia |
+| Action | Sanction |
+| Location | Russia |
+| Tone | Negative |
+
+---
+
+## The Event Coding System
+
+CAMEO (Conflict and Mediation Event Observations)
+
+Examples:
+
+- Consult
+- Negotiate
+- Cooperate
+- Threaten
+- Protest
+- Fight
+
+### Simplified Spectrum
+
+```{mermaid}
+flowchart LR
+    A[Cooperation] --> B[Neutral]
+    B --> C[Conflict]
+```
+
+---
+
+## What One Observation Looks Like
+
+```text
+DATE: 2026-01-15
+ACTOR1: France
+ACTOR2: Russia
+EVENTCODE: 112
+TONE: -3.5 (runs from −100 to +100)
+LOCATION: Moscow
+SOURCE: Reuters
+```
+
+---
+
+## A Quick Look in R
+
+### Who Argentina Talks To, and How It Sounds
+
+```{r}
+#| eval: false
+#| echo: true
+library(dplyr)
+
+ev_tbl |>
+  # _PARTITIONTIME keeps the scan to one week, not the whole stream
+  filter(sql("_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')")) |>
+  filter(Actor1CountryCode == "ARG", !is.na(Actor2CountryCode)) |>
+  group_by(Actor2CountryCode) |>
+  summarise(n = n(), mean_tone = mean(AvgTone)) |>
+  arrange(desc(n)) |>
+  head(10)
+```
+
+
+![](Export/arg_tone.png){width=65% style="display:block;margin:auto;"}
+
+---
+## Another example: What happened in Paraguay over the last week?
+
+```{r}
+#| eval: false
+#| echo: true
+
+ev_tbl |>
+  # _PARTITIONTIME keeps the scan to one week
+  filter(sql("_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')")) |>
+  # events that happened in Paraguay, one row per event
+  filter(ActionGeo_CountryCode == "PA", IsRootEvent == 1) |>
+  count(EventCode, sort = TRUE) |>
+  head(10)
+```
+
+![](Export/paraguay_events.png){width=65% style="display:block;margin:auto;"}
+

@@ -1,0 +1,52 @@
+/*-- scss:defaults --*/
+
+/* Put theme variables here, e.g.
+$body-color: #222;
+$presentation-heading-color: #1d3c66;
+*/
+
+/*-- scss:rules --*/
+
+// Larger logo in the bottom-right corner
+.reveal .slide-logo {
+  max-height: 4.4rem !important;
+}
+
+// Global slide colours: dark navy background, red text.
+// :root is required because reveal paints the page background
+// on .reveal-viewport from the variables declared there.
+:root,
+.reveal {
+  --r-background-color: #090620;
+  --r-main-color: #DB3027;
+  --r-heading-color: #DB3027;
+  --r-link-color: #DB3027;
+}
+
+// Code blocks: dark panel instead of the theme's white one.
+// These selectors out-specify the theme's white `.reveal pre`
+// and `pre.sourceCode code` rules. No `span` selectors here:
+// they would beat the syntax highlighter's `code span.fu` rules.
+.reveal div.sourceCode {
+  border: none;
+}
+
+.reveal div.sourceCode,
+.reveal pre,
+.reveal pre code,
+.reveal pre.sourceCode code {
+  background-color: #14102e;
+  color: #e8e6f5;
+}
+
+.reveal pre,
+.reveal pre.sourceCode {
+  border-left: 4px solid #db3027;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+// Copy button icon is dark grey, invisible on the dark panel
+.reveal .code-copy-button .bi::before {
+  filter: invert(1);
+}

@@ -1,0 +1,20 @@
+---
+title: "T"
+format: revealjs
+---
+
+## Another example: What happened in Paraguay over the last week?
+
+```{r}
+#| eval: false
+1 + 1
+```
+
+![](RMA_logo_white.png){width=65% style="display:block;margin:auto;"}
+
+---
+
+## Slide two
+
+text
+
