@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Philippe Decker">
+
+<title>Measuring Strategic Hedging in Latin America</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="PhD_files/libs/clipboard/clipboard.min.js"></script>
+<script src="PhD_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="PhD_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="PhD_files/libs/quarto-html/popper.min.js"></script>
+<script src="PhD_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="PhD_files/libs/quarto-html/anchor.min.js"></script>
+<link href="PhD_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="PhD_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="PhD_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="PhD_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="PhD_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #DB3027;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #DB3027;
+background: #090620;
+      }
+</style>
+
+
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Measuring Strategic Hedging in Latin America</h1>
+            <p class="subtitle lead">PhD research proposal</p>
+                      </div>
+  </div>
+    
+  <div class="quarto-title-meta-author">
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Affiliation</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Philippe Decker <a href="mailto:Philippe.Decker@mil.be" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              Royal Military Academy
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">7/12/26</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="PhD.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<style>
+body {
+  text-align: justify;
+}
+</style>
+<section id="research-problem" class="level3">
+<h3 class="anchored" data-anchor-id="research-problem"><strong>Research Problem</strong></h3>
+<p>Latin America, long regarded as Washington’s backyard, has attracted renewed attention under the second Trump administration. Its National Security Strategy proclaims a “Trump Corollary” to the Monroe Doctrine and commits the United States to preventing non-hemispheric powers from gaining a strategic foothold in the region <span class="citation" data-cites="whitehouse2025">(<a href="#ref-whitehouse2025" role="doc-biblioref">The White House, 2025</a>)</span>. Since Javier Milei’s victory in Argentina in 2023, a wave of right-wing governments has taken office, most of them ideologically close to Washington. Brazil, Mexico and Uruguay remain the main exceptions. Yet this political realignment coincides with an economic trend pointing in the opposite direction. China has become the leading trading partner of a growing number of Latin American countries, among them Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina <span class="citation" data-cites="un_comtrade_database">(<a href="#ref-un_comtrade_database" role="doc-biblioref">United Nations Statistics Division, 2026</a>)</span>.</p>
+<p>The two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists <span class="citation" data-cites="prebisch1950_economic singer1950_distribution">(<a href="#ref-prebisch1950_economic" role="doc-biblioref">Prebisch, 1950</a>; <a href="#ref-singer1950_distribution" role="doc-biblioref">Singer, 1950</a>)</span>. Many depend on a handful of products sold to a single dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil <span class="citation" data-cites="un_comtrade_database">(<a href="#ref-un_comtrade_database" role="doc-biblioref">United Nations Statistics Division, 2026</a>)</span>. The dependence is asymmetric. Washington cannot replace China as a market for these exports, whereas China can, to a degree, diversify its sources of raw materials, which may give it growing political leverage over its suppliers. At the same time, the United States remains the hemisphere’s overwhelming military power and has shown that it is willing to use force, as the capture of Nicolás Maduro in January 2026 demonstrated <span class="citation" data-cites="elliott2026venezuela">(<a href="#ref-elliott2026venezuela" role="doc-biblioref">Elliott et al., 2026</a>)</span>. Governments must therefore stay on good terms with Washington, because the risk of coercion is real, while preserving an economic relationship with Beijing that they cannot afford to abandon. It is a delicate balancing act.</p>
+<p>Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 <span class="citation" data-cites="salazar_xirinachs_boeninger_2026_endogenous_governance">(<a href="#ref-salazar_xirinachs_boeninger_2026_endogenous_governance" role="doc-biblioref">Salazar-Xirinachs &amp; Boeninger Sempere, 2026</a>)</span>. If this pattern persists, the region may in a few years be politically more diverse while remaining economically dependent on China.</p>
+<p>How governments manage the risks of their relationships with both powers is the subject of this research. Hedging is the concept most often used to study how states preserve room for manoeuvre, but it was developed for Southeast Asia, and its transfer to a hierarchical order in which the hegemon is both the main security provider and a potential source of coercion is not straightforward <span class="citation" data-cites="haacke2019_concept kuik2021_hedging">(<a href="#ref-haacke2019_concept" role="doc-biblioref">Haacke, 2019</a>; <a href="#ref-kuik2021_hedging" role="doc-biblioref">Kuik, 2021</a>)</span>. The most systematic regional application measures hedging as a balance of trade and arms ties <span class="citation" data-cites="sims_lee_2025_hedging_hegemony">(<a href="#ref-sims_lee_2025_hedging_hegemony" role="doc-biblioref">Sims &amp; Lee, 2025</a>)</span>, which captures structural dependence at least as much as political choice.</p>
+<p>The research starts from the premise that governments and alignments change faster than economic structures, and it asks three questions. How can alignment be measured so as to separate structural dependence from political choice? Under what conditions do governments hedge, as opposed to adapting reactively to pressure or aligning ideologically? And how do changes of government and shifts in US and Chinese pressure alter these strategies, with what implications for strategic autonomy?</p>
+<p>–</p>
+<p>The intensification of great power rivalry between the United States, China, and Russia has placed weaker states under mounting pressure to align with one pole or another, making the study of alignment strategies one of the most pressing questions in contemporary international relations. This research project aims to classify the alignment behaviour of 20 Latin American states through measurable indicators, using multilayer network analysis.</p>
+<p>This work builds upon Sims and Lee’s <span class="citation" data-cites="sims_lee_2025_hedging_hegemony">(<a href="#ref-sims_lee_2025_hedging_hegemony" role="doc-biblioref">2025</a>)</span> Hedging Index for Latin America, which blends bilateral trade shares with arms procurement data from SIPRI’s Trend Indicator Value series. While methodologically innovative, the index conflates three analytically distinct phenomena, namely structural legacy dependency, reactive adaptation to external actor behaviour, and genuine strategic hedging. The Nicaragua case illustrates this most starkly. A government openly hostile to Washington scores 0.946 on the US-alignment scale, almost identical to Honduras, which hosts a long-standing US military presence at Soto Cano Air Base. This result reflects not strategic alignment but the invisibility of Russia, Nicaragua’s actual arms supplier, within a strictly bilateral US-China measurement framework. More broadly, the index treats trade flows and arms sales as signals of political alignment when they are often better understood as products of market structure and supplier dominance.</p>
+<p>To address these limitations, this research proposes to measure alignment behaviour across Latin America using multilayer network analysis, drawing on a richer set of indicators to map the evolving structure of great power competition in the hemisphere. Scholars have long examined how secondary states navigate the pressure resulting from great power rivalry through three primary strategies. Balancing involves forming coalitions to counter the strongest power <span class="citation" data-cites="waltz1979_theory walt1987_origins">(<a href="#ref-walt1987_origins" role="doc-biblioref">Walt, 1987</a>; <a href="#ref-waltz1979_theory" role="doc-biblioref">Waltz, 1979</a>)</span>, bandwagoning involves aligning with a dominant or threatening power for protection or gain <span class="citation" data-cites="schweller1994_bandwagoning">(<a href="#ref-schweller1994_bandwagoning" role="doc-biblioref">Schweller, 1994</a>)</span>, and hedging involves engaging multiple great powers simultaneously while avoiding firm commitment to any single actor <span class="citation" data-cites="goh2005_meeting haacke2019_concept kuik2021_hedging">(<a href="#ref-goh2005_meeting" role="doc-biblioref">Goh, 2005</a>; <a href="#ref-haacke2019_concept" role="doc-biblioref">Haacke, 2019</a>; <a href="#ref-kuik2021_hedging" role="doc-biblioref">Kuik, 2021</a>)</span>. The hedging literature has advanced considerably since Medeiros <span class="citation" data-cites="medeiros2005_strategic">(<a href="#ref-medeiros2005_strategic" role="doc-biblioref">2005</a>)</span> lamented that the concept was “highly underdeveloped both in international relations theory and security studies literature”, but it remains heavily focused on Southeast Asia.</p>
+<p>Koga <span class="citation" data-cites="koga2018_hedging">(<a href="#ref-koga2018_hedging" role="doc-biblioref">2018</a>)</span> revisited the concept systematically, situating it within the balancing-bandwagoning spectrum and arguing that states adopt hedging as a third strategic option under conditions of power shift and strategic uncertainty. Crucially, Koga argues that economic and military indicators alone are insufficient to classify alignment behaviour and that diplomatic factors must be incorporated as a complementary, if weaker, signal. Kuik <span class="citation" data-cites="kuik2021_hedging">(<a href="#ref-kuik2021_hedging" role="doc-biblioref">2021</a>)</span> developed this further, arguing that hedging is best understood not as a calculated grand strategy but as instinctive insurance-seeking behaviour driven by uncertainty about both the principal threat and the reliability of potential patrons, and that the concept travels beyond Southeast Asia to other regions facing analogous structural conditions. Despite this theoretical progress, systematic empirical measurement of alignment behaviour remains underdeveloped, particularly outside East Asia. Latin America is emerging as a central arena of geopolitical and geoeconomic competition, where the United States seeks to “reassert and enforce the Monroe Doctrine to restore American preeminence (…) [and] deny non-Hemispheric competitors the ability to position forces or other threatening capabilities” <span class="citation" data-cites="whitehouse2025">(<a href="#ref-whitehouse2025" role="doc-biblioref">The White House, 2025</a>)</span>, yet the region remains understudied in the quantitative hedging literature.</p>
+<p>The objective of this research is to address precisely this gap by investigating how Latin American states navigate great-power competition through multilayer network analysis. Specifically, it addresses three persistent limitations in existing measurement approaches.</p>
+<p>The first limitation concerns the conflation of pre-existing structural dependency with voluntary political alignment. Existing approaches that use bilateral trade flows and arms procurement data as alignment proxies risk measuring market structure rather than strategic preference. China is the dominant trading partner for the majority of Latin American states regardless of their political orientation, reflecting global commodity demand rather than deliberate alignment choice. US arms exports reflect supplier dominance and interoperability ecosystems rather than bilateral political deference. A country purchasing ammunition from the US or exporting copper to Chinese refineries is not necessarily signalling political alignment in either direction.</p>
+<p>The second limitation concerns the conflation of reactive adaptation with strategic hedging. As Koga <span class="citation" data-cites="koga2018_hedging">(<a href="#ref-koga2018_hedging" role="doc-biblioref">2018</a>)</span> notes, identifying hedging requires distinguishing it from mere “waiting for balancing”, and Kuik <span class="citation" data-cites="kuik2021_hedging">(<a href="#ref-kuik2021_hedging" role="doc-biblioref">2021</a>)</span> emphasises that states hedge because structural conditions compel them to, not because they have designed a deliberate multi-vector strategy. The empirical record from Latin America illustrates this distinction sharply. Bolivia’s rapid reorientation toward Washington following the 2025 election reflects reactive adaptation to domestic political change rather than a sustained hedging strategy, while Peru has joined Trump’s Shield of the Americas and continues to cooperate with China, with which it jointly operates the Chancay mega-port north of Lima. Collapsing these cases into a single alignment continuum obscures analytically important variation.</p>
+<p>The third limitation is the exclusive focus on the US-China dyad, which excludes other strategically significant actors. Russia’s security ties with Cuba, Nicaragua and, until the US intervention, Venezuela, and the EU’s normative and investment engagement through the Global Gateway across the region all constitute alignment-relevant relationships that a strictly bilateral framework cannot capture.</p>
+</section>
+<section id="theoretical-contribution" class="level3">
+<h3 class="anchored" data-anchor-id="theoretical-contribution"><strong>Theoretical Contribution</strong></h3>
+<p>The central theoretical contribution is a distinction between three forms of alignment behaviour that existing frameworks collapse into a single continuum. Pre-existing structural dependency refers to inherited trade, financial, and security ties that constrain short-term choices regardless of political preference, such as Argentina’s reliance on China’s currency swap line or Brazil’s dependence on Chinese soybean markets, which will likely persist regardless of who governs Brazil in the coming years. Reactive adaptation describes alignment shifts driven by external actor behaviour rather than deliberate strategic design. Examples include Bolivia’s rapid reorientation toward Washington under Paz following decades of estrangement under Morales, Honduras’ alignment with Washington following Trump’s explicit electoral intervention and the pardon of former president Hernández, who had been sentenced to 45 years in prison by a US court for drug trafficking, and Colombia’s foreign-policy shift under Abelardo de la Espriella after Gustavo Petro’s mandate. Strategic hedging, by contrast, denotes deliberate, sustained management of relationships with competing great powers to preserve policy autonomy, as illustrated by Peru’s purchase of US F-16 fighter jets alongside its acceptance of the Chinese-financed and jointly operated Chancay mega-port.</p>
+<p>Recent developments in Latin America provide ample empirical evidence for this theoretical debate. In multiple cases, what appears as multi-vector engagement is better explained by the simultaneous pull of Chinese economic indispensability and US political coercion, a dynamic that intensified markedly following the 2025 US National Security Strategy’s explicit invocation of a Trump Corollary to the Monroe Doctrine.</p>
+</section>
+<section id="measurement-framework" class="level3">
+<h3 class="anchored" data-anchor-id="measurement-framework"><strong>Measurement Framework</strong></h3>
+<p>The proposed Multilayer Hedging Index replaces the Sims and Lee bilateral trade and arms dyad with a set of indicators selected specifically to capture voluntary political alignment rather than structural dependency. The indicators are grouped into three layers, each capturing a distinct dimension of alignment behaviour.</p>
+<p>The first layer covers diplomatic and institutional signalling. It includes UNGA voting patterns on contested resolutions, such as votes on Ukraine, Gaza, and human rights mechanisms; membership of the Americas Counter-Cartel Coalition (ACCC, also known as Trump’s Shield of the Americas), which currently comprises 19 member nations and serves as an explicit US alignment instrument; membership of the World AI Cooperation Organisation (WAICO), which Beijing launched in 2026 in competition with the US-anchored Pax Silica framework; continued membership of, or withdrawal from, the International Criminal Court, given US pressure to exit the institution; and free trade agreements with China, which Beijing has concluded with Chile, Costa Rica, Ecuador, Nicaragua, and Peru.</p>
+<p>The second layer covers economic and financial alignment signals that go beyond raw trade volumes. It includes the stock of Chinese foreign direct investment relative to GDP, which captures structural economic penetration more meaningfully than bilateral trade flows; membership of the Belt and Road Initiative (BRI) and the status of specific BRI projects; Huawei’s penetration of national 5G infrastructure; and the imposition of US tariffs or equivalent measures, as a proxy for Washington’s assessment of each country’s alignment.</p>
+<p>The third layer covers security alignment signals. It includes membership of the Shield of the Americas; engagement with US-linked private security actors, including cooperation agreements involving entities associated with Erik Prince, the founder of Blackwater, in Ecuador and Haiti; bilateral security agreements with the US; and the nature and conditionality of military assistance.</p>
+</section>
+<section id="expected-contribution" class="level3">
+<h3 class="anchored" data-anchor-id="expected-contribution"><strong>Expected Contribution</strong></h3>
+<p>This research makes three distinct contributions. Theoretically, it aims to provide a systematic operationalisation of the distinction between reactive adaptation and strategic hedging in Latin America. Methodologically, it introduces a multilayer network approach to alignment measurement that is more sensitive to the multidimensional nature of great power competition than existing single-index approaches. Empirically, it produces a comprehensive, reproducible alignment dataset for Latin America at a moment when the region is undergoing its most significant geopolitical reorientation since the Cold War.</p>
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-elliott2026venezuela" class="csl-entry" role="listitem">
+Elliott, R. F., Romero, S., &amp; Wong, E. (2026, August 28). Trump says <span>U.S.</span> Has deal for control of large share of <span>Venezuela</span>’s oil. <em>The New York Times</em>. <a href="https://www.nytimes.com/2026/08/28/business/trump-venezuela-oil-deal.html">https://www.nytimes.com/2026/08/28/business/trump-venezuela-oil-deal.html</a>
+</div>
+<div id="ref-goh2005_meeting" class="csl-entry" role="listitem">
+Goh, E. (2005). <em>Meeting the <span>China</span> challenge: The <span>U.S.</span> In southeast asian regional security strategies</em>. East-West Center.
+</div>
+<div id="ref-haacke2019_concept" class="csl-entry" role="listitem">
+Haacke, J. (2019). The concept of hedging and its application to southeast asia: A critique and a proposal for a modified conceptual and methodological framework. <em>International Relations of the Asia-Pacific</em>, <em>19</em>(3), 375–417.
+</div>
+<div id="ref-koga2018_hedging" class="csl-entry" role="listitem">
+Koga, K. (2018). The concept of <span>“hedging”</span> revisited: The case of <span>Japan</span>’s foreign policy strategy in <span>East Asia</span>’s power shift. <em>International Studies Review</em>, <em>20</em>(4), 633–660. <a href="https://doi.org/10.1093/isr/vix059">https://doi.org/10.1093/isr/vix059</a>
+</div>
+<div id="ref-kuik2021_hedging" class="csl-entry" role="listitem">
+Kuik, C.-C. (2021). Getting hedging right: A small-state perspective. <em>China International Strategy Review</em>, <em>3</em>, 300–315. <a href="https://doi.org/10.1007/s42533-021-00089-5">https://doi.org/10.1007/s42533-021-00089-5</a>
+</div>
+<div id="ref-medeiros2005_strategic" class="csl-entry" role="listitem">
+Medeiros, E. S. (2005). Strategic hedging and the future of <span>Asia-Pacific</span> stability. <em>The Washington Quarterly</em>, <em>29</em>(1), 145–167.
+</div>
+<div id="ref-prebisch1950_economic" class="csl-entry" role="listitem">
+Prebisch, R. (1950). <em>The economic development of <span>Latin America</span> and its principal problems</em> (E/CN.12/89/Rev.1). <span>United Nations, Economic Commission for Latin America</span>; United Nations.
+</div>
+<div id="ref-salazar_xirinachs_boeninger_2026_endogenous_governance" class="csl-entry" role="listitem">
+Salazar-Xirinachs, J. M., &amp; Boeninger Sempere, A. (2026). <em>Endogenous governance: Theory, data and tools for escaping the trap of ineffective governance in latin america</em> (LC/TS.2026/22). Economic Commission for Latin America; the Caribbean. <a href="https://repositorio.cepal.org/server/api/core/bitstreams/17aa5cda-8f19-4b4f-a352-038a4ef2bef6/content">https://repositorio.cepal.org/server/api/core/bitstreams/17aa5cda-8f19-4b4f-a352-038a4ef2bef6/content</a>
+</div>
+<div id="ref-schweller1994_bandwagoning" class="csl-entry" role="listitem">
+Schweller, R. L. (1994). Bandwagoning for profit: Bringing the revisionist state back in. <em>International Security</em>, <em>19</em>(1), 72–107.
+</div>
+<div id="ref-sims_lee_2025_hedging_hegemony" class="csl-entry" role="listitem">
+Sims, J. P., &amp; Lee, B. T. F. (2025). Hedging under hegemony: Domestic pathways to autonomy in latin america. <em>Frontiers in Political Science</em>, <em>7</em>, 1658413. <a href="https://doi.org/10.3389/fpos.2025.1658413">https://doi.org/10.3389/fpos.2025.1658413</a>
+</div>
+<div id="ref-singer1950_distribution" class="csl-entry" role="listitem">
+Singer, H. W. (1950). The distribution of gains between investing and borrowing countries. <em>The American Economic Review</em>, <em>40</em>(2), 473–485.
+</div>
+<div id="ref-whitehouse2025" class="csl-entry" role="listitem">
+The White House. (2025). <em>National security strategy</em>. The White House. <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf">https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf</a>
+</div>
+<div id="ref-un_comtrade_database" class="csl-entry" role="listitem">
+United Nations Statistics Division. (2026). <em>UN comtrade database</em> [Data set]. United Nations. <a href="https://comtradeplus.un.org/">https://comtradeplus.un.org/</a>
+</div>
+<div id="ref-walt1987_origins" class="csl-entry" role="listitem">
+Walt, S. M. (1987). <em>The origins of alliances</em>. Cornell University Press.
+</div>
+<div id="ref-waltz1979_theory" class="csl-entry" role="listitem">
+Waltz, K. N. (1979). <em>Theory of international politics</em>. Addison-Wesley.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

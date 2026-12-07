@@ -1,5 +1,5 @@
 ---
-title: "Measuring Strategic Hedging in Latin America: A Multilayer Network Approach"
+title: "Measuring Strategic Hedging in Latin America"
 subtitle: "PhD research proposal"
 
 format:
@@ -17,7 +17,7 @@ author:
   affiliation: Royal Military Academy
 
 bibliography: references.bib
-csl: apa
+csl: apa.csl
 
 date: today
 date-format: "D/M/YY"
@@ -35,6 +35,18 @@ body {
 ```
 
 ### **Research Problem**
+
+Latin America, long regarded as Washington's backyard, has attracted renewed attention under the second Trump administration. Its National Security Strategy proclaims a "Trump Corollary" to the Monroe Doctrine and commits the United States to preventing non-hemispheric powers from gaining a strategic foothold in the region [@whitehouse2025]. Since Javier Milei's victory in Argentina in 2023, a wave of right-wing governments has taken office, most of them ideologically close to Washington. Brazil, Mexico and Uruguay remain the main exceptions. Yet this political realignment coincides with an economic trend pointing in the opposite direction. China has become the leading trading partner of a growing number of Latin American countries, among them Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+
+The two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists [@prebisch1950_economic; @singer1950_distribution]. Many depend on a handful of products sold to a single dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil [@un_comtrade_database]. The dependence is asymmetric. Washington cannot replace China as a market for these exports, whereas China can, to a degree, diversify its sources of raw materials, which may give it growing political leverage over its suppliers. At the same time, the United States remains the hemisphere's overwhelming military power and has shown that it is willing to use force, as the capture of Nicolás Maduro in January 2026 demonstrated [@elliott2026venezuela]. Governments must therefore stay on good terms with Washington, because the risk of coercion is real, while preserving an economic relationship with Beijing that they cannot afford to abandon. It is a delicate balancing act.
+
+Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 [@salazar_xirinachs_boeninger_2026_endogenous_governance]. If this pattern persists, the region may in a few years be politically more diverse while remaining economically dependent on China.
+
+How governments manage the risks of their relationships with both powers is the subject of this research. Hedging is the concept most often used to study how states preserve room for manoeuvre, but it was developed for Southeast Asia, and its transfer to a hierarchical order in which the hegemon is both the main security provider and a potential source of coercion is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging as a balance of trade and arms ties [@sims_lee_2025_hedging_hegemony], which captures structural dependence at least as much as political choice.
+
+The research starts from the premise that governments and alignments change faster than economic structures, and it asks three questions. How can alignment be measured so as to separate structural dependence from political choice? Under what conditions do governments hedge, as opposed to adapting reactively to pressure or aligning ideologically? And how do changes of government and shifts in US and Chinese pressure alter these strategies, with what implications for strategic autonomy?
+
+--
 
 The intensification of great power rivalry between the United States, China, and Russia has placed weaker states under mounting pressure to align with one pole or another, making the study of alignment strategies one of the most pressing questions in contemporary international relations. This research project aims to classify the alignment behaviour of 20 Latin American states through measurable indicators, using multilayer network analysis.
 
