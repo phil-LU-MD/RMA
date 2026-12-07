@@ -26,7 +26,7 @@ logo:
 - How it works
 - What researchers and analysts can do with it
 
----
+------------------------------------------------------------------------
 
 ## Why GDELT?
 
@@ -41,7 +41,7 @@ Challenges:
 
 GDELT was created to transform this information into structured, searchable data.
 
----
+------------------------------------------------------------------------
 
 ## What is GDELT?
 
@@ -55,7 +55,7 @@ It extracts:
 - Themes
 - Sentiment (Tone)
 
----
+------------------------------------------------------------------------
 
 ## How Does GDELT Work?
 
@@ -75,19 +75,41 @@ flowchart TD
     E --> F
 ```
 
----
+::: notes
+GDELT applies NLP to news articles to extract structured information, identify relevant actors and themes, and analyse the tone and content of the coverage.
+
+For example, in an article about Brazil's president meeting China's president to discuss Huawei's investment in telecommunications, NLP helps the system process the text, identify the people, countries and company mentioned, and recognise the broader topics being discussed, such as technology, investment and international relations. This makes it possible to analyse large volumes of news systematically rather than reading each article individually.
+
+Entity recognition is the process through which GDELT identifies and classifies the people, organisations, companies, countries and locations mentioned in news articles.
+
+For example, in an article about a meeting between Brazil's president and China's president to discuss Huawei's investment in telecommunications, the system identifies the relevant entities: Brazil, China, the two presidents and Huawei.
+:::
+
+------------------------------------------------------------------------
 
 ## What Data Are Available?
 
-| Dataset | Purpose |
-|----------|----------|
-| Events | Structured political and social events |
-| Mentions | Media attention and visibility |
-| GKG | Themes, persons, organizations |
-| Visual GKG | Information extracted from images |
-| DOC API | Article retrieval and search |
+| Dataset    | Purpose                                |
+|------------|----------------------------------------|
+| Events     | Structured political and social events |
+| Mentions   | Media attention and visibility         |
+| GKG        | Themes, persons, organizations         |
+| Visual GKG | Information extracted from images      |
+| DOC API    | Article retrieval and search           |
 
----
+::: notes
+**Events**: Records coded interactions between actors, such as cooperation, criticism or conflict.
+
+**Mentions**: Tracks how frequently countries, organisations and other entities appear in news coverage.
+
+**GKG**: Identifies the people, organisations, locations, themes and relationships mentioned in articles.
+
+**Visual GKG:** Extracts information from images and visual content accompanying news coverage.
+
+**DOC API**: Allows users to search for and retrieve individual news articles matching specified criteria.
+:::
+
+------------------------------------------------------------------------
 
 ## From Text to Data
 
@@ -97,15 +119,15 @@ Example article:
 
 GDELT extracts:
 
-| Variable | Example |
-|-----------|-----------|
-| Actor 1 | France |
-| Actor 2 | Russia |
-| Action | Sanction |
-| Location | Russia |
-| Tone | Negative |
+| Variable | Example  |
+|----------|----------|
+| Actor 1  | France   |
+| Actor 2  | Russia   |
+| Action   | Sanction |
+| Location | Russia   |
+| Tone     | Negative |
 
----
+------------------------------------------------------------------------
 
 ## The Event Coding System
 
@@ -128,11 +150,11 @@ flowchart LR
     B --> C[Conflict]
 ```
 
----
+------------------------------------------------------------------------
 
 ## What One Observation Looks Like
 
-```text
+``` text
 DATE: 2026-01-15
 ACTOR1: France
 ACTOR2: Russia
@@ -142,7 +164,7 @@ LOCATION: Moscow
 SOURCE: Reuters
 ```
 
----
+------------------------------------------------------------------------
 
 ## A Quick Look in R
 
@@ -163,10 +185,9 @@ ev_tbl |>
   head(10)
 ```
 
+![](Export/arg_tone.png){width="65%" style="display:block;margin:auto;"}
 
-![](Export/arg_tone.png){width=65% style="display:block;margin:auto;"}
-
----
+------------------------------------------------------------------------
 
 ## Another example: What happened in Paraguay over the last week?
 
@@ -183,12 +204,12 @@ ev_tbl |>
   head(10)
 ```
 
-![](Export/paraguay_events.png){width=65% style="display:block;margin:auto;"}
+![](Export/paraguay_events.png){width="65%" style="display:block;margin:auto;"}
 
-
----
+------------------------------------------------------------------------
 
 ## Who talks to whom in Paraguay?
+
 ### GDELT has its limits
 
 ```{r}
@@ -225,35 +246,44 @@ ev_tbl |>
   head(4)
 ```
 
-![](Export/paraguay_actors.png){width=72% style="display:block;margin:auto;"}
+![](Export/paraguay_actors.png){width="72%" style="display:block;margin:auto;"}
 
-
----
-
+------------------------------------------------------------------------
 
 ## What got reported, not what happened
 
-![](Export/interaction_summary.png){width=80% style="display:block;margin:auto;"}
-
+![](Export/interaction_summary.png){width="80%" style="display:block;margin:auto;"}
 
 ::: {style="font-size: 0.55em;"}
 Caveats: GDELT draws heavily on Western, English-language media, so US interactions far outnumber Chinese ones (e.g. Colombia: 7,665 with the US vs 280 with China), and the US pairs are more likely to be coded positively. Read the bars as shares of what was reported, not of all real-world exchanges. The China pairs rest on few events (280-2,436), so small differences mean little.
 :::
 
----
+
+::: {.notes}
+A genuinely cooperative China event reported inside a critical piece ("China signs port deal amid spying concerns") inherits the negative language.
+:::
+
+------------------------------------------------------------------------
 
 ## Huawei in South America
 
-:::: {.columns}
+::::: columns
 ::: {.column width="50%"}
-![](Export/huawei_framing_overall.png){width=100%}
+![](Export/huawei_framing_overall.png){width="100%"}
 :::
-::: {.column width="50%"}
-![](Export/huawei_presence_map.png){width=100%}
-:::
-::::
 
----
+::: {.column width="50%"}
+![](Export/huawei_presence_map.png){width="100%"}
+:::
+:::::
+
+------------------------------------------------------------------------
+
+## Framing over time
+
+![](Export/huawei_argentina_trend.png){width="70%" style="display:block;margin:auto;"}
+
+------------------------------------------------------------------------
 
 ## What Can We Do With GDELT?
 
@@ -266,14 +296,13 @@ Caveats: GDELT draws heavily on Western, English-language media, so US interacti
 - Election monitoring
 - Crisis tracking
 
----
-
+------------------------------------------------------------------------
 
 ## Strengths and Limitations
 
-:::{.columns}
-:::{.column width="50%"}
-**Strengths**  
+::::: columns
+::: {.column width="50%"}
+**Strengths**
 
 - Massive scale
 - Near real-time updates
@@ -281,8 +310,9 @@ Caveats: GDELT draws heavily on Western, English-language media, so US interacti
 - Historical depth
 - Open access
 :::
-:::{.column width="50%"}
-**Limitations**  
+
+::: {.column width="50%"}
+**Limitations**
 
 - Media bias
 - Uneven geographic coverage
@@ -290,9 +320,9 @@ Caveats: GDELT draws heavily on Western, English-language media, so US interacti
 - News coverage ≠ reality
 - Tone reflects the language used in an article, not necessarily sentiment toward a specific actor
 :::
-:::
+:::::
 
----
+------------------------------------------------------------------------
 
 ## Tools for Working with GDELT
 
@@ -303,5 +333,3 @@ Caveats: GDELT draws heavily on Western, English-language media, so US interacti
 - Tableau
 - Gephi
 - QGIS
-
-

@@ -6,8 +6,8 @@
 <script src="what_is_gdelt_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="what_is_gdelt_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="what_is_gdelt_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="what_is_gdelt_files/libs/quarto-html/quarto-syntax-highlighting-6453f418aeef366c23116eb9cb0b6816.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+<link href="what_is_gdelt_files/libs/quarto-html/quarto-syntax-highlighting-23bbe8b5e4efc1e257f6d59dce478b08.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
 
   <meta name="author" content="Philippe Decker">
   <title>Understanding GDELT</title>
@@ -20,13 +20,10 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -209,12 +206,12 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Philippe Decker
+Philippe Decker 
 </div>
 </div>
 </div>
 
-  <p class="date">03.12.26</p>
+  <p class="date">07.12.26</p>
 </section>
 <section id="the-global-database-of-events-language-and-tone" class="slide level2">
 <h2>The Global Database of Events, Language and Tone</h2>
@@ -274,6 +271,22 @@ Philippe Decker
 </div>
 </div>
 </div>
+<aside class="notes">
+<p>GDELT applies NLP to news articles to extract structured information, identify relevant actors and themes, and analyse the tone and content of the coverage.</p>
+<p>For example, in an article about Brazil’s president meeting China’s president to discuss Huawei’s investment in telecommunications, NLP helps the system process the text, identify the people, countries and company mentioned, and recognise the broader topics being discussed, such as technology, investment and international relations. This makes it possible to analyse large volumes of news systematically rather than reading each article individually.</p>
+<p>Entity recognition is the process through which GDELT identifies and classifies the people, organisations, companies, countries and locations mentioned in news articles.</p>
+<p>For example, in an article about a meeting between Brazil’s president and China’s president to discuss Huawei’s investment in telecommunications, the system identifies the relevant entities: Brazil, China, the two presidents and Huawei.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-data-are-available" class="slide level2">
 <h2>What Data Are Available?</h2>
@@ -307,6 +320,23 @@ Philippe Decker
 </tr>
 </tbody>
 </table>
+<aside class="notes">
+<p><strong>Events</strong>: Records coded interactions between actors, such as cooperation, criticism or conflict.</p>
+<p><strong>Mentions</strong>: Tracks how frequently countries, organisations and other entities appear in news coverage.</p>
+<p><strong>GKG</strong>: Identifies the people, organisations, locations, themes and relationships mentioned in articles.</p>
+<p><strong>Visual GKG:</strong> Extracts information from images and visual content accompanying news coverage.</p>
+<p><strong>DOC API</strong>: Allows users to search for and retrieve individual news articles matching specified criteria.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="from-text-to-data" class="slide level2">
 <h2>From Text to Data</h2>
@@ -376,41 +406,41 @@ Philippe Decker
 </section>
 <section id="what-one-observation-looks-like" class="slide level2">
 <h2>What One Observation Looks Like</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>DATE: 2026-01-15</span>
-<span id="cb1-2"><a href="" aria-label="2"></a>ACTOR1: France</span>
-<span id="cb1-3"><a href="" aria-label="3"></a>ACTOR2: Russia</span>
-<span id="cb1-4"><a href="" aria-label="4"></a>EVENTCODE: 112</span>
-<span id="cb1-5"><a href="" aria-label="5"></a>TONE: -3.5 (runs from −100 to +100)</span>
-<span id="cb1-6"><a href="" aria-label="6"></a>LOCATION: Moscow</span>
-<span id="cb1-7"><a href="" aria-label="7"></a>SOURCE: Reuters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href=""></a>DATE: 2026-01-15</span>
+<span id="cb1-2"><a href=""></a>ACTOR1: France</span>
+<span id="cb1-3"><a href=""></a>ACTOR2: Russia</span>
+<span id="cb1-4"><a href=""></a>EVENTCODE: 112</span>
+<span id="cb1-5"><a href=""></a>TONE: -3.5 (runs from −100 to +100)</span>
+<span id="cb1-6"><a href=""></a>LOCATION: Moscow</span>
+<span id="cb1-7"><a href=""></a>SOURCE: Reuters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="a-quick-look-in-r" class="slide level2">
 <h2>A Quick Look in R</h2>
 <h3 id="who-argentina-talks-to-and-how-it-sounds">Who Argentina Talks To, and How It Sounds</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb2-2"><a href="" aria-label="2"></a></span>
-<span id="cb2-3"><a href="" aria-label="3"></a>ev_tbl <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href="" aria-label="4"></a>  <span class="co"># _PARTITIONTIME keeps the scan to one week, not the whole stream</span></span>
-<span id="cb2-5"><a href="" aria-label="5"></a>  <span class="fu">filter</span>(<span class="fu">sql</span>(<span class="st">"_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-6"><a href="" aria-label="6"></a>  <span class="fu">filter</span>(Actor1CountryCode <span class="sc">==</span> <span class="st">"ARG"</span>, <span class="sc">!</span><span class="fu">is.na</span>(Actor2CountryCode)) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="" aria-label="7"></a>  <span class="fu">group_by</span>(Actor2CountryCode) <span class="sc">|&gt;</span></span>
-<span id="cb2-8"><a href="" aria-label="8"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean_tone =</span> <span class="fu">mean</span>(AvgTone)) <span class="sc">|&gt;</span></span>
-<span id="cb2-9"><a href="" aria-label="9"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="" aria-label="10"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-2"><a href=""></a></span>
+<span id="cb2-3"><a href=""></a>ev_tbl <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href=""></a>  <span class="co"># _PARTITIONTIME keeps the scan to one week, not the whole stream</span></span>
+<span id="cb2-5"><a href=""></a>  <span class="fu">filter</span>(<span class="fu">sql</span>(<span class="st">"_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href=""></a>  <span class="fu">filter</span>(Actor1CountryCode <span class="sc">==</span> <span class="st">"ARG"</span>, <span class="sc">!</span><span class="fu">is.na</span>(Actor2CountryCode)) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href=""></a>  <span class="fu">group_by</span>(Actor2CountryCode) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href=""></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean_tone =</span> <span class="fu">mean</span>(AvgTone)) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href=""></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href=""></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <img data-src="Export/arg_tone.png" style="display:block;margin:auto;;width:65.0%" class="r-stretch"></section>
 <section id="another-example-what-happened-in-paraguay-over-the-last-week" class="slide level2">
 <h2>Another example: What happened in Paraguay over the last week?</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>ev_tbl <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="" aria-label="2"></a>  <span class="co"># _PARTITIONTIME keeps the scan to one week</span></span>
-<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="fu">filter</span>(<span class="fu">sql</span>(<span class="st">"_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="" aria-label="4"></a>  <span class="co"># events that happened in Paraguay, one row per event</span></span>
-<span id="cb3-5"><a href="" aria-label="5"></a>  <span class="fu">filter</span>(ActionGeo_CountryCode <span class="sc">==</span> <span class="st">"PA"</span>, IsRootEvent <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a href="" aria-label="6"></a>  <span class="fu">count</span>(EventCode, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a href="" aria-label="7"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>ev_tbl <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href=""></a>  <span class="co"># _PARTITIONTIME keeps the scan to one week</span></span>
+<span id="cb3-3"><a href=""></a>  <span class="fu">filter</span>(<span class="fu">sql</span>(<span class="st">"_PARTITIONTIME BETWEEN TIMESTAMP('2026-11-25') AND TIMESTAMP('2026-12-01')"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href=""></a>  <span class="co"># events that happened in Paraguay, one row per event</span></span>
+<span id="cb3-5"><a href=""></a>  <span class="fu">filter</span>(ActionGeo_CountryCode <span class="sc">==</span> <span class="st">"PA"</span>, IsRootEvent <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href=""></a>  <span class="fu">count</span>(EventCode, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href=""></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <img data-src="Export/paraguay_events.png" style="display:block;margin:auto;;width:65.0%" class="r-stretch"></section>
@@ -425,6 +455,19 @@ Philippe Decker
 <img data-src="Export/interaction_summary.png" style="display:block;margin:auto;;width:80.0%" class="r-stretch"><div style="font-size: 0.55em;">
 <p>Caveats: GDELT draws heavily on Western, English-language media, so US interactions far outnumber Chinese ones (e.g.&nbsp;Colombia: 7,665 with the US vs 280 with China), and the US pairs are more likely to be coded positively. Read the bars as shares of what was reported, not of all real-world exchanges. The China pairs rest on few events (280-2,436), so small differences mean little.</p>
 </div>
+<aside class="notes">
+<p>A genuinely cooperative China event reported inside a critical piece (“China signs port deal amid spying concerns”) inherits the negative language.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="huawei-in-south-america" class="slide level2">
 <h2>Huawei in South America</h2>
@@ -435,6 +478,10 @@ Philippe Decker
 <p><img data-src="Export/huawei_presence_map.png" style="width:100.0%"></p>
 </div></div>
 </section>
+<section id="framing-over-time" class="slide level2">
+<h2>Framing over time</h2>
+
+<img data-src="Export/huawei_argentina_trend.png" style="display:block;margin:auto;;width:70.0%" class="r-stretch"></section>
 <section id="what-can-we-do-with-gdelt" class="slide level2">
 <h2>What Can We Do With GDELT?</h2>
 <ul>
@@ -701,80 +748,42 @@ Philippe Decker
       });
     </script>
     
-
     <script>
-
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
       // slide changes (different for each slide format).
-
       (function () {
-
         // dispatch for htmlwidgets
-
         function fireSlideEnter() {
-
           const event = window.document.createEvent("Event");
-
           event.initEvent("slideenter", true, true);
-
           window.document.dispatchEvent(event);
-
         }
-
-    
 
         function fireSlideChanged(previousSlide, currentSlide) {
-
           fireSlideEnter();
 
-    
-
           // dispatch for shiny
-
           if (window.jQuery) {
-
             if (previousSlide) {
-
               window.jQuery(previousSlide).trigger("hidden");
-
             }
-
             if (currentSlide) {
-
               window.jQuery(currentSlide).trigger("shown");
-
             }
-
           }
-
         }
-
-    
 
         // hookup for slidy
-
         if (window.w3c_slidy) {
-
           window.w3c_slidy.add_observer(function (slide_num) {
-
             // slide_num starts at position 1
-
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
           });
-
         }
 
-    
-
       })();
-
     </script>
-
-    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

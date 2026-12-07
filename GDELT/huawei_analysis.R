@@ -15,7 +15,7 @@
 suppressPackageStartupMessages({
   library(dplyr); library(tidyr); library(stringr); library(purrr)
   library(ggplot2); library(igraph); library(ggraph); library(maps); library(scales)
-  library(tidygraph); library(forcats)
+  library(tidygraph); library(forcats); library(patchwork)
 })
 
 dir.create("export", showWarnings = FALSE)
@@ -106,11 +106,18 @@ cat_rules <- list(
   "Economic"          = "TRADE|INVEST|FDI|JOBS|STOCKMARKET|ECON_|EPU_POLICY|EPU_ECONOMY|ICT_INFRASTRUCTURE|TELECOM|BROADBAND|NETWORK|INFRASTRUCTURE|BUSINESS|MARKET|EXPORT|IMPORT|PRICE|WB_667|WB_286|WB_135|WB_1803|WB_672|WB_2368|WB_698"
 )
 cat_levels <- c("Cooperation", "Economic", "Security concerns", "Political pressure", "Autonomy")
-assign_cat <- function(theme) {
-  for (cat in names(cat_rules)) if (str_detect(theme, regex(cat_rules[[cat]]))) return(cat)
-  NA_character_
+# Compiled once and applied as a single pass per category (first match wins,
+# in the order of cat_rules): ~590k unique themes, so a per-theme loop is slow.
+cat_res <- lapply(cat_rules, regex)
+assign_cats <- function(theme) {
+  out <- rep(NA_character_, length(theme))
+  for (cat in names(cat_res)) {
+    hit <- is.na(out) & str_detect(theme, cat_res[[cat]])
+    out[hit] <- cat
+  }
+  out
 }
-theme_l <- theme_l |> mutate(category = vapply(theme, assign_cat, ""))
+theme_l <- theme_l |> mutate(category = assign_cats(theme))
 art_cats <- theme_l |> filter(!is.na(category)) |> distinct(id, category)
 
 # dominant category per article by salience priority
@@ -260,5 +267,133 @@ net_plot <- ggraph(g, layout = "manual", x = V(g)$x, y = V(g)$y) +
         plot.subtitle = element_text(size = 8, colour = "grey35"),
         plot.margin = margin(10, 70, 10, 70))
 ggsave("export/huawei_network.png", net_plot, width = 11, height = 8.5, dpi = 300, bg = "white")
+
+# ---- 5. Argentina over time ------------------------------------------------
+# Same five-category scheme as above, but for one country over two years.
+#
+# Data: BigQuery gdelt-bq.gdeltv2.gkg_partitioned, 2025-01-01..2026-12-03,
+# articles whose V2Organizations contains "Huawei" and V2Locations contains
+# "#AR#". Cached to data/huawei_argentina_gkg.rds (~350 GB scan, run once).
+#
+#   library(bigrquery); bq_auth()
+#   sql <- "
+#   SELECT GKGRECORDID, SourceCommonName, V2Tone, V2Themes, V2Locations, V2Organizations
+#   FROM `gdelt-bq.gdeltv2.gkg_partitioned`
+#   WHERE _PARTITIONTIME BETWEEN TIMESTAMP('2025-01-01') AND TIMESTAMP('2026-12-03')
+#     AND V2Organizations LIKE '%Huawei%'
+#     AND V2Locations LIKE '%#AR#%'"
+#   hu_ar <- bq_table_download(bq_project_query("helical-sled-345619", sql))
+#   saveRDS(hu_ar, "data/huawei_argentina_gkg.rds")
+#
+# CAVEAT: the GKG location field is weakly tied to the story. Of 956
+# Argentina-tagged articles only 107 have Argentina as the first location, and
+# none come from Argentine outlets (top sources: 163.com, sina.com.cn, baidu,
+# prnewswire, brasil247). So this chart is "how GDELT's Huawei coverage that
+# mentions Argentina is framed", NOT how Argentine media frame Huawei. Argentina
+# is a mention, not the dateline.
+#
+# A DOC API pull restricted to Argentine outlets ("huawei sourcecountry:AR",
+# 2025-01-01..2026-12-03) returns 2 articles, both from argentinastar.com and
+# both syndicated Chinese wire copy. The control query "milei sourcecountry:AR"
+# returns results, so the filter works: there is simply no Argentine-outlet
+# Huawei corpus to frame. Read it as a coverage artefact.
+
+hu_ar <- readRDS("data/huawei_argentina_gkg.rds") |>
+  mutate(
+    id     = GKGRECORDID,
+    date   = as.Date(substr(GKGRECORDID, 1, 8), format = "%Y%m%d"),
+    month  = as.Date(format(date, "%Y-%m-01")),
+    source = tolower(sub("^www\\.", "", SourceCommonName)),
+    tone   = as.numeric(sub(",.*$", "", V2Tone))
+  ) |>
+  # December 2026 is partial (to the 3rd); drop it from the trend
+  filter(month < as.Date("2026-12-01"))
+
+theme_ar <- hu_ar |> transmute(id, theme = purrr::map(V2Themes, split_codes)) |>
+  unnest_longer(theme) |> distinct(id, theme) |>
+  mutate(category = assign_cats(theme))
+art_cats_ar <- theme_ar |> filter(!is.na(category)) |> distinct(id, category)
+
+dominant_ar <- art_cats_ar |>
+  mutate(rank = match(category, priority)) |>
+  group_by(id) |> slice_min(rank, n = 1, with_ties = FALSE) |> ungroup() |>
+  select(id, dominant = category)
+
+hu_ar <- hu_ar |> left_join(dominant_ar, by = "id") |>
+  mutate(dominant = factor(coalesce(dominant, "Other"), levels = c(cat_levels, "Other")))
+
+# Smoothed monthly composition: ~35 Argentina articles a month, so a single
+# month's share is very noisy (±7-10 pp). Each point pools the month with its
+# two neighbours; with ~100 articles per window the shares are stable enough.
+ar_months <- seq(min(hu_ar$month), max(hu_ar$month), by = "1 month")
+
+ar_roll <- purrr::map(ar_months, \(m) {
+  hu_ar |> filter(month >= m - 31, month <= m + 31) |>
+    count(dominant) |> mutate(month = m, n_window = sum(n), share = n / sum(n))
+}) |> list_rbind() |>
+  # a category with no articles in a window needs an explicit zero: with a
+  # missing row, position_stack interpolates across the gap and the stack can
+  # rise above 100%
+  complete(month, dominant, fill = list(n = 0L, share = 0))
+
+cat("median articles per 3-month window:", median(unique(ar_roll$n_window), na.rm = TRUE), "\n")
+
+# Stacked area over time + monthly volume. Direct labels instead of a legend:
+# each sits inside its own band, at the month where that band is widest, so
+# even the thin categories fit.
+ar_last_m <- max(ar_roll$month)
+x_min <- min(ar_roll$month) - 15
+x_max <- ar_last_m + 20
+x_breaks <- seq(as.Date("2025-01-01"), by = "3 months", length.out = 8)
+
+# One label per band, at the month where that band is deepest, centred in it.
+# Stacking runs bottom-up through the reversed factor levels, so accumulate
+# in that order to find each band's midpoint.
+ar_lab <- ar_roll |>
+  arrange(month, desc(as.integer(dominant))) |>
+  group_by(month) |>
+  mutate(mid = cumsum(share) - share / 2) |>
+  ungroup() |>
+  group_by(dominant) |>
+  slice_max(share, n = 1, with_ties = FALSE) |>
+  ungroup()
+
+lab_cols <- setNames(rep("white", length(cat_levels) + 1L), c(cat_levels, "Other"))
+lab_cols["Other"] <- "grey35"
+
+p_ar_main <- ggplot(ar_roll, aes(x = month, y = share, fill = dominant)) +
+  geom_area(position = "stack", colour = NA) +
+  geom_text(data = ar_lab, aes(x = month, y = mid, label = dominant, colour = dominant),
+            size = 3, fontface = "bold", show.legend = FALSE) +
+  scale_fill_manual(values = cat_cols, guide = "none") +
+  scale_colour_manual(values = lab_cols, guide = "none") +
+  scale_y_continuous(labels = percent, expand = c(0, 0)) +
+  scale_x_date(breaks = x_breaks, date_labels = "%b\n%Y",
+               limits = c(x_min, x_max), expand = c(0, 0)) +
+  labs(x = NULL, y = "share of articles") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(),
+        axis.text.x = element_blank(), axis.ticks.x = element_blank())
+
+p_ar_n <- hu_ar |> count(month) |>
+  ggplot(aes(x = month, y = n)) +
+  geom_col(fill = "grey60", width = 25) +
+  scale_x_date(breaks = x_breaks, date_labels = "%b\n%Y",
+               limits = c(x_min, x_max), expand = c(0, 0)) +
+  labs(x = NULL, y = "articles") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank())
+
+ar_trend <- p_ar_main / p_ar_n + plot_layout(heights = c(3, 1)) +
+  plot_annotation(
+    title = "How Huawei is framed in GDELT coverage mentioning Argentina",
+    subtitle = "Jan 2025 - Nov 2026",
+    caption = "This is global press that mentions Argentina, not Argentine media.",
+    theme = theme(plot.title = element_text(face = "bold", size = 13),
+                  plot.subtitle = element_text(size = 9, colour = "grey35"),
+                  plot.caption = element_text(size = 7, colour = "grey50", hjust = 0))
+  )
+
+ggsave("export/huawei_argentina_trend.png", ar_trend, width = 8, height = 5.5, dpi = 300, bg = "white")
 
 cat("done; outputs in export/\n")
