@@ -90,7 +90,7 @@ Maintaining ties with multiple powers is therefore necessary but not sufficient 
 The research distinguishes hedging from other foreign-policy behaviours through their observable patterns, while using evidence of perceived risk and strategic rationale to establish whether a pattern constitutes hedging. Structural dependence, by contrast, refers to inherited economic, financial and security ties that constrain governments regardless of their political orientation. It forms the baseline against which behaviour is assessed.
 
 | Behaviour | Observable pattern |
-|------------------------------------|------------------------------------|
+|----|----|
 | **Hedging** | Mixed signals across domains, targeted measures to mitigate perceived risks and persistence over time. |
 | **Reactive adaptation** | A shift towards one power following external pressure or a change of government, without sustained measures to mitigate underlying dependencies. |
 | **Alignment** | Consistent closeness to one power across domains, whether the United States, China, Russia or another actor, including resistance to a power openly regarded as a threat. |
@@ -100,7 +100,7 @@ The research distinguishes hedging from other foreign-policy behaviours through 
 The research will operationalise these distinctions by examining the components of the working definition and keeping structural dependence separate from foreign-policy behaviour. The precise combination of quantitative and qualitative methods will depend on data availability and the development of the research.
 
 | Component | What to observe | Quantitative options | Qualitative options |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | **Perceived risk** | Whether leaders frame a power as a potential risk, a present threat or a partner. | Computational text analysis of official documents and speeches. | Analysis of defence strategies, speeches and interviews. |
 | **Targeted mitigation** | Measures aimed at reducing a specific exposure. | Data on market, finance and supplier diversification, financial buffers and institutional commitments. | Case evidence on the purpose and timing of measures. |
 | **Preserved optionality** | The maintenance of alternatives and mixed signals across domains. | Multilayer networks with weighted ties to each power across different domains. | Comparative assessment of official statements, agreements and policy decisions. |

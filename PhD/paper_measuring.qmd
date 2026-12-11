@@ -3,7 +3,107 @@ title: "paper_measuring"
 format: html
 ---
 
-## 
+Latin America represents a particular dynamic between the global powers. One the one hand, the United States aims to reassert its dominance in the region and is undoubtedly the dominant military force in the region which it also uses to secure its interests. China is no military rival in the region but it plays and increasingly important role economically as it has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+
+## What Geeraerts and Salman propose
+
+Their framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
+
+They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
+
+**Geeraerts and Salman's strategic hedging capability framework**
+
+**1. Economic capability**
+
+- GDP
+
+- Foreign exchange and gold reserves
+
+- Government debt
+
+**2. Military power**
+
+- Military expenditure
+
+- Growth of military arsenal
+
+**3. Decision-making capability**
+
+\- Democracy (used as a negative indicator)
+
+The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy
+
+## **2. How I would adapt it to Latin America**
+
+I would retain the three dimensions but reinterpret them in light of the regional context and your research question.
+
+### **A. Economic capability: the capacity to absorb external pressure**
+
+For Geeraerts and Salman, economic capability allows a state to absorb the short-term costs associated with tensions with the system leader.
+
+This is directly relevant to your argument about Latin America. A country heavily dependent on Chinese demand for a narrow range of commodity exports may have limited room to manoeuvre if Washington pressures it to restrict economic relations with Beijing.
+
+I would therefore distinguish between:
+
+- **Domestic economic capacity:** GDP, fiscal position and foreign exchange reserves.
+
+- **External economic vulnerability:** concentration of exports, dependence on particular commodity markets, and exposure to external financing. trade salience (\@Kreps).
+
+The distinction is important. Geeraerts and Salman's indicators primarily measure the resources available to a state. Your research should also measure the constraints on its ability to use those resources independently.
+
+For instance, two countries might have similar GDP and foreign exchange reserves but very different levels of dependence on the Chinese market. Their capacity to absorb a deterioration in relations with Beijing would therefore differ.
+
+### **B. Military capability: the ability to withstand security pressure**
+
+Geeraerts and Salman argue that a hedging state needs to improve its military capabilities while avoiding actions that provoke the system leader.
+
+This is where the Latin American context requires a substantial modification.
+
+Unlike Southeast Asia, where states face uncertainty about China's future military intentions and the regional balance of power, Latin American governments operate in a region dominated militarily by the United States. The asymmetry is considerable, and individual Latin American countries have very limited capacity to counterbalance Washington militarily.
+
+I would therefore not simply transfer military expenditure and arsenal growth as positive and negative indicators of hedging capability.
+
+Instead, consider:
+
+- Military capacity relative to the United States.
+
+- Dependence on US military assistance, equipment, training and intelligence.
+
+- Security agreements and institutional relationships with Washington.
+
+- Diversification of military and security partnerships, including relationships with other external powers.
+
+The objective would not be to measure whether a country can militarily challenge the United States. It would be to assess how far its security relationships constrain its foreign-policy options.
+
+### **C. Decision-making capability: the ability to coordinate foreign policy**
+
+This is arguably the most interesting dimension for your project.
+
+Geeraerts and Salman use democracy as a negative indicator, arguing that democratic institutions can constrain centralised decision-making and therefore reduce the ability to coordinate hedging policies (pp. 66–67).
+
+I would be cautious about adopting this assumption. Democracy does not necessarily prevent strategic coordination, and authoritarian centralisation does not automatically produce an effective or consistent foreign policy.
+
+- The institutional continuity of foreign-policy priorities across changes of government. (also the continuity of the public servants)
+
+Sim and Lee argue that state capacity is required for hedging.
+
+The levels interact: foreign-policy choices can alter structural dependencies, and external pressure can change both capabilities and behaviour.
+
+The key is that they should not be collapsed into one index.
+
+For example, a country might have:
+
+- High economic dependence on China.
+
+- High security dependence on the United States.
+
+- Limited domestic resources to absorb external pressure.
+
+- A government that nevertheless pursues an independent diplomatic position.
+
+Its behaviour might look like hedging, but its capacity to sustain that strategy could be limited. Conversely, a country with substantial economic resources and diversified security relationships might have considerable hedging capability without actually pursuing a hedging strategy.
+
+------------------------------------------------------------------------
 
 Geeraerts and Salman conceptualise strategic hedging primarily in relation to a system leader. They argue that second-tier states may seek to improve their economic and military capabilities while avoiding direct confrontation with that leader. Their framework therefore places considerable emphasis on the resources that allow a state to absorb the costs of a deteriorating relationship with the dominant power.
 
@@ -12,3 +112,69 @@ Latin America presents a different configuration. The United States remains the 
 A government might therefore have considerable incentives to maintain close political and security relations with Washington while preserving economic ties with Beijing. The difficulty is that these relationships are not necessarily interchangeable. A country cannot automatically replace Chinese demand for its commodity exports, for instance, with US demand. Nor can it necessarily compensate for a deterioration in its relationship with Washington by deepening its economic relationship with China.
 
 This is important because it means that the challenge is not simply to avoid confrontation with a dominant power. It is to manage relationships with two powerful actors whose influence operates through different channels.
+
+### **2. Dependence is not the same as alignment**
+
+This is arguably the most important theoretical extension of your project.
+
+Geeraerts and Salman's framework focuses on the capabilities that enable states to pursue a hedging strategy. Your research could add a more explicit consideration of the **structural dependencies that constrain the choices available to them**.
+
+For example:
+
+- A country may be economically dependent on China because of the composition of its exports, the importance of Chinese demand or its reliance on Chinese investment.
+
+- The same country may remain dependent on the United States in security terms because of geographical proximity, military cooperation, intelligence relationships or access to equipment and training.
+
+- Neither of these relationships necessarily indicates political alignment with the respective power.
+
+This distinction matters because a government may change its political orientation relatively quickly, while the economic and security structures within which it operates remain much more difficult to change. A new government may seek closer relations with Washington, for example, without being able or willing to reduce economic dependence on China.
+
+Your research could consequently distinguish between three dimensions:
+
+1.  **Structural dependence:** the existing economic, financial and security relationships that create exposure and constrain policy options.
+
+2.  **Hedging capability:** the resources and institutional capacity available to governments to manage these dependencies and absorb external pressure.
+
+3.  **Foreign-policy behaviour:** the observable choices governments make in their diplomatic, economic, institutional and security relations with the United States, China and other relevant actors.
+
+These dimensions should not be collapsed into a single measure. A country can be highly dependent but possess little capacity to manage that dependence. Another may have considerable resources and alternatives but choose not to use them. And neither situation, by itself, establishes whether the government is pursuing a hedging strategy.
+
+This also follows an important qualification in Geeraerts and Salman's article: they explicitly distinguish a state's hedging capability from its actual behaviour, noting that there is no direct causal relationship between the two.
+
+### **3. From hedging capability to the management of asymmetric dependence**
+
+This is where you could make a more original contribution.
+
+Geeraerts and Salman identify economic capability, military power and decision-making capability as the three principal dimensions of hedging capability. You could retain this starting point but reinterpret the dimensions in light of Latin America's particular circumstances.
+
+| Geeraerts and Salman | Possible adaptation to Latin America |
+|------------------------------------|------------------------------------|
+| Economic capability | The capacity to withstand external economic pressure, including fiscal resources, reserves, access to alternative markets and sources of finance. |
+| Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. |
+| Decision-making capability | The capacity to coordinate foreign, economic and security policy, sustain strategic priorities and manage competing external relationships across changes of government. |
+
+There is an important qualification concerning the military dimension. In Latin America, measuring military expenditure or arsenal growth as indicators of hedging capability may be less meaningful than in the context Geeraerts and Salman examine. The US military advantage is so pronounced that the ability of individual Latin American states to improve their military competitiveness vis-à-vis Washington is limited. The more relevant question may be whether they can preserve some degree of autonomy in their security relationships, including through diversification of partnerships and reduced dependence on particular forms of US assistance.
+
+Similarly, I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy.
+
+### **4. What would be original about your approach?**
+
+I would formulate the contribution around the interaction between **the persistence of structural dependence and the volatility of political alignment**.
+
+Latin American governments can change their political orientation towards Washington and Beijing following elections, changes in leadership or shifts in the international environment. Yet such political changes do not necessarily translate into corresponding changes in economic and security relationships. This creates a potential mismatch between governments' political preferences and the structural constraints they face.
+
+Your research could investigate three related questions:
+
+- Under what conditions can governments translate political preferences into changes in their external relationships?
+
+- When do structural dependencies constrain their ability to do so, and when can governments develop alternatives that increase their room for manoeuvre?
+
+- Under what conditions does the management of these relationships constitute strategic hedging, rather than reactive adaptation to external pressure or straightforward political alignment?
+
+This would also give the multilayer network approach a clearer theoretical purpose. The networks would not simply measure whether a country is closer to the United States or China. They would help identify the structure of its relationships across different domains, the concentration of its dependencies, the availability of alternative partners and changes in these patterns over time. You would then need qualitative evidence to establish whether governments are deliberately managing these relationships as part of a hedging strategy.
+
+------------------------------------------------------------------------
+
+Geeraerts and Salman's framework provides a useful starting point for examining the capabilities that allow states to pursue strategic hedging. However, it does not fully capture the particular structural predicament facing weaker states in Latin America. Unlike the second-tier powers examined in their study, Latin American countries operate in a context characterised by the enduring military predominance of the United States and the growing economic importance of China. They must therefore manage simultaneous, but qualitatively different, forms of dependence. While the United States retains considerable political and military leverage in the region, China's economic importance, particularly as a market for commodity exports and a source of investment, can create constraints on the extent to which governments can alter their external relationships. These dependencies are not necessarily reflected in political alignment, nor can they be readily changed following a change of government. A central challenge for Latin American governments is consequently to reconcile their political and strategic preferences with the structural constraints arising from their existing relationships with both powers.
+
+This research adapts Geeraerts and Salman's approach by distinguishing between structural dependence, hedging capability and foreign-policy behaviour. It examines not only the resources and institutional capacities that enable governments to manage external pressure, but also the configuration of their existing relationships with the United States, China and other relevant actors. This distinction makes it possible to investigate when governments are capable of pursuing a deliberate strategy to preserve their room for manoeuvre, and when their foreign-policy choices are instead constrained by inherited dependencies or represent reactive adaptations to changing external pressures.
