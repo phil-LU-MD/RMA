@@ -79,7 +79,7 @@ Applications to Latin America are recent. @cook_etal_2025_hedging_latam examine 
 Because the families rest on different assumptions, the question is not whether hedging travels but which definitions travel and under what conditions. Three conditions matter. The first is the identity of the risk source. The second is whether an insurer or alternative provider exists that can offset the risk. The third is whether the behaviour can be told apart from interest-driven diversification.
 
 | Family | Core logic | Risk source and insurer | Transfers to Latin America? |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | Risk from specific vulnerabilities | Diversify exposure to a named vulnerability | Can be economic or financial, insurer not required | Yes, if economic security counts and timing separates it from trade policy |
 | Alignment choice facing a security challenge | Engage the challenger, rely on a distinct power as counterweight | Risk source and insurer must differ | Only where they differ, for example risks from a neighbour |
 | Managing the risks of alignment | Gain patron benefits while limiting costs of commitment | Patron is both benefit and risk | Yes, most readily |
@@ -128,7 +128,7 @@ Fourth, effectiveness is limited, and this matters for the definitional debate. 
 Haacke's three indicators can be retained but must be re-specified for a hierarchical order in which the risk source is also the insurer, and complemented by tests that separate hedging from look-alike behaviour.
 
 | Indicator | What to observe | Rival explanation to rule out |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Risk discourse | Official statements, defence strategies and UNGA speeches that identify specific US or Chinese instruments as risks to sovereignty, coded as risk (probabilistic, future) or threat (acknowledged, present). Compare statements to domestic and US audiences | Signalling to Washington, or securitisation imported from the hegemon |
 | Risk-specific mitigation | Measures aimed at a named exposure and following the risk episode in time, such as financial buffers and swap lines, market diversification agreements, capability measures not directed at a named adversary, and legal or institutional commitments [@liff2016_whither] | Commercial pragmatism, routine modernisation, fiscal motives |
 | Ambiguity of alignment signals | Variation across signals in the same period, such as UN votes on contested resolutions, participation in US-led and alternative initiatives, telecommunications choices, and positions on the ICC and ICJ. The test is mixed signals, not their level | Uniform ideological alignment, regime-protective alignment, one-off signals |
@@ -138,7 +138,7 @@ Haacke's three indicators can be retained but must be re-specified for a hierarc
 These indicators allow six patterns to be distinguished.
 
 | Pattern | Risk discourse | Targeted mitigation | Signals |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | Hedging | Present | Present, multi-directional | Mixed |
 | Accommodation under coercion | Present | Via the risk source | Shift after coercion |
 | Ideological alignment | Absent | Absent | Uniform |
