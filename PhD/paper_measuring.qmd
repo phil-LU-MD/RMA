@@ -1,13 +1,307 @@
 ---
-title: "paper_measuring"
-format: html
+title: "Measuring Hedging Capabilities in Latin America"
+subtitle: ""
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+
+author: 
+  name: "Philippe Decker"
+  email: "Philippe.Decker@mil.be"
+  affiliation: Royal Military Academy
+
+bibliography: references.bib
+csl: apa.csl
+
+date: today
+date-format: "D/M/YY"
+
+title-block-banner: "#090620"
+title-block-banner-color: "#DB3027"
 ---
 
 Latin America represents a particular dynamic between the global powers. One the one hand, the United States aims to reassert its dominance in the region and is undoubtedly the dominant military force in the region which it also uses to secure its interests. China is no military rival in the region but it plays and increasingly important role economically as it has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
 
+**Trade Salience** captures **asymmetric trade dependence**—that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
+
+Notes:
+
+Mirror Data Discrepancies
+
+• The Problem: In raw UN Comtrade, Country A’s reported exports to Country B rarely match Country B’s reported imports from Country A (due to CIF vs. FOB valuation, re-exports through hubs like Rotterdam or Hong Kong, and reporting lags). Calculating dependence without resolving this yields skewed numbers depending on which partner's report you trust.
+
+What to Do If You Need Post-2014 Data
+
+If your study requires aggregate trade dependence after 2014, skip raw UN Comtrade and use a pre-reconciled macro dataset instead:
+
+• IMF Direction of Trade Statistics (DOTS): Tracks aggregate bilateral merchandise trade from 1948 to the present, already harmonized at the country-pair level.
+
+• CEPII BACI: A cleaned version of UN Comtrade (1995–present / covers through 2024) that algorithmically resolves mirror discrepancies and maps cleanly to standard country codes.
+
+For 2025 bilateral trade data on Latin American countries in R, pull IMF International Trade in Goods by Partner Country (IMTS, the successor to DOTS) directly from the IMF's SDMX API and pair it with World Bank GDP via WDI. The `imfr` package is not on CRAN for recent R versions and targets the retired `dataservices.imf.org` endpoint, so the code below queries `api.imf.org` with `httr2`.
+
+### Measuring trade salience [@flores_macias_kreps2013_foreign_policy]
+
+Trade salience measures how important the commercial relationship with a given partner is relative to the trading partner's own economic output. For country $i$, partner $j$ and year $t$:
+
+$$\text{Trade Salience}_{i,t}^{j} = \frac{M_{ij,t} + X_{ij,t}}{\text{GDP}_{i,t}}$$
+
+where $M_{ij,t}$ are imports of goods from $j$ and $X_{ij,t}$ exports of goods to $j$, both in current US dollars, and $\text{GDP}_{i,t}$ is current-price GDP in US dollars. A score of 0.10 means that trade with that partner equals 10 per cent of the country's GDP.
+
+Two choices follow from the mirror-data problem described above. Bilateral trade comes from the IMF's *International Trade in Goods by Partner Country* (IMTS), the successor to DOTS, which harmonises reporters' records at the country-pair level and fills gaps with mirror estimates, so there is no need to choose between two conflicting reports. The denominator comes from the World Bank's World Development Indicators (`NY.GDP.MKTP.CD`).
+
+```{r}
+#| label: trade-salience
+#| message: false
+#| echo: true
+
+library(httr2)      # IMF SDMX API
+library(xml2)       # parse the XML response
+library(WDI)        # World Bank GDP
+library(countrycode)
+library(dplyr)
+library(tidyr)
+library(readr)
+library(gt)         # table with heatmaps
+
+# Latin American countries (ISO3). Cuba is included; see the note on GDP below.
+latam_iso3   <- c("ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU",
+                  "SLV", "GTM", "HND", "MEX", "NIC", "PAN", "PRY", "PER", "URY", "VEN")
+partners_iso3 <- c("CHN", "USA")
+years         <- 2000:2025
+
+# Key structure: COUNTRY.INDICATOR.COUNTERPART_COUNTRY.FREQUENCY
+#   MG_CIF_USD = imports of goods (CIF), XG_FOB_USD = exports of goods (FOB)
+imts_url <- "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS,1.0.0"
+
+# Trade and GDP are cached in import/ (see the other projects in this repository).
+# Pass refresh = TRUE to force a new download.
+fetch_imts <- function(reporter, partners = partners_iso3,
+                       start = min(years), end = max(years), refresh = FALSE) {
+  cache <- file.path("import", paste0("imts_", tolower(reporter), ".rds"))
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  key <- paste(reporter, "MG_CIF_USD+XG_FOB_USD",
+               paste(partners, collapse = "+"), "A", sep = ".")
+  doc <- request(paste(imts_url, key, sep = "/")) |>
+    req_url_query(startPeriod = start, endPeriod = end) |>
+    req_retry(max_tries = 3) |>
+    req_perform() |>
+    resp_body_xml()
+  out <- bind_rows(lapply(xml_find_all(doc, ".//Series"), function(s) {
+    obs <- xml_find_all(s, ".//Obs")
+    tibble(reporter  = xml_attr(s, "COUNTRY"),
+           partner   = xml_attr(s, "COUNTERPART_COUNTRY"),
+           indicator = xml_attr(s, "INDICATOR"),
+           year      = as.integer(xml_attr(obs, "TIME_PERIOD")),
+           value_usd = as.numeric(xml_attr(obs, "OBS_VALUE")))
+  }))
+  attr(out, "requested") <- c(start, end)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+# One request per country the first time; cached afterwards
+trade_raw <- bind_rows(lapply(latam_iso3, function(cc) {
+  Sys.sleep(0.3)   # keep the API happy
+  fetch_imts(cc, refresh = FALSE)
+}))
+
+trade_wide <- trade_raw |>
+  mutate(flow = recode(indicator, MG_CIF_USD = "imports", XG_FOB_USD = "exports")) |>
+  select(reporter, partner, flow, year, value_usd) |>
+  pivot_wider(names_from = c(partner, flow), values_from = value_usd)
+
+# Current-price GDP in US dollars, cached in import/. Request one year beyond the
+# panel so the latest available year is not dropped when the Bank has not yet
+# published it.
+get_gdp <- function(refresh = FALSE) {
+  cache <- file.path("import", "wdi_gdp_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  out <- WDI(country = latam_iso3, indicator = "NY.GDP.MKTP.CD",
+             start = min(years), end = max(years) + 1, extra = FALSE) |>
+    as_tibble() |>
+    transmute(reporter = iso3c,
+              year     = as.integer(year),
+              gdp_usd  = NY.GDP.MKTP.CD)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+gdp <- get_gdp()
+
+trade_salience <- trade_wide |>
+  left_join(gdp, by = c("reporter", "year")) |>
+  mutate(trade_chn    = CHN_exports + CHN_imports,
+         trade_usa    = USA_exports + USA_imports,
+         salience_chn = trade_chn / gdp_usd,
+         salience_usa = trade_usa / gdp_usd,
+         salience_gap = salience_chn - salience_usa) |>
+  select(reporter, year, exports_chn = CHN_exports, imports_chn = CHN_imports,
+         exports_usa = USA_exports, imports_usa = USA_imports,
+         gdp_usd, salience_chn, salience_usa, salience_gap) |>
+  arrange(reporter, year)
+
+dir.create("export", showWarnings = FALSE)
+write_csv(trade_salience, "export/trade_salience_latam.csv")
+
+# --- Economic capability indicators (denominator-side resources) -------------
+
+# Total reserves including gold, current US$, from the World Bank's copy of IMF
+# IFS indicator FI.RES.TOTL.CD.
+get_reserves <- function(refresh = FALSE) {
+  cache <- file.path("import", "wdi_reserves_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  out <- WDI(country = latam_iso3, indicator = "FI.RES.TOTL.CD",
+             start = min(years), end = max(years) + 1, extra = FALSE) |>
+    as_tibble() |>
+    transmute(reporter     = iso3c,
+              year         = as.integer(year),
+              reserves_usd = FI.RES.TOTL.CD)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+# General government gross debt, per cent of GDP, from the IMF WEO.
+weo_url <- "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO,9.0.0"
+
+get_debt <- function(refresh = FALSE) {
+  cache <- file.path("import", "weo_debt_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  key <- paste(paste(latam_iso3, collapse = "+"), "GGXWDG_NGDP", "A", sep = ".")
+  doc <- request(paste(weo_url, key, sep = "/")) |>
+    req_url_query(startPeriod = min(years), endPeriod = max(years) + 1) |>
+    req_retry(max_tries = 3) |>
+    req_perform() |>
+    resp_body_xml()
+  out <- bind_rows(lapply(xml_find_all(doc, ".//Series"), function(s) {
+    obs <- xml_find_all(s, ".//Obs")
+    tibble(reporter = xml_attr(s, "COUNTRY"),
+           year     = as.integer(xml_attr(obs, "TIME_PERIOD")),
+           debt_pct = as.numeric(xml_attr(obs, "OBS_VALUE")))
+  }))
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+capabilities <- trade_salience |>
+  left_join(get_reserves(), by = c("reporter", "year")) |>
+  left_join(get_debt(), by = c("reporter", "year")) |>
+  mutate(gdp_bn         = gdp_usd / 1e9,
+         reserves_usd_m = reserves_usd / 1e6) |>
+  select(reporter, year, gdp_bn, reserves_usd_m, debt_pct,
+         exports_chn, imports_chn, exports_usa, imports_usa,
+         salience_chn, salience_usa, salience_gap)
+
+# Some countries have not yet reported reserves for the latest year. For those,
+# carry forward the most recent observation and flag the cell in the table.
+reserves_fill <- capabilities |>
+  filter(!is.na(reserves_usd_m)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, reserves_fill = reserves_usd_m, reserves_year = year)
+
+salience_latest <- capabilities |>
+  filter(!is.na(salience_chn), !is.na(salience_usa)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  left_join(reserves_fill, by = "reporter") |>
+  mutate(gap_years         = year - reserves_year,
+         needs_fill        = is.na(reserves_usd_m) & !is.na(reserves_fill),
+         # carry forward one year only; anything older stays blank
+         reserves_carried  = needs_fill & coalesce(gap_years, Inf) <= 1,
+         reserves_stale    = needs_fill & coalesce(gap_years, Inf) > 1,
+         reserves_usd_m   = if_else(reserves_carried, reserves_fill, reserves_usd_m),
+         debt_missing     = is.na(debt_pct),
+         country          = countrycode(reporter, "iso3c", "country.name")) |>
+  arrange(desc(salience_chn)) |>
+  select(reporter, country, year, gdp_bn, reserves_usd_m, reserves_carried,
+         reserves_stale, reserves_year, debt_pct, debt_missing, salience_chn,
+         salience_usa, salience_gap)
+
+note_for <- function(flag) {
+  salience_latest |>
+    filter({{ flag }}) |>
+    mutate(label = paste0(country, " (", reserves_year, ")")) |>
+    pull(label) |>
+    paste(collapse = "; ")
+}
+
+reserves_note   <- note_for(reserves_carried)
+reserves_stale_note <- note_for(reserves_stale)
+
+debt_missing_note <- salience_latest |>
+  filter(debt_missing) |>
+  pull(country) |>
+  paste(collapse = ", ")
+
+# Symmetric range around zero so the neutral colour falls at a gap of zero
+gap_max <- max(abs(salience_latest$salience_gap), na.rm = TRUE)
+
+salience_latest |>
+  gt() |>
+  cols_label(country        = "Country",
+             year           = "Year",
+             gdp_bn         = md("GDP<br>(US$ Billion)"),
+             reserves_usd_m = md("Reserve of<br>foreign exchange<br>(US$ M)"),
+             debt_pct       = md("Government<br>debt<br>(% of GDP)"),
+             salience_chn   = "China",
+             salience_usa   = "USA",
+             salience_gap   = md("Gap<br>(China \u2212 USA)")) |>
+  fmt_number(columns = gdp_bn, decimals = 1) |>
+  fmt_number(columns = reserves_usd_m, decimals = 0, use_seps = TRUE) |>
+  fmt_number(columns = debt_pct, decimals = 1) |>
+  sub_missing(missing_text = "\u2013") |>
+  fmt_number(columns = c(salience_chn, salience_usa, salience_gap), decimals = 3) |>
+  data_color(columns = salience_chn, palette = c("white", "#b2182b")) |>
+  data_color(columns = salience_usa, palette = c("white", "#2166ac")) |>
+  data_color(columns = salience_gap,
+             palette = c("#2166ac", "white", "#b2182b"),
+             domain = c(-gap_max, gap_max)) |>
+  cols_align(align = "center", columns = -country) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
+                 fn = function(x) paste0(x, "*")) |>
+  text_transform(locations = cells_body(columns = reserves_usd_m,
+                                        rows = reserves_carried | reserves_stale),
+                 fn = function(x) paste0(x, "*")) |>
+  text_transform(locations = cells_body(columns = debt_pct, rows = debt_missing),
+                 fn = function(x) paste0(x, "*")) |>
+  cols_hide(columns = c(reporter, year, reserves_carried, reserves_stale,
+                        reserves_year, debt_missing)) |>
+  tab_source_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.") |>
+  tab_source_note(paste0("* Reserves for 2025 are not yet published for ", reserves_note,
+                         "; the latest available year is shown.")) |>
+  tab_source_note(paste0("* Reserves for 2025 are not yet published for ", reserves_stale_note,
+                         "; the latest available data are from that year, so the cell is left blank.")) |>
+  tab_source_note(paste0("* The IMF World Economic Outlook publishes no general government gross debt series for ",
+                         debt_missing_note, "; these cells are left blank.")) |>
+  tab_source_note("Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).")
+```
+
+Three points about coverage:
+
+- **Cuba.** World Bank GDP for Cuba stops in 2020 (Cuba is not an IMF member and is not covered by WEO either), so Cuba's scores run only to 2020. The trade data themselves are available for the whole period. If you want Cuba in recent years you'd need another GDP source, e.g. ECLAC/CEPALSTAT.
+- **2025.** Trade and GDP for 2025 are the latest available vintages and may still be revised; the panel is saved in `export/trade_salience_latam.csv` so earlier years can be used as a robustness check.
+- **Valuation.** Exports are recorded FOB and imports CIF, so the numerator is slightly larger than a single-valuation measure of total trade. This is the standard convention in the trade-dependence literature and is applied consistently across countries and years.
+
 ## What Geeraerts and Salman propose
 
-Their framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
+Their [@geeraerts2016measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
 
 They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
 
