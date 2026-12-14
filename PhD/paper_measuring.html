@@ -110,13 +110,6 @@ div.csl-indent {
 background: #090620;
       }
 </style>
-<script src="paper_measuring_files/libs/core-js-2.5.3/shim.min.js"></script>
-<script src="paper_measuring_files/libs/react-18.2.0/react.min.js"></script>
-<script src="paper_measuring_files/libs/react-18.2.0/react-dom.min.js"></script>
-<script src="paper_measuring_files/libs/reactwidget-2.0.0/react-tools.js"></script>
-<script src="paper_measuring_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<link href="paper_measuring_files/libs/reactable-0.4.5/reactable.css" rel="stylesheet">
-<script src="paper_measuring_files/libs/reactable-binding-0.4.5/reactable.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -307,172 +300,174 @@ window.Quarto = {
 <span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(reporter, year)</span>
 <span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"export"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(trade_salience, <span class="st">"export/trade_salience_latam.csv"</span>)</span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Economic capability indicators (denominator-side resources) -------------</span></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="co"># Total reserves including gold, current US$, from the World Bank's copy of IMF</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="co"># IFS indicator FI.RES.TOTL.CD.</span></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>get_reserves <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">refresh =</span> <span class="cn">FALSE</span>) {</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  cache <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"import"</span>, <span class="st">"wdi_reserves_latam.rds"</span>)</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">file.exists</span>(cache) <span class="sc">&amp;&amp;</span> <span class="sc">!</span>refresh) {</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">readRDS</span>(cache))</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">WDI</span>(<span class="at">country =</span> latam_iso3, <span class="at">indicator =</span> <span class="st">"FI.RES.TOTL.CD"</span>,</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>             <span class="at">start =</span> <span class="fu">min</span>(years), <span class="at">end =</span> <span class="fu">max</span>(years) <span class="sc">+</span> <span class="dv">1</span>, <span class="at">extra =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">reporter     =</span> iso3c,</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>              <span class="at">year         =</span> <span class="fu">as.integer</span>(year),</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>              <span class="at">reserves_usd =</span> FI.RES.TOTL.CD)</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="st">"import"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(out, cache)</span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>  out</span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co"># General government gross debt, per cent of GDP, from the IMF WEO.</span></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>weo_url <span class="ot">&lt;-</span> <span class="st">"https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO,9.0.0"</span></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>get_debt <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">refresh =</span> <span class="cn">FALSE</span>) {</span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  cache <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"import"</span>, <span class="st">"weo_debt_latam.rds"</span>)</span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">file.exists</span>(cache) <span class="sc">&amp;&amp;</span> <span class="sc">!</span>refresh) {</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">readRDS</span>(cache))</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>  key <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">paste</span>(latam_iso3, <span class="at">collapse =</span> <span class="st">"+"</span>), <span class="st">"GGXWDG_NGDP"</span>, <span class="st">"A"</span>, <span class="at">sep =</span> <span class="st">"."</span>)</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>  doc <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="fu">paste</span>(weo_url, key, <span class="at">sep =</span> <span class="st">"/"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_url_query</span>(<span class="at">startPeriod =</span> <span class="fu">min</span>(years), <span class="at">endPeriod =</span> <span class="fu">max</span>(years) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_perform</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    <span class="fu">resp_body_xml</span>()</span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">xml_find_all</span>(doc, <span class="st">".//Series"</span>), <span class="cf">function</span>(s) {</span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>    obs <span class="ot">&lt;-</span> <span class="fu">xml_find_all</span>(s, <span class="st">".//Obs"</span>)</span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tibble</span>(<span class="at">reporter =</span> <span class="fu">xml_attr</span>(s, <span class="st">"COUNTRY"</span>),</span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>           <span class="at">year     =</span> <span class="fu">as.integer</span>(<span class="fu">xml_attr</span>(obs, <span class="st">"TIME_PERIOD"</span>)),</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>           <span class="at">debt_pct =</span> <span class="fu">as.numeric</span>(<span class="fu">xml_attr</span>(obs, <span class="st">"OBS_VALUE"</span>)))</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="st">"import"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(out, cache)</span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>  out</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>capabilities <span class="ot">&lt;-</span> trade_salience <span class="sc">|&gt;</span></span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">get_reserves</span>(), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"reporter"</span>, <span class="st">"year"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">get_debt</span>(), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"reporter"</span>, <span class="st">"year"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gdp_bn         =</span> gdp_usd <span class="sc">/</span> <span class="fl">1e9</span>,</span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_usd_m =</span> reserves_usd <span class="sc">/</span> <span class="fl">1e6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, year, gdp_bn, reserves_usd_m, debt_pct,</span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>         exports_chn, imports_chn, exports_usa, imports_usa,</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>         salience_chn, salience_usa, salience_gap)</span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="co"># Some countries have not yet reported reserves for the latest year. For those,</span></span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="co"># carry forward the most recent observation and flag the cell in the table.</span></span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>reserves_fill <span class="ot">&lt;-</span> capabilities <span class="sc">|&gt;</span></span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(reserves_usd_m)) <span class="sc">|&gt;</span></span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(reporter) <span class="sc">|&gt;</span></span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(year, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, <span class="at">reserves_fill =</span> reserves_usd_m, <span class="at">reserves_year =</span> year)</span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>salience_latest <span class="ot">&lt;-</span> capabilities <span class="sc">|&gt;</span></span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(salience_chn), <span class="sc">!</span><span class="fu">is.na</span>(salience_usa)) <span class="sc">|&gt;</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="co"># Units: IMF IMTS and World Bank GDP both arrive in single US dollars (the SCALE</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="co"># attribute in the SDMX response is not a multiplier to apply), so the ratio needs</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="co"># no rescaling. Guard against a future change in API convention.</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">max</span>(trade_salience<span class="sc">$</span>salience_chn, trade_salience<span class="sc">$</span>salience_usa, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">&gt;</span> <span class="dv">5</span>) {</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Trade salience exceeds 5: trade and GDP are probably not in the same units."</span>)</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(trade_salience, <span class="st">"export/trade_salience_latam.csv"</span>)</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Economic capability indicators (denominator-side resources) -------------</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Total reserves including gold, current US$, from the World Bank's copy of IMF</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="co"># IFS indicator FI.RES.TOTL.CD.</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>get_reserves <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">refresh =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  cache <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"import"</span>, <span class="st">"wdi_reserves_latam.rds"</span>)</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">file.exists</span>(cache) <span class="sc">&amp;&amp;</span> <span class="sc">!</span>refresh) {</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">readRDS</span>(cache))</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">WDI</span>(<span class="at">country =</span> latam_iso3, <span class="at">indicator =</span> <span class="st">"FI.RES.TOTL.CD"</span>,</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>             <span class="at">start =</span> <span class="fu">min</span>(years), <span class="at">end =</span> <span class="fu">max</span>(years) <span class="sc">+</span> <span class="dv">1</span>, <span class="at">extra =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">reporter     =</span> iso3c,</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>              <span class="at">year         =</span> <span class="fu">as.integer</span>(year),</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>              <span class="at">reserves_usd =</span> FI.RES.TOTL.CD)</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="st">"import"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(out, cache)</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  out</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="co"># General government gross debt, per cent of GDP, from the IMF WEO.</span></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>weo_url <span class="ot">&lt;-</span> <span class="st">"https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO,9.0.0"</span></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>get_debt <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">refresh =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>  cache <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"import"</span>, <span class="st">"weo_debt_latam.rds"</span>)</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">file.exists</span>(cache) <span class="sc">&amp;&amp;</span> <span class="sc">!</span>refresh) {</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">readRDS</span>(cache))</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>  key <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">paste</span>(latam_iso3, <span class="at">collapse =</span> <span class="st">"+"</span>), <span class="st">"GGXWDG_NGDP"</span>, <span class="st">"A"</span>, <span class="at">sep =</span> <span class="st">"."</span>)</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>  doc <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="fu">paste</span>(weo_url, key, <span class="at">sep =</span> <span class="st">"/"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_url_query</span>(<span class="at">startPeriod =</span> <span class="fu">min</span>(years), <span class="at">endPeriod =</span> <span class="fu">max</span>(years) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>    <span class="fu">req_perform</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>    <span class="fu">resp_body_xml</span>()</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">xml_find_all</span>(doc, <span class="st">".//Series"</span>), <span class="cf">function</span>(s) {</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>    obs <span class="ot">&lt;-</span> <span class="fu">xml_find_all</span>(s, <span class="st">".//Obs"</span>)</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tibble</span>(<span class="at">reporter =</span> <span class="fu">xml_attr</span>(s, <span class="st">"COUNTRY"</span>),</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>           <span class="at">year     =</span> <span class="fu">as.integer</span>(<span class="fu">xml_attr</span>(obs, <span class="st">"TIME_PERIOD"</span>)),</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>           <span class="at">debt_pct =</span> <span class="fu">as.numeric</span>(<span class="fu">xml_attr</span>(obs, <span class="st">"OBS_VALUE"</span>)))</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="st">"import"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(out, cache)</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>  out</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>capabilities <span class="ot">&lt;-</span> trade_salience <span class="sc">|&gt;</span></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">get_reserves</span>(), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"reporter"</span>, <span class="st">"year"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">get_debt</span>(), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"reporter"</span>, <span class="st">"year"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gdp_bn         =</span> gdp_usd <span class="sc">/</span> <span class="fl">1e9</span>,</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_usd_m =</span> reserves_usd <span class="sc">/</span> <span class="fl">1e6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, year, gdp_bn, reserves_usd_m, debt_pct,</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>         exports_chn, imports_chn, exports_usa, imports_usa,</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>         salience_chn, salience_usa, salience_gap)</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a><span class="co"># Some countries have not yet reported reserves for the latest year. For those,</span></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a><span class="co"># carry forward the most recent observation and flag the cell in the table.</span></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>reserves_fill <span class="ot">&lt;-</span> capabilities <span class="sc">|&gt;</span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(reserves_usd_m)) <span class="sc">|&gt;</span></span>
 <span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(reporter) <span class="sc">|&gt;</span></span>
 <span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(year, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(reserves_fill, <span class="at">by =</span> <span class="st">"reporter"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gap_years         =</span> year <span class="sc">-</span> reserves_year,</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>         <span class="at">needs_fill        =</span> <span class="fu">is.na</span>(reserves_usd_m) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reserves_fill),</span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>         <span class="co"># carry forward one year only; anything older stays blank</span></span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_carried  =</span> needs_fill <span class="sc">&amp;</span> <span class="fu">coalesce</span>(gap_years, <span class="cn">Inf</span>) <span class="sc">&lt;=</span> <span class="dv">1</span>,</span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_stale    =</span> needs_fill <span class="sc">&amp;</span> <span class="fu">coalesce</span>(gap_years, <span class="cn">Inf</span>) <span class="sc">&gt;</span> <span class="dv">1</span>,</span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_usd_m   =</span> <span class="fu">if_else</span>(reserves_carried, reserves_fill, reserves_usd_m),</span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>         <span class="at">debt_missing     =</span> <span class="fu">is.na</span>(debt_pct),</span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>         <span class="at">country          =</span> <span class="fu">countrycode</span>(reporter, <span class="st">"iso3c"</span>, <span class="st">"country.name"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(salience_chn)) <span class="sc">|&gt;</span></span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, country, year, gdp_bn, reserves_usd_m, reserves_carried,</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>         reserves_stale, reserves_year, debt_pct, debt_missing, salience_chn,</span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>         salience_usa, salience_gap)</span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>note_for <span class="ot">&lt;-</span> <span class="cf">function</span>(flag) {</span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>  salience_latest <span class="sc">|&gt;</span></span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>({{ flag }}) <span class="sc">|&gt;</span></span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">paste0</span>(country, <span class="st">" ("</span>, reserves_year, <span class="st">")"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(label) <span class="sc">|&gt;</span></span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="at">collapse =</span> <span class="st">"; "</span>)</span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>reserves_note   <span class="ot">&lt;-</span> <span class="fu">note_for</span>(reserves_carried)</span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>reserves_stale_note <span class="ot">&lt;-</span> <span class="fu">note_for</span>(reserves_stale)</span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>debt_missing_note <span class="ot">&lt;-</span> salience_latest <span class="sc">|&gt;</span></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(debt_missing) <span class="sc">|&gt;</span></span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(country) <span class="sc">|&gt;</span></span>
-<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="at">collapse =</span> <span class="st">", "</span>)</span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="co"># Symmetric range around zero so the neutral colour falls at a gap of zero</span></span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>gap_max <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(salience_latest<span class="sc">$</span>salience_gap), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>salience_latest <span class="sc">|&gt;</span></span>
-<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">country        =</span> <span class="st">"Country"</span>,</span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>             <span class="at">year           =</span> <span class="st">"Year"</span>,</span>
-<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>             <span class="at">gdp_bn         =</span> <span class="fu">md</span>(<span class="st">"GDP&lt;br&gt;(US$ Billion)"</span>),</span>
-<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>             <span class="at">reserves_usd_m =</span> <span class="fu">md</span>(<span class="st">"Reserve of&lt;br&gt;foreign exchange&lt;br&gt;(US$ M)"</span>),</span>
-<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>             <span class="at">debt_pct       =</span> <span class="fu">md</span>(<span class="st">"Government&lt;br&gt;debt&lt;br&gt;(% of GDP)"</span>),</span>
-<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_chn   =</span> <span class="st">"China"</span>,</span>
-<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_usa   =</span> <span class="st">"USA"</span>,</span>
-<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_gap   =</span> <span class="fu">md</span>(<span class="st">"Gap&lt;br&gt;(China \u2212 USA)"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> gdp_bn, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> reserves_usd_m, <span class="at">decimals =</span> <span class="dv">0</span>, <span class="at">use_seps =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> debt_pct, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">"\u2013"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(salience_chn, salience_usa, salience_gap), <span class="at">decimals =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_chn, <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"#b2182b"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_usa, <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"#2166ac"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_gap,</span>
-<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#2166ac"</span>, <span class="st">"white"</span>, <span class="st">"#b2182b"</span>),</span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>             <span class="at">domain =</span> <span class="fu">c</span>(<span class="sc">-</span>gap_max, gap_max)) <span class="sc">|&gt;</span></span>
-<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"center"</span>, <span class="at">columns =</span> <span class="sc">-</span>country) <span class="sc">|&gt;</span></span>
-<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(<span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> country, <span class="at">rows =</span> reporter <span class="sc">==</span> <span class="st">"CUB"</span>),</span>
-<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> reserves_usd_m,</span>
-<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">rows =</span> reserves_carried <span class="sc">|</span> reserves_stale),</span>
-<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> debt_pct, <span class="at">rows =</span> debt_missing),</span>
-<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_hide</span>(<span class="at">columns =</span> <span class="fu">c</span>(reporter, year, reserves_carried, reserves_stale,</span>
-<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>                        reserves_year, debt_missing)) <span class="sc">|&gt;</span></span>
-<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data."</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* Reserves for 2025 are not yet published for "</span>, reserves_note,</span>
-<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"; the latest available year is shown."</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* Reserves for 2025 are not yet published for "</span>, reserves_stale_note,</span>
-<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"; the latest available data are from that year, so the cell is left blank."</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* The IMF World Economic Outlook publishes no general government gross debt series for "</span>,</span>
-<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>                         debt_missing_note, <span class="st">"; these cells are left blank."</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP)."</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_interactive</span>(<span class="at">use_sorting =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>                  <span class="at">use_pagination =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>                  <span class="at">use_search =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>                  <span class="at">use_filters =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>                  <span class="at">page_size_default =</span> <span class="fu">nrow</span>(salience_latest))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, <span class="at">reserves_fill =</span> reserves_usd_m, <span class="at">reserves_year =</span> year)</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>salience_latest <span class="ot">&lt;-</span> capabilities <span class="sc">|&gt;</span></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(salience_chn), <span class="sc">!</span><span class="fu">is.na</span>(salience_usa)) <span class="sc">|&gt;</span></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(reporter) <span class="sc">|&gt;</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(year, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(reserves_fill, <span class="at">by =</span> <span class="st">"reporter"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gap_years         =</span> year <span class="sc">-</span> reserves_year,</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>         <span class="at">needs_fill        =</span> <span class="fu">is.na</span>(reserves_usd_m) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reserves_fill),</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>         <span class="co"># carry forward one year only; anything older stays blank</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_carried  =</span> needs_fill <span class="sc">&amp;</span> <span class="fu">coalesce</span>(gap_years, <span class="cn">Inf</span>) <span class="sc">&lt;=</span> <span class="dv">1</span>,</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_stale    =</span> needs_fill <span class="sc">&amp;</span> <span class="fu">coalesce</span>(gap_years, <span class="cn">Inf</span>) <span class="sc">&gt;</span> <span class="dv">1</span>,</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>         <span class="at">reserves_usd_m   =</span> <span class="fu">if_else</span>(reserves_carried, reserves_fill, reserves_usd_m),</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>         <span class="at">debt_missing     =</span> <span class="fu">is.na</span>(debt_pct),</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>         <span class="at">country          =</span> <span class="fu">countrycode</span>(reporter, <span class="st">"iso3c"</span>, <span class="st">"country.name"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(salience_chn)) <span class="sc">|&gt;</span></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(reporter, country, year, gdp_bn, reserves_usd_m, reserves_carried,</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>         reserves_stale, reserves_year, debt_pct, debt_missing, salience_chn,</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>         salience_usa, salience_gap)</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>note_for <span class="ot">&lt;-</span> <span class="cf">function</span>(flag) {</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>  salience_latest <span class="sc">|&gt;</span></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>({{ flag }}) <span class="sc">|&gt;</span></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">paste0</span>(country, <span class="st">" ("</span>, reserves_year, <span class="st">")"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(label) <span class="sc">|&gt;</span></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="at">collapse =</span> <span class="st">"; "</span>)</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>reserves_note   <span class="ot">&lt;-</span> <span class="fu">note_for</span>(reserves_carried)</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>reserves_stale_note <span class="ot">&lt;-</span> <span class="fu">note_for</span>(reserves_stale)</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>debt_missing_note <span class="ot">&lt;-</span> salience_latest <span class="sc">|&gt;</span></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(debt_missing) <span class="sc">|&gt;</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(country) <span class="sc">|&gt;</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="at">collapse =</span> <span class="st">", "</span>)</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a><span class="co"># Symmetric range around zero so the neutral colour falls at a gap of zero</span></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>gap_max <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(salience_latest<span class="sc">$</span>salience_gap), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>salience_latest <span class="sc">|&gt;</span></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">country        =</span> <span class="st">"Country"</span>,</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>             <span class="at">year           =</span> <span class="st">"Year"</span>,</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>             <span class="at">gdp_bn         =</span> <span class="fu">md</span>(<span class="st">"GDP&lt;br&gt;(US$ Billion)"</span>),</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>             <span class="at">reserves_usd_m =</span> <span class="fu">md</span>(<span class="st">"Reserve of&lt;br&gt;foreign exchange&lt;br&gt;(US$ M)"</span>),</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>             <span class="at">debt_pct       =</span> <span class="fu">md</span>(<span class="st">"Government&lt;br&gt;debt&lt;br&gt;(% of GDP)"</span>),</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_chn   =</span> <span class="st">"China"</span>,</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_usa   =</span> <span class="st">"USA"</span>,</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>             <span class="at">salience_gap   =</span> <span class="fu">md</span>(<span class="st">"Gap&lt;br&gt;(China \u2212 USA)"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> gdp_bn, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> reserves_usd_m, <span class="at">decimals =</span> <span class="dv">0</span>, <span class="at">use_seps =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> debt_pct, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">"\u2013"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(salience_chn, salience_usa, salience_gap), <span class="at">decimals =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_chn, <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"#b2182b"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_usa, <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"#2166ac"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> salience_gap,</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#2166ac"</span>, <span class="st">"white"</span>, <span class="st">"#b2182b"</span>),</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>             <span class="at">domain =</span> <span class="fu">c</span>(<span class="sc">-</span>gap_max, gap_max)) <span class="sc">|&gt;</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"center"</span>, <span class="at">columns =</span> <span class="sc">-</span>country) <span class="sc">|&gt;</span></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(<span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> country, <span class="at">rows =</span> reporter <span class="sc">==</span> <span class="st">"CUB"</span>),</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> reserves_usd_m,</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">rows =</span> reserves_carried <span class="sc">|</span> reserves_stale),</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text_transform</span>(<span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> debt_pct, <span class="at">rows =</span> debt_missing),</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fn =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"*"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_hide</span>(<span class="at">columns =</span> <span class="fu">c</span>(reporter, year, reserves_carried, reserves_stale,</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>                        reserves_year, debt_missing)) <span class="sc">|&gt;</span></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* Reserves for 2025 are not yet published for "</span>, reserves_note,</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"; the latest available year is shown."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* Reserves for 2025 are not yet published for "</span>, reserves_stale_note,</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"; the latest available data are from that year, so the cell is left blank."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste0</span>(<span class="st">"* The IMF World Economic Outlook publishes no general government gross debt series for "</span>,</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>                         debt_missing_note, <span class="st">"; these cells are left blank."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP)."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="sngjhuhfpf" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#sngjhuhfpf table {
+<div id="cosvndogcu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cosvndogcu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#sngjhuhfpf thead, #sngjhuhfpf tbody, #sngjhuhfpf tfoot, #sngjhuhfpf tr, #sngjhuhfpf td, #sngjhuhfpf th {
+#cosvndogcu thead, #cosvndogcu tbody, #cosvndogcu tfoot, #cosvndogcu tr, #cosvndogcu td, #cosvndogcu th {
   border-style: none;
 }
 
-#sngjhuhfpf p {
+#cosvndogcu p {
   margin: 0;
   padding: 0;
 }
 
-#sngjhuhfpf .gt_table {
+#cosvndogcu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -498,12 +493,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_caption {
+#cosvndogcu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#sngjhuhfpf .gt_title {
+#cosvndogcu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -515,7 +510,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#sngjhuhfpf .gt_subtitle {
+#cosvndogcu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -527,7 +522,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#sngjhuhfpf .gt_heading {
+#cosvndogcu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -539,13 +534,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_bottom_border {
+#cosvndogcu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_col_headings {
+#cosvndogcu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -560,7 +555,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_col_heading {
+#cosvndogcu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -580,7 +575,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#sngjhuhfpf .gt_column_spanner_outer {
+#cosvndogcu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -592,15 +587,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#sngjhuhfpf .gt_column_spanner_outer:first-child {
+#cosvndogcu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#sngjhuhfpf .gt_column_spanner_outer:last-child {
+#cosvndogcu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#sngjhuhfpf .gt_column_spanner {
+#cosvndogcu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -612,11 +607,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#sngjhuhfpf .gt_spanner_row {
+#cosvndogcu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#sngjhuhfpf .gt_group_heading {
+#cosvndogcu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -642,7 +637,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#sngjhuhfpf .gt_empty_group_heading {
+#cosvndogcu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -657,15 +652,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#sngjhuhfpf .gt_from_md > :first-child {
+#cosvndogcu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#sngjhuhfpf .gt_from_md > :last-child {
+#cosvndogcu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#sngjhuhfpf .gt_row {
+#cosvndogcu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -684,7 +679,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#sngjhuhfpf .gt_stub {
+#cosvndogcu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -697,7 +692,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#sngjhuhfpf .gt_stub_row_group {
+#cosvndogcu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -711,15 +706,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#sngjhuhfpf .gt_row_group_first td {
+#cosvndogcu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#sngjhuhfpf .gt_row_group_first th {
+#cosvndogcu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#sngjhuhfpf .gt_summary_row {
+#cosvndogcu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -729,16 +724,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#sngjhuhfpf .gt_first_summary_row {
+#cosvndogcu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_first_summary_row.thick {
+#cosvndogcu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#sngjhuhfpf .gt_last_summary_row {
+#cosvndogcu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -748,7 +743,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_grand_summary_row {
+#cosvndogcu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -758,7 +753,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#sngjhuhfpf .gt_first_grand_summary_row {
+#cosvndogcu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -768,7 +763,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_last_grand_summary_row_top {
+#cosvndogcu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -778,11 +773,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_striped {
+#cosvndogcu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#sngjhuhfpf .gt_table_body {
+#cosvndogcu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -791,7 +786,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_footnotes {
+#cosvndogcu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -805,7 +800,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_footnote {
+#cosvndogcu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -814,7 +809,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#sngjhuhfpf .gt_sourcenotes {
+#cosvndogcu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -828,7 +823,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#sngjhuhfpf .gt_sourcenote {
+#cosvndogcu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -836,89 +831,289 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#sngjhuhfpf .gt_left {
+#cosvndogcu .gt_left {
   text-align: left;
 }
 
-#sngjhuhfpf .gt_center {
+#cosvndogcu .gt_center {
   text-align: center;
 }
 
-#sngjhuhfpf .gt_right {
+#cosvndogcu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#sngjhuhfpf .gt_font_normal {
+#cosvndogcu .gt_font_normal {
   font-weight: normal;
 }
 
-#sngjhuhfpf .gt_font_bold {
+#cosvndogcu .gt_font_bold {
   font-weight: bold;
 }
 
-#sngjhuhfpf .gt_font_italic {
+#cosvndogcu .gt_font_italic {
   font-style: italic;
 }
 
-#sngjhuhfpf .gt_super {
+#cosvndogcu .gt_super {
   font-size: 65%;
 }
 
-#sngjhuhfpf .gt_footnote_marks {
+#cosvndogcu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#sngjhuhfpf .gt_asterisk {
+#cosvndogcu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#sngjhuhfpf .gt_indent_1 {
+#cosvndogcu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#sngjhuhfpf .gt_indent_2 {
+#cosvndogcu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#sngjhuhfpf .gt_indent_3 {
+#cosvndogcu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#sngjhuhfpf .gt_indent_4 {
+#cosvndogcu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#sngjhuhfpf .gt_indent_5 {
+#cosvndogcu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#sngjhuhfpf .katex-display {
+#cosvndogcu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#sngjhuhfpf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#cosvndogcu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
-<div id="sngjhuhfpf" class="reactable html-widget" style="width:auto;height:auto;"></div>
-<div style="font-family:system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;border-top-style:solid;border-top-width:2px;border-top-color:#D3D3D3;border-bottom-style:solid;border-bottom-width:2px;border-bottom-color:#D3D3D3;padding-top:6px;padding-bottom:6px;padding-left:10px;padding-right:10px;">
-<div>
-<div class="gt_sourcenotes">
-<div class="gt_sourcenote">* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.</div>
-<div class="gt_sourcenote">* Reserves for 2025 are not yet published for Paraguay (2024); the latest available year is shown.</div>
-<div class="gt_sourcenote">* Reserves for 2025 are not yet published for Venezuela (2017); the latest available data are from that year, so the cell is left blank.</div>
-<div class="gt_sourcenote">* The IMF World Economic Outlook publishes no general government gross debt series for Venezuela, Cuba; these cells are left blank.</div>
-<div class="gt_sourcenote">Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).</div>
-</div>
-</div>
-<div></div>
-</div>
-<script type="application/json" data-for="sngjhuhfpf">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"country":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba"],"gdp_bn":[357.371159574862,334.854659181893,49.2782275543339,130.3205604,36.70811,22.2371671130916,1832.64136477552,39.6014091033005,2279.92009249213,99.6612441556306,64.7689475253256,85.3476962776859,127.407463759043,102.904921157478,457.410034202523,123.306008821471,683.097891618597,90.4626,107.352],"reserves_usd_m":[49449.7732956302,90393.7203322316,9567.71559405828,9797.93067032855,4816.33184837456,8324.38522676038,256178.680249027,10204.1781001231,358513.128727455,"NA",579.906699892029,18987.0451636795,14779.1370469659,17086.4229232621,65806.2771889609,32753.590398818,40998.7639866338,6240.72672210777,"NA"],"debt_pct":[41.536317,30.144923,38.194161,54.510225,87.552066,34.632875,61.669735,40.33649,93.329176,"NA",83.316786,65.609416,59.003726,60.411707,59.909096,26.702297,80.064217,56.582494,"NA"],"salience_chn":[0.187773316545268,0.144392791920915,0.144290678396664,0.110720291861176,0.0985121475063685,0.0877662405950531,0.0826548681981509,0.0785905782766859,0.0768056464801757,0.070706045120167,0.0658128011472357,0.055519407876963,0.0505201107854495,0.0493481991325638,0.0459565607533059,0.0450117975843003,0.0404885383022708,0.0243793044971071,0.0124366786180043],"salience_usa":[0.0960687657443944,0.0696891023168474,0.0376926468581284,0.123149511072851,0.185355272118341,0.179437468527674,0.445389433333008,0.185021015335268,0.0380179157710104,0.0588653827644249,0.0140342318461262,0.0274788973608555,0.144300158535218,0.195064858154661,0.0678773117475015,0.127473671293325,0.0216508372642697,0.0293181369980522,0.00182748667002012],"salience_gap":[0.0917045508008735,0.0747036896040676,0.106598031538535,-0.0124292192116755,-0.0868431246119727,-0.0916712279326208,-0.362734565134857,-0.106430437058582,0.0387877307091653,0.0118406623557421,0.0517785693011096,0.0280405105161075,-0.0937800477497689,-0.145716659022097,-0.0219207509941956,-0.0824618737090245,0.0188377010380011,-0.00493883250094514,0.0106091919479842]},"columns":[{"id":"country","name":"Country","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba*"],"html":true,"align":"left"},{"id":"gdp_bn","name":"<span data-qmd-base64=\"R0RQPGJyPihVUyQgQmlsbGlvbik=\"><span class='gt_from_md'>GDP<br>(US$ Billion)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["357.4","334.9","49.3","130.3","36.7","22.2","1,832.6","39.6","2,279.9","99.7","64.8","85.3","127.4","102.9","457.4","123.3","683.1","90.5","107.4"],"html":true,"align":"center"},{"id":"reserves_usd_m","name":"<span data-qmd-base64=\"UmVzZXJ2ZSBvZjxicj5mb3JlaWduIGV4Y2hhbmdlPGJyPihVUyQgTSk=\"><span class='gt_from_md'>Reserve of<br>foreign exchange<br>(US$ M)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["49,450","90,394","9,568*","9,798","4,816","8,324","256,179","10,204","358,513","–*","580","18,987","14,779","17,086","65,806","32,754","40,999","6,241","–"],"html":true,"align":"center"},{"id":"debt_pct","name":"<span data-qmd-base64=\"R292ZXJubWVudDxicj5kZWJ0PGJyPiglIG9mIEdEUCk=\"><span class='gt_from_md'>Government<br>debt<br>(% of GDP)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["41.5","30.1","38.2","54.5","87.6","34.6","61.7","40.3","93.3","–*","83.3","65.6","59.0","60.4","59.9","26.7","80.1","56.6","–*"],"html":true,"align":"center"},{"id":"salience_chn","name":"China","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.188","0.144","0.144","0.111","0.099","0.088","0.083","0.079","0.077","0.071","0.066","0.056","0.051","0.049","0.046","0.045","0.040","0.024","0.012"],"html":true,"align":"center"},{"id":"salience_usa","name":"USA","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.096","0.070","0.038","0.123","0.185","0.179","0.445","0.185","0.038","0.059","0.014","0.027","0.144","0.195","0.068","0.127","0.022","0.029","0.002"],"html":true,"align":"center"},{"id":"salience_gap","name":"<span data-qmd-base64=\"R2FwPGJyPihDaGluYSDiiJIgVVNBKQ==\"><span class='gt_from_md'>Gap<br>(China − USA)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.092","0.075","0.107","−0.012","−0.087","−0.092","−0.363","−0.106","0.039","0.012","0.052","0.028","−0.094","−0.146","−0.022","−0.082","0.019","−0.005","0.011"],"html":true,"align":"center"}],"pagination":false,"defaultPageSize":19,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":false,"showPageInfo":true,"minRows":1,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"sngjhuhfpf","dataKey":"4fa561c1aaee8f359d9d0ebf0a30767b"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style","tag.attribs.columns.6.style"],"jsHooks":[]}</script>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Country</th>
+<th id="gdp_bn" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">GDP<br>(US$ Billion)</th>
+<th id="reserves_usd_m" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Reserve of<br>foreign exchange<br>(US$ M)</th>
+<th id="debt_pct" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Government<br>debt<br>(% of GDP)</th>
+<th id="salience_chn" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">China</th>
+<th id="salience_usa" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">USA</th>
+<th id="salience_gap" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Gap<br>(China − USA)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Chile</td>
+<td class="gt_row gt_center" headers="gdp_bn">357.4</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">49,450</td>
+<td class="gt_row gt_center" headers="debt_pct">41.5</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #B2182B; color: #FFFFFF">0.188</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #D5DCED; color: #000000">0.096</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #F4C9C4; color: #000000">0.092</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Peru</td>
+<td class="gt_row gt_center" headers="gdp_bn">334.9</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">90,394</td>
+<td class="gt_row gt_center" headers="debt_pct">30.1</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #CD5D5A; color: #FFFFFF">0.144</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #E1E6F2; color: #000000">0.070</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #F7D3CF; color: #000000">0.075</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Paraguay</td>
+<td class="gt_row gt_center" headers="gdp_bn">49.3</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">9,568*</td>
+<td class="gt_row gt_center" headers="debt_pct">38.2</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #CD5D5A; color: #FFFFFF">0.144</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #EFF2F8; color: #000000">0.038</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #F2C0BB; color: #000000">0.107</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Ecuador</td>
+<td class="gt_row gt_center" headers="gdp_bn">130.3</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">9,798</td>
+<td class="gt_row gt_center" headers="debt_pct">54.5</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #DF8781; color: #FFFFFF">0.111</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #C9D2E8; color: #000000">0.123</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #F8F9FC; color: #000000">−0.012</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">El Salvador</td>
+<td class="gt_row gt_center" headers="gdp_bn">36.7</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">4,816</td>
+<td class="gt_row gt_center" headers="debt_pct">87.6</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #E59690; color: #000000">0.099</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #ADBCDD; color: #000000">0.185</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #D0D8EB; color: #000000">−0.087</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Nicaragua</td>
+<td class="gt_row gt_center" headers="gdp_bn">22.2</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">8,324</td>
+<td class="gt_row gt_center" headers="debt_pct">34.6</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #E9A39D; color: #000000">0.088</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #B0BEDE; color: #000000">0.179</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #CDD6EA; color: #000000">−0.092</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Mexico</td>
+<td class="gt_row gt_center" headers="gdp_bn">1,832.6</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">256,179</td>
+<td class="gt_row gt_center" headers="debt_pct">61.7</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #EBA9A3; color: #000000">0.083</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #2166AC; color: #FFFFFF">0.445</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #2166AC; color: #FFFFFF">−0.363</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Honduras</td>
+<td class="gt_row gt_center" headers="gdp_bn">39.6</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">10,204</td>
+<td class="gt_row gt_center" headers="debt_pct">40.3</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #EDAEA8; color: #000000">0.079</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #AEBCDD; color: #000000">0.185</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #C5CFE7; color: #000000">−0.106</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Brazil</td>
+<td class="gt_row gt_center" headers="gdp_bn">2,279.9</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">358,513</td>
+<td class="gt_row gt_center" headers="debt_pct">93.3</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #EDB0AB; color: #000000">0.077</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #EFF2F8; color: #000000">0.038</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FBE8E6; color: #000000">0.039</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Venezuela</td>
+<td class="gt_row gt_center" headers="gdp_bn">99.7</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">–*</td>
+<td class="gt_row gt_center" headers="debt_pct">–*</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F0B8B2; color: #000000">0.071</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #E6EAF4; color: #000000">0.059</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FEF8F7; color: #000000">0.012</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Bolivia</td>
+<td class="gt_row gt_center" headers="gdp_bn">64.8</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">580</td>
+<td class="gt_row gt_center" headers="debt_pct">83.3</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F1BEB9; color: #000000">0.066</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #FAFAFD; color: #000000">0.014</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FAE0DD; color: #000000">0.052</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Uruguay</td>
+<td class="gt_row gt_center" headers="gdp_bn">85.3</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">18,987</td>
+<td class="gt_row gt_center" headers="debt_pct">65.6</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F5CAC6; color: #000000">0.056</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #F4F5FA; color: #000000">0.027</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FCEEED; color: #000000">0.028</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Dominican Republic</td>
+<td class="gt_row gt_center" headers="gdp_bn">127.4</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">14,779</td>
+<td class="gt_row gt_center" headers="debt_pct">59.0</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F6D0CC; color: #000000">0.051</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #C0CBE4; color: #000000">0.144</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #CCD5EA; color: #000000">−0.094</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Costa Rica</td>
+<td class="gt_row gt_center" headers="gdp_bn">102.9</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">17,086</td>
+<td class="gt_row gt_center" headers="debt_pct">60.4</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F7D2CE; color: #000000">0.049</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #A9B9DB; color: #000000">0.195</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #B0BEDE; color: #000000">−0.146</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Colombia</td>
+<td class="gt_row gt_center" headers="gdp_bn">457.4</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">65,806</td>
+<td class="gt_row gt_center" headers="debt_pct">59.9</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F8D6D2; color: #000000">0.046</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #E2E6F3; color: #000000">0.068</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #F3F5FA; color: #000000">−0.022</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Guatemala</td>
+<td class="gt_row gt_center" headers="gdp_bn">123.3</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">32,754</td>
+<td class="gt_row gt_center" headers="debt_pct">26.7</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F8D7D4; color: #000000">0.045</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #C7D1E8; color: #000000">0.127</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #D2DAEC; color: #000000">−0.082</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Argentina</td>
+<td class="gt_row gt_center" headers="gdp_bn">683.1</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">40,999</td>
+<td class="gt_row gt_center" headers="debt_pct">80.1</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #F9DCDA; color: #000000">0.040</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #F6F8FB; color: #000000">0.022</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FDF4F3; color: #000000">0.019</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Panama</td>
+<td class="gt_row gt_center" headers="gdp_bn">90.5</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">6,241</td>
+<td class="gt_row gt_center" headers="debt_pct">56.6</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #FDF0EF; color: #000000">0.024</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #F3F5FA; color: #000000">0.029</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FCFDFE; color: #000000">−0.005</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Cuba*</td>
+<td class="gt_row gt_center" headers="gdp_bn">107.4</td>
+<td class="gt_row gt_center" headers="reserves_usd_m">–</td>
+<td class="gt_row gt_center" headers="debt_pct">–*</td>
+<td class="gt_row gt_center" headers="salience_chn" style="background-color: #FFFFFF; color: #000000">0.012</td>
+<td class="gt_row gt_center" headers="salience_usa" style="background-color: #FFFFFF; color: #000000">0.002</td>
+<td class="gt_row gt_center" headers="salience_gap" style="background-color: #FEF9F8; color: #000000">0.011</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="7" class="gt_sourcenote">* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.</td>
+</tr>
+<tr class="gt_sourcenotes even">
+<td colspan="7" class="gt_sourcenote">* Reserves for 2025 are not yet published for Paraguay (2024); the latest available year is shown.</td>
+</tr>
+<tr class="gt_sourcenotes odd">
+<td colspan="7" class="gt_sourcenote">* Reserves for 2025 are not yet published for Venezuela (2017); the latest available data are from that year, so the cell is left blank.</td>
+</tr>
+<tr class="gt_sourcenotes even">
+<td colspan="7" class="gt_sourcenote">* The IMF World Economic Outlook publishes no general government gross debt series for Venezuela, Cuba; these cells are left blank.</td>
+</tr>
+<tr class="gt_sourcenotes odd">
+<td colspan="7" class="gt_sourcenote">Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).</td>
+</tr>
+</tfoot>
+
+</table>
+
 </div>
 </div>
 </div>
@@ -931,7 +1126,7 @@ window.Quarto = {
 </section>
 <section id="what-geeraerts-and-salman-propose" class="level2">
 <h2 class="anchored" data-anchor-id="what-geeraerts-and-salman-propose">What Geeraerts and Salman propose</h2>
-<p>Their framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.</p>
+<p>Their <span class="citation" data-cites="geeraerts2016measuring">(<a href="#ref-geeraerts2016measuring" role="doc-biblioref">Geeraerts &amp; Salman, 2016</a>)</span> framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.</p>
 <p>They argue that successful hedging requires three underlying capabilities: (based on the work by …? )</p>
 <p><strong>Geeraerts and Salman’s strategic hedging capability framework</strong></p>
 <p><strong>1. Economic capability</strong></p>
@@ -1078,6 +1273,9 @@ window.Quarto = {
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-flores_macias_kreps2013_foreign_policy" class="csl-entry" role="listitem">
 Flores-Macías, G. A., &amp; Kreps, S. E. (2013). The foreign policy consequences of trade: China’s commercial relations with africa and latin america, 1992–2006. <em>The Journal of Politics</em>, <em>75</em>(2), 357–371. <a href="https://doi.org/10.1017/S0022381613000066">https://doi.org/10.1017/S0022381613000066</a>
+</div>
+<div id="ref-geeraerts2016measuring" class="csl-entry" role="listitem">
+Geeraerts, G., &amp; Salman, M. (2016). Measuring strategic hedging capability of second-tier states under unipolarity. <em>Chinese Political Science Review</em>, <em>1</em>, 60–80. <a href="https://doi.org/10.1007/s41111-016-0010-6">https://doi.org/10.1007/s41111-016-0010-6</a>
 </div>
 <div id="ref-un_comtrade_database" class="csl-entry" role="listitem">
 United Nations Statistics Division. (2026). <em>UN comtrade database</em> [Data set]. United Nations. <a href="https://comtradeplus.un.org/">https://comtradeplus.un.org/</a>

@@ -149,6 +149,13 @@ trade_salience <- trade_wide |>
   arrange(reporter, year)
 
 dir.create("export", showWarnings = FALSE)
+# Units: IMF IMTS and World Bank GDP both arrive in single US dollars (the SCALE
+# attribute in the SDMX response is not a multiplier to apply), so the ratio needs
+# no rescaling. Guard against a future change in API convention.
+if (max(trade_salience$salience_chn, trade_salience$salience_usa, na.rm = TRUE) > 5) {
+  stop("Trade salience exceeds 5: trade and GDP are probably not in the same units.")
+}
+
 write_csv(trade_salience, "export/trade_salience_latam.csv")
 
 # --- Economic capability indicators (denominator-side resources) -------------
