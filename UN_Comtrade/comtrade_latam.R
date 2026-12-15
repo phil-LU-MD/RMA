@@ -5,6 +5,36 @@ library(ggiraph)
 # Key is read from the COMTRADE_PRIMARY_KEY environment variable (set in ~/.Renviron)
 set_primary_comtrade_key(Sys.getenv("COMTRADE_PRIMARY_KEY"))
 
+# ggiraph's default font set embeds the whole Liberation family (sans, serif and
+# mono, ttf + woff, as base64) in every girafe() widget: ~8.4 MB of a ~8.8 MB
+# file. poldev_LA.qmd inlines eight of these widgets, which pushed its rendered
+# page to 75 MB and quarto render to over five minutes. Save the widget
+# self-contained, then drop the data-URI @font-face blocks and add generic
+# fallbacks so browsers use their own sans-serif instead.
+save_widget_slim <- function(widget, file,
+                             fallbacks = c(
+                               "Liberation Sans"  = "Helvetica, Arial, sans-serif",
+                               "Liberation Serif" = "Times, serif",
+                               "Liberation Mono"  = "Menlo, monospace",
+                               "Helvetica"        = "Arial, sans-serif"
+                             )) {
+  htmlwidgets::saveWidget(widget, file, selfcontained = TRUE)
+  html <- paste(readLines(file, warn = FALSE), collapse = "\n")
+  html <- gsub("@font-face\\s*\\{[^}]*\\}", "", html)
+  for (i in seq_along(fallbacks)) {
+    family <- names(fallbacks)[[i]]
+    for (q in c("'", "\"")) {
+      for (sep in c(": ", "=")) {
+        from <- paste0("font-family", sep, q, family, q)
+        to   <- paste0("font-family", sep, q, family, ", ", fallbacks[[i]], q)
+        html <- gsub(from, to, html, fixed = TRUE)
+      }
+    }
+  }
+  writeLines(html, file, useBytes = TRUE)
+  invisible(file)
+}
+
 latam <- c(
   "ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU", "SLV",
   "GTM", "HND", "MEX", "NIC", "PAN", "PRY", "PER", "URY", "VEN",
@@ -506,9 +536,8 @@ plot_partner_heatmap <- function(year = 2025, n = 5, countries = latam) {
       opts_sizing(rescale = TRUE)
     )
   ) |>
-    htmlwidgets::saveWidget(
-      file.path("export", paste0("latam_partner_heatmap_", year, ".html")),
-      selfcontained = TRUE
+    save_widget_slim(
+      file.path("export", paste0("latam_partner_heatmap_", year, ".html"))
     )
   p
 }
@@ -972,9 +1001,8 @@ girafe(
     opts_sizing(rescale = TRUE)
   )
 ) |>
-  htmlwidgets::saveWidget(
-    file.path("export", "per_chn_trade_sankey_2025.html"),
-    selfcontained = TRUE
+  save_widget_slim(
+    file.path("export", "per_chn_trade_sankey_2025.html")
   )
 
 p_chl_chn <- plot_trade_sankey("CHL", "CHN", year = 2025, n = 12,
@@ -995,9 +1023,8 @@ girafe(
     opts_sizing(rescale = TRUE)
   )
 ) |>
-  htmlwidgets::saveWidget(
-    file.path("export", "per_usa_trade_sankey_2025.html"),
-    selfcontained = TRUE
+  save_widget_slim(
+    file.path("export", "per_usa_trade_sankey_2025.html")
   )
 
 # ---- Costa Rica's trade with the USA, the EU and China ----
@@ -1036,9 +1063,8 @@ walk2(names(cri_sankeys), cri_sankeys, \(nm, p) {
       opts_sizing(rescale = TRUE)
     )
   ) |>
-    htmlwidgets::saveWidget(
-      file.path("export", paste0(nm, "_trade_sankey_2025.html")),
-      selfcontained = TRUE
+    save_widget_slim(
+      file.path("export", paste0(nm, "_trade_sankey_2025.html"))
     )
 })
 
