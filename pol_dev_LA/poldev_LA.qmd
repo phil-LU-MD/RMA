@@ -133,6 +133,38 @@ cat(sprintf(
 ))
 ```
 
+```{r}
+#| echo: false
+#| results: asis
+# Interactive (searchable, sortable) salience table; scaled to the content width.
+salience_html <- paste(
+  readLines("../PhD/export/trade_salience_latam_2025.html", warn = FALSE),
+  collapse = "\n"
+)
+# Keep the escaped document on one line and the whole iframe inside a raw-HTML
+# block; otherwise Quarto parses it as inline markdown and mangles the srcdoc.
+salience_html <- gsub("\n", " ", htmltools::htmlEscape(salience_html, attribute = TRUE),
+                      fixed = TRUE)
+salience_frame <- sprintf(
+  '<iframe id="salience-frame" srcdoc="%s" scrolling="no" style="width:100%%;height:600px;border:none;display:block;"></iframe>
+<script>(function(){
+  var f = document.getElementById("salience-frame");
+  function fit(){ try { var h = f.contentDocument.documentElement.scrollHeight; if (h > 0) f.style.height = h + "px"; } catch(e){} }
+  f.addEventListener("load", function(){
+    fit();
+    var d = f.contentDocument;
+    // Re-fit when the table re-renders (searching or sorting changes its height)
+    if (d) new MutationObserver(fit).observe(d.body, {childList: true, subtree: true, attributes: true, characterData: true});
+  });
+  window.addEventListener("resize", fit);
+})();</script>',
+  salience_html
+)
+# Pass the iframe through as raw HTML: Quarto would otherwise parse a block
+# that starts with <iframe> as inline markdown and mangle the srcdoc attribute.
+cat(paste0("```{=html}\n", salience_frame, "\n```\n"))
+```
+
 ::: {style="margin-bottom: 80px;"}
 :::
 

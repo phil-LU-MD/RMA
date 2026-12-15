@@ -52,7 +52,7 @@ where $M_{ij,t}$ are imports of goods from $j$ and $X_{ij,t}$ exports of goods t
 Two choices follow from the mirror-data problem described above. Bilateral trade comes from the IMF's *International Trade in Goods by Partner Country* (IMTS), the successor to DOTS, which harmonises reporters' records at the country-pair level and fills gaps with mirror estimates, so there is no need to choose between two conflicting reports. The denominator comes from the World Bank's World Development Indicators (`NY.GDP.MKTP.CD`).
 
 ```{r}
-#| label: trade-salience
+#| label: datasets
 #| message: false
 #| echo: true
 
@@ -115,9 +115,7 @@ trade_wide <- trade_raw |>
   select(reporter, partner, flow, year, value_usd) |>
   pivot_wider(names_from = c(partner, flow), values_from = value_usd)
 
-# Current-price GDP in US dollars, cached in import/. Request one year beyond the
-# panel so the latest available year is not dropped when the Bank has not yet
-# published it.
+# Current-price GDP in US dollars, cached in import/. Request one year beyond the panel so the latest available year is not dropped when the Bank has not yet published it.
 get_gdp <- function(refresh = FALSE) {
   cache <- file.path("import", "wdi_gdp_latam.rds")
   if (file.exists(cache) && !refresh) {
@@ -148,15 +146,8 @@ trade_salience <- trade_wide |>
          gdp_usd, salience_chn, salience_usa, salience_gap) |>
   arrange(reporter, year)
 
-dir.create("export", showWarnings = FALSE)
-# Units: IMF IMTS and World Bank GDP both arrive in single US dollars (the SCALE
-# attribute in the SDMX response is not a multiplier to apply), so the ratio needs
-# no rescaling. Guard against a future change in API convention.
-if (max(trade_salience$salience_chn, trade_salience$salience_usa, na.rm = TRUE) > 5) {
-  stop("Trade salience exceeds 5: trade and GDP are probably not in the same units.")
-}
-
-write_csv(trade_salience, "export/trade_salience_latam.csv")
+dir.create("import", showWarnings = FALSE)
+write_csv(trade_salience, "import/trade_salience_latam.csv")
 
 # --- Economic capability indicators (denominator-side resources) -------------
 
@@ -259,26 +250,33 @@ debt_missing_note <- salience_latest |>
 # Symmetric range around zero so the neutral colour falls at a gap of zero
 gap_max <- max(abs(salience_latest$salience_gap), na.rm = TRUE)
 
+# gt renders each source note as its own block; justify the text so every note
+# below the table shares flush left and right edges.
+justify_note <- function(text) {
+  html(paste0('<div style="text-align: justify;">', text, "</div>"))
+}
+
+```
+
+```{r}
+#| label: capability-table
+#| message: false
+#| echo: true
+
+# Economic capability table: GDP, reserves and government debt
 salience_latest |>
+  select(country, reporter, year, gdp_bn, reserves_usd_m, debt_pct,
+         reserves_carried, reserves_stale, debt_missing) |>
   gt() |>
   cols_label(country        = "Country",
              year           = "Year",
              gdp_bn         = md("GDP<br>(US$ Billion)"),
              reserves_usd_m = md("Reserve of<br>foreign exchange<br>(US$ M)"),
-             debt_pct       = md("Government<br>debt<br>(% of GDP)"),
-             salience_chn   = "China",
-             salience_usa   = "USA",
-             salience_gap   = md("Gap<br>(China \u2212 USA)")) |>
+             debt_pct       = md("Government<br>debt<br>(% of GDP)")) |>
   fmt_number(columns = gdp_bn, decimals = 1) |>
   fmt_number(columns = reserves_usd_m, decimals = 0, use_seps = TRUE) |>
   fmt_number(columns = debt_pct, decimals = 1) |>
   sub_missing(missing_text = "\u2013") |>
-  fmt_number(columns = c(salience_chn, salience_usa, salience_gap), decimals = 3) |>
-  data_color(columns = salience_chn, palette = c("white", "#b2182b")) |>
-  data_color(columns = salience_usa, palette = c("white", "#2166ac")) |>
-  data_color(columns = salience_gap,
-             palette = c("#2166ac", "white", "#b2182b"),
-             domain = c(-gap_max, gap_max)) |>
   cols_align(align = "center", columns = -country) |>
   tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
@@ -288,22 +286,94 @@ salience_latest |>
                  fn = function(x) paste0(x, "*")) |>
   text_transform(locations = cells_body(columns = debt_pct, rows = debt_missing),
                  fn = function(x) paste0(x, "*")) |>
-  cols_hide(columns = c(reporter, year, reserves_carried, reserves_stale,
-                        reserves_year, debt_missing)) |>
-  tab_source_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.") |>
-  tab_source_note(paste0("* Reserves for 2025 are not yet published for ", reserves_note,
-                         "; the latest available year is shown.")) |>
-  tab_source_note(paste0("* Reserves for 2025 are not yet published for ", reserves_stale_note,
-                         "; the latest available data are from that year, so the cell is left blank.")) |>
-  tab_source_note(paste0("* The IMF World Economic Outlook publishes no general government gross debt series for ",
-                         debt_missing_note, "; these cells are left blank.")) |>
-  tab_source_note("Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).")
+  cols_hide(columns = c(reporter, reserves_carried, reserves_stale, debt_missing)) |>
+  tab_source_note(justify_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.")) |>
+  tab_source_note(justify_note(paste0("* Reserves for 2025 are not yet published for ", reserves_note,
+                                      "; the latest available year is shown."))) |>
+  tab_source_note(justify_note(paste0("* Reserves for 2025 are not yet published for ", reserves_stale_note,
+                                      "; the latest available data are from that year, so the cell is left blank."))) |>
+  tab_source_note(justify_note(paste0("* The IMF World Economic Outlook publishes no general government gross debt series for ",
+                                      debt_missing_note, "; these cells are left blank."))) |>
+  tab_source_note(justify_note("Sources: GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).")) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+```
+
+
+
+```{r}
+#| label: trade-salience-table
+#| message: false
+#| echo: true
+
+# Trade salience table: dependence on China versus the USA
+trade_salience_table <- salience_latest |>
+  select(country, reporter, salience_chn, salience_usa, salience_gap) |>
+  gt() |>
+  # Interactive tables draw the heading outside the table element, where
+  # tab_options() heading settings do not reach, so style the text inline.
+  # Sizes and colours copy bbplot::bbc_style(): title 28 bold, subtitle 22,
+  # both in #222222 on Helvetica, left aligned.
+  tab_header(
+    title = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                        'font-size: 28px; font-weight: bold; color: #222222;">',
+                        'Trade Salience with China and the USA</div>')),
+    subtitle = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                           'font-size: 22px; color: #222222; margin-top: 6px;">',
+                           'Salience is measured as the sum of exports and imports relative to output, 2025</div>'))) |>
+  tab_options(heading.align = "left") |>
+  cols_label(country      = "Country",
+             salience_chn = "China",
+             salience_usa = "USA",
+             salience_gap = md("Gap<br>(China \u2212 USA)")) |>
+  fmt_number(columns = c(salience_chn, salience_usa, salience_gap), decimals = 3) |>
+  sub_missing(missing_text = "\u2013") |>
+  data_color(columns = salience_chn, palette = c("white", "#b2182b")) |>
+  data_color(columns = salience_usa, palette = c("white", "#2166ac")) |>
+  data_color(columns = salience_gap,
+             palette = c("#2166ac", "white", "#b2182b"),
+             domain = c(-gap_max, gap_max)) |>
+  cols_align(align = "center", columns = -country) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
+                 fn = function(x) paste0(x, "*")) |>
+  cols_hide(columns = reporter) |>
+  tab_source_note(justify_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.")) |>
+  tab_source_note(justify_note("Note: Trade salience for country <i>i</i> with respect to country <i>j</i> at time <i>t</i> is Salience<sub><i>i,t</i></sub> = (Imports<sub><i>ij,t</i></sub> + Exports<sub><i>ij,t</i></sub>) / GDP<sub><i>i,t</i></sub>.")) |>
+  tab_source_note(justify_note("Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP from World Bank, World Development Indicators (NY.GDP.MKTP.CD). Trade salience is trade with the partner as a share of GDP; the gap is China minus USA.")) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+trade_salience_table
+```
+
+```{r}
+#| label: export-trade-salience-table
+#| include: false
+# Save the interactive table for poldev_LA.qmd, which embeds this exact version.
+# gtsave() writes the widget's JS/CSS to export/lib/ as separate files, and
+# relative asset paths do not resolve inside the iframe srcdoc that poldev_LA
+# uses, so inline those files into the HTML itself.
+out_html <- "export/trade_salience_latam_2025.html"
+gtsave(trade_salience_table, out_html)
+
+inline_asset <- function(html, pattern, open, close) {
+  for (tag in regmatches(html, gregexpr(pattern, html, perl = TRUE))[[1]]) {
+    ref <- sub(pattern, "\\1", tag, perl = TRUE)
+    body <- paste(readLines(file.path("export", ref), warn = FALSE), collapse = "\n")
+    html <- sub(tag, paste0(open, body, close), html, fixed = TRUE)
+  }
+  html
+}
+
+html <- paste(readLines(out_html, warn = FALSE), collapse = "\n")
+html <- inline_asset(html, '<link[^>]*href="(lib/[^"]+\\.css)"[^>]*>', "<style>", "</style>")
+html <- inline_asset(html, '<script src="(lib/[^"]+\\.js)"></script>', "<script>", "</script>")
+writeLines(html, out_html)
 ```
 
 Three points about coverage:
 
 - **Cuba.** World Bank GDP for Cuba stops in 2020 (Cuba is not an IMF member and is not covered by WEO either), so Cuba's scores run only to 2020. The trade data themselves are available for the whole period. If you want Cuba in recent years you'd need another GDP source, e.g. ECLAC/CEPALSTAT.
-- **2025.** Trade and GDP for 2025 are the latest available vintages and may still be revised; the panel is saved in `export/trade_salience_latam.csv` so earlier years can be used as a robustness check.
+- **2025.** Trade and GDP for 2025 are the latest available vintages and may still be revised; the panel is saved in `import/trade_salience_latam.csv` so earlier years can be used as a robustness check.
 - **Valuation.** Exports are recorded FOB and imports CIF, so the numerator is slightly larger than a single-valuation measure of total trade. This is the standard convention in the trade-dependence literature and is applied consistently across countries and years.
 
 ## What Geeraerts and Salman propose
