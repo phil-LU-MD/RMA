@@ -319,7 +319,7 @@ trade_salience_table <- salience_latest |>
                         'Trade Salience with China and the USA</div>')),
     subtitle = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
                            'font-size: 22px; color: #222222; margin-top: 6px;">',
-                           'Salience is measured as the sum of exports and imports relative to output, 2025</div>'))) |>
+                           'Salience is measured as the sum of exports and imports relative to GDP, 2025</div>'))) |>
   tab_options(heading.align = "left") |>
   cols_label(country      = "Country",
              salience_chn = "China",
@@ -353,7 +353,19 @@ trade_salience_table
 # relative asset paths do not resolve inside the iframe srcdoc that poldev_LA
 # uses, so inline those files into the HTML itself.
 out_html <- "export/trade_salience_latam_2025.html"
-gtsave(trade_salience_table, out_html)
+
+# poldev_LA shows this table next to its trade heatmap, whose title and
+# subtitle are 28px and 22px inside an 864-wide SVG. Setting the same sizes in
+# vw keeps the table header the same on-screen size as the heatmap's.
+poldev_table <- trade_salience_table |>
+  tab_header(
+    title = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                        'font-size: 3.241vw; font-weight: bold; color: #222222;">',
+                        'Trade Salience with China and the USA</div>')),
+    subtitle = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                           'font-size: 2.546vw; color: #222222; margin-top: 6px;">',
+                           'Salience is measured as the sum of exports and imports relative to GDP, 2025</div>')))
+gtsave(poldev_table, out_html)
 
 inline_asset <- function(html, pattern, open, close) {
   for (tag in regmatches(html, gregexpr(pattern, html, perl = TRUE))[[1]]) {
