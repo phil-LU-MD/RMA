@@ -58,6 +58,7 @@ Two choices follow from the mirror-data problem described above. Bilateral trade
 
 library(httr2)      # IMF SDMX API
 library(xml2)       # parse the XML response
+library(readxl)     # SIPRI military expenditure workbook
 library(WDI)        # World Bank GDP
 library(countrycode)
 library(dplyr)
@@ -194,13 +195,49 @@ get_debt <- function(refresh = FALSE) {
   out
 }
 
+# Military expenditure from the SIPRI Military Expenditure Database in two
+# variants: as a share of GDP and as a share of government spending. SIPRI ships
+# no R package, so read its Excel workbook directly. Each sheet has one row per
+# country and one column per year, and stores the shares as proportions, so
+# multiply by 100 to express them in per cent.
+sipri_file <- file.path("import", "SIPRI-Milex-data-1949-2025_v1.2.xlsx")
+
+read_sipri_sheet <- function(sheet, header_row, first_year_col) {
+  raw  <- read_excel(sipri_file, sheet = sheet, col_names = FALSE,
+                     .name_repair = "minimal")
+  yrs  <- as.integer(unlist(raw[header_row, first_year_col:ncol(raw)]))
+  iso  <- countrycode(trimws(raw[[1]]), "country.name", "iso3c", warn = FALSE)
+  rows <- which(iso %in% latam_iso3)
+  bind_rows(lapply(rows, function(r) {
+    tibble(reporter = iso[r],
+           year     = yrs,
+           value    = suppressWarnings(
+             as.numeric(unlist(raw[r, first_year_col:ncol(raw)]))) * 100)
+  })) |>
+    filter(year %in% years)
+}
+
+get_milex <- function() {
+  # "Share of GDP": header in row 6, years start in column C
+  gdp_share  <- read_sipri_sheet("Share of GDP", header_row = 6,
+                                 first_year_col = 3)
+  # "Share of Govt. spending": header in row 8 and column C holds the reporting
+  # year, so the year columns start in column D
+  govt_share <- read_sipri_sheet("Share of Govt. spending", header_row = 8,
+                                 first_year_col = 4)
+  full_join(gdp_share  |> rename(milex_pct      = value),
+            govt_share |> rename(milex_govt_pct = value),
+            by = c("reporter", "year"))
+}
+
 capabilities <- trade_salience |>
   left_join(get_reserves(), by = c("reporter", "year")) |>
   left_join(get_debt(), by = c("reporter", "year")) |>
+  left_join(get_milex(), by = c("reporter", "year")) |>
   mutate(gdp_bn         = gdp_usd / 1e9,
          reserves_usd_m = reserves_usd / 1e6) |>
-  select(reporter, year, gdp_bn, reserves_usd_m, debt_pct,
-         exports_chn, imports_chn, exports_usa, imports_usa,
+  select(reporter, year, gdp_bn, reserves_usd_m, debt_pct, milex_pct,
+         milex_govt_pct, exports_chn, imports_chn, exports_usa, imports_usa,
          salience_chn, salience_usa, salience_gap)
 
 # Some countries have not yet reported reserves for the latest year. For those,
@@ -212,12 +249,60 @@ reserves_fill <- capabilities |>
   ungroup() |>
   select(reporter, reserves_fill = reserves_usd_m, reserves_year = year)
 
+# Latest available military expenditure observation per country, for each variant
+milex_fill <- capabilities |>
+  filter(!is.na(milex_pct)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, milex_fill = milex_pct, milex_year = year)
+
+milex_govt_fill <- capabilities |>
+  filter(!is.na(milex_govt_pct)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, milex_govt_fill = milex_govt_pct, milex_govt_year = year)
+
+# Sparkline for the trend column, drawn as an inline SVG line. gt's interactive
+# tables (opt_interactive) render HTML cells but not gtExtras sparklines, so the
+# line is built here; each series is scaled to its own range. A line is drawn
+# only when enough years are reported, otherwise the cell shows an en dash.
+spark_svg <- function(x, width = 96, height = 22, pad = 3, min_years = 5) {
+  x <- x[!is.na(x)]
+  if (length(x) < min_years) return("\u2013")
+  xs  <- seq(pad, width - pad, length.out = length(x))
+  rng <- range(x)
+  ys  <- if (diff(rng) == 0) rep(height / 2, length(x)) else
+    height - pad - (x - rng[1]) / diff(rng) * (height - 2 * pad)
+  sprintf(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" ',
+                 'style="width:%dpx;height:%dpx;vertical-align:middle" ',
+                 'viewBox="0 0 %d %d"><polyline points="%s" fill="none" ',
+                 'stroke="#222222" stroke-width="1.4" stroke-linejoin="round" ',
+                 'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="1.7" ',
+                 'fill="#222222"/></svg>'),
+          width, height, width, height, width, height,
+          paste(sprintf("%.1f,%.1f", xs, ys), collapse = " "),
+          xs[length(xs)], ys[length(ys)])
+}
+
+# Military expenditure (% of GDP) over the last ten years, one line per country.
+# Missing years are dropped so each line plots only the observations SIPRI
+# reports.
+milex_hist <- capabilities |>
+  filter(year >= max(years) - 9, !is.na(milex_pct)) |>
+  arrange(reporter, year) |>
+  group_by(reporter) |>
+  summarise(milex_hist = spark_svg(milex_pct), .groups = "drop")
+
 salience_latest <- capabilities |>
   filter(!is.na(salience_chn), !is.na(salience_usa)) |>
   group_by(reporter) |>
   slice_max(year, n = 1, with_ties = FALSE) |>
   ungroup() |>
   left_join(reserves_fill, by = "reporter") |>
+  left_join(milex_fill, by = "reporter") |>
+  left_join(milex_govt_fill, by = "reporter") |>
   mutate(gap_years         = year - reserves_year,
          needs_fill        = is.na(reserves_usd_m) & !is.na(reserves_fill),
          # carry forward one year only; anything older stays blank
@@ -225,10 +310,20 @@ salience_latest <- capabilities |>
          reserves_stale    = needs_fill & coalesce(gap_years, Inf) > 1,
          reserves_usd_m   = if_else(reserves_carried, reserves_fill, reserves_usd_m),
          debt_missing     = is.na(debt_pct),
+         # SIPRI can lag the reference year; show the latest available
+         # observation and flag it in the table
+         milex_pct        = coalesce(milex_pct, milex_fill),
+         milex_stale      = !is.na(milex_year) & milex_year < year,
+         milex_missing    = is.na(milex_pct),
+         milex_govt_pct   = coalesce(milex_govt_pct, milex_govt_fill),
+         milex_govt_stale = !is.na(milex_govt_year) & milex_govt_year < year,
+         milex_govt_missing = is.na(milex_govt_pct),
          country          = countrycode(reporter, "iso3c", "country.name")) |>
   arrange(desc(salience_chn)) |>
   select(reporter, country, year, gdp_bn, reserves_usd_m, reserves_carried,
-         reserves_stale, reserves_year, debt_pct, debt_missing, salience_chn,
+         reserves_stale, reserves_year, debt_pct, debt_missing, milex_pct,
+         milex_year, milex_stale, milex_missing, milex_govt_pct,
+         milex_govt_year, milex_govt_stale, milex_govt_missing, salience_chn,
          salience_usa, salience_gap)
 
 note_for <- function(flag) {
@@ -247,6 +342,17 @@ debt_missing_note <- salience_latest |>
   pull(country) |>
   paste(collapse = ", ")
 
+milex_stale_note <- salience_latest |>
+  filter(milex_stale) |>
+  mutate(label = paste0(country, " (", milex_year, ")")) |>
+  pull(label) |>
+  paste(collapse = "; ")
+
+milex_govt_missing_note <- salience_latest |>
+  filter(milex_govt_missing) |>
+  pull(country) |>
+  paste(collapse = " and ")
+
 # Symmetric range around zero so the neutral colour falls at a gap of zero
 gap_max <- max(abs(salience_latest$salience_gap), na.rm = TRUE)
 
@@ -263,21 +369,33 @@ justify_note <- function(text) {
 #| message: false
 #| echo: true
 
-# Economic capability table: GDP, reserves and government debt
-salience_latest |>
-  select(country, reporter, year, gdp_bn, reserves_usd_m, debt_pct,
-         reserves_carried, reserves_stale, debt_missing) |>
+# Economic capability table: GDP, reserves, government debt and military burden
+capability_tbl <- salience_latest |>
+  left_join(milex_hist, by = "reporter") |>
+  select(country, reporter, gdp_bn, reserves_usd_m, debt_pct, milex_pct,
+         milex_govt_pct, milex_hist, reserves_carried, reserves_stale,
+         debt_missing, milex_stale, milex_govt_missing) |>
   gt() |>
   cols_label(country        = "Country",
-             year           = "Year",
-             gdp_bn         = md("GDP<br>(US$ Billion)"),
-             reserves_usd_m = md("Reserve of<br>foreign exchange<br>(US$ M)"),
-             debt_pct       = md("Government<br>debt<br>(% of GDP)")) |>
+             gdp_bn         = md("GDP<br>(US$ billion)"),
+             reserves_usd_m = md("Reserves<br>(US$ million)"),
+             debt_pct       = md("Public<br>debt<br>(% of GDP)"),
+             milex_pct      = md("Military<br>spending<br>(% of GDP)"),
+             milex_govt_pct = md("Military<br>spending<br>(% of government<br>spending)"),
+             milex_hist     = md("Military<br>spending<br>2016\u20132025")) |>
   fmt_number(columns = gdp_bn, decimals = 1) |>
   fmt_number(columns = reserves_usd_m, decimals = 0, use_seps = TRUE) |>
   fmt_number(columns = debt_pct, decimals = 1) |>
-  sub_missing(missing_text = "\u2013") |>
+  fmt_number(columns = milex_pct, decimals = 1) |>
+  fmt_number(columns = milex_govt_pct, decimals = 1) |>
+  # Scoped to the numeric columns: sub_missing() across all columns makes gt's
+  # interactive renderer treat the sparkline column as text, which escapes the SVG
+  sub_missing(columns = -c(country, milex_hist), missing_text = "\u2013") |>
   cols_align(align = "center", columns = -country) |>
+  # Fixed widths so the column labels wrap cleanly and the sparkline has room
+  cols_width(country ~ px(128), gdp_bn ~ px(96), reserves_usd_m ~ px(104),
+             debt_pct ~ px(96), milex_pct ~ px(102), milex_govt_pct ~ px(116),
+             milex_hist ~ px(124)) |>
   tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
                  fn = function(x) paste0(x, "*")) |>
@@ -286,7 +404,13 @@ salience_latest |>
                  fn = function(x) paste0(x, "*")) |>
   text_transform(locations = cells_body(columns = debt_pct, rows = debt_missing),
                  fn = function(x) paste0(x, "*")) |>
-  cols_hide(columns = c(reporter, reserves_carried, reserves_stale, debt_missing)) |>
+  text_transform(locations = cells_body(columns = milex_pct, rows = milex_stale),
+                 fn = function(x) paste0(x, "*")) |>
+  text_transform(locations = cells_body(columns = milex_govt_pct,
+                                        rows = milex_govt_missing),
+                 fn = function(x) paste0(x, "*")) |>
+  cols_hide(columns = c(reporter, reserves_carried, reserves_stale, debt_missing,
+                        milex_stale, milex_govt_missing)) |>
   tab_source_note(justify_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.")) |>
   tab_source_note(justify_note(paste0("* Reserves for 2025 are not yet published for ", reserves_note,
                                       "; the latest available year is shown."))) |>
@@ -294,11 +418,35 @@ salience_latest |>
                                       "; the latest available data are from that year, so the cell is left blank."))) |>
   tab_source_note(justify_note(paste0("* The IMF World Economic Outlook publishes no general government gross debt series for ",
                                       debt_missing_note, "; these cells are left blank."))) |>
-  tab_source_note(justify_note("Sources: GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP).")) |>
+  tab_source_note(justify_note(paste0("* SIPRI does not report military expenditure for 2025 for ", milex_stale_note,
+                                      "; the latest available year is shown."))) |>
+  tab_source_note(justify_note(paste0("* SIPRI reports military expenditure only as a share of GDP for ",
+                                      milex_govt_missing_note,
+                                      ", since no general government expenditure series is available; the share of government spending is left blank."))) |>
+  tab_source_note(justify_note("* The trend line plots military expenditure as a share of GDP, 2016\u20132025, on a separate scale for each country. No line is drawn for Venezuela and Cuba, which have fewer than five years of SIPRI data in that span.")) |>
+  tab_source_note(justify_note("Sources: GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP); military expenditure from the SIPRI Military Expenditure Database (SIPRI-Milex-data-1949-2025_v1.2), sheets \u201cShare of GDP\u201d and \u201cShare of Govt. spending\u201d.")) |>
+  # The sparkline is an SVG string, so pass it through untouched; interactive
+  # tables render it while the rest of the table stays sortable
+  text_transform(locations = cells_body(columns = milex_hist), fn = function(x) x) |>
   opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+# gt's interactive tables are reactable widgets, whose payload can be adjusted
+# before printing. The sparkline column holds SVG markup rather than a number, so
+# sorting on it is meaningless: switch its sorting off, leave the rest sortable.
+ihtml_unsortable <- function(tbl, column, id) {
+  widget <- gt:::render_as_ihtml(tbl, id = id)
+  cols   <- widget$x$tag$attribs$columns
+  for (i in seq_along(cols)) {
+    if (identical(cols[[i]]$id, column)) cols[[i]]$sortable <- FALSE
+  }
+  widget$x$tag$attribs$columns <- cols
+  widget
+}
+
+ihtml_unsortable(capability_tbl, "milex_hist", id = "capability-table")
 ```
 
-
+The two military indicators answer different questions, and because the size of the state varies so widely in the region they can rank countries differently. Military expenditure relative to GDP measures the burden of defence on the whole economy; relative to government spending it measures the claim of defence on the budget. Colombia, the region's heaviest military spender in 2025, shows why both are reported: 3.2 per cent of GDP is 9.3 per cent of general government spending, roughly a tenth of a budget equal to about a third of GDP, a burden shaped by the country's long internal armed conflict. A small public sector compresses the same effort in the opposite direction. Guatemala's 0.5 per cent of GDP becomes 3.5 per cent of government spending because its budget is only about 15 per cent of GDP, while Brazil's 1.1 per cent of GDP is just 2.2 per cent of spending, its budget approaching half of GDP. Read side by side, the two columns separate a country's military effort from the fiscal capacity that has to carry it.
 
 ```{r}
 #| label: trade-salience-table
@@ -416,6 +564,10 @@ They argue that successful hedging requires three underlying capabilities: (base
 
 The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy
 
+### Military Expenditure
+
+Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a composite Strategic Hedging Capability Index, their framework for measuring military power suffers from significant construct validity and operational flaws\[3\]. First, by relying on absolute military expenditure in USD to measure baseline military power (Section 3.2.1), their index introduces a scale bias that conflates absolute state size with strategic hedging effort—effectively double-counting national economic volume, which is already captured under Gross Domestic Product in Section 3.1.1. Second, while Section 3.2.2 is nominally designated as the "Growth of Military Arsenal," it is operationalized using a static, single-year cross-sectional snapshot of military spending relative to GDP (for 2013) rather than tracking longitudinal expansion or hardware acquisition over time. This creates a stark operational mismatch, producing paradoxical rankings wherein states with flat defense budgets (such as Japan) achieve maximum scores for "arsenal growth" while states undergoing significant military expansion (such as Russia) receive scores of zero due to their higher baseline spending ratios\[5\]. To resolve these methodological contradictions, my approach re-specifies the military capability sub-index in two key ways: first, by normalizing military expenditure relative to GDP to measure a state’s relative defense commitment regardless of economic scale; and second, by incorporating a genuine temporal delta metric—measuring multi-year percentage changes in defense allocations—to accurately capture dynamic arsenal growth over time.
+
 ## **2. How I would adapt it to Latin America**
 
 I would retain the three dimensions but reinterpret them in light of the regional context and your research question.
@@ -531,7 +683,7 @@ This is where you could make a more original contribution.
 Geeraerts and Salman identify economic capability, military power and decision-making capability as the three principal dimensions of hedging capability. You could retain this starting point but reinterpret the dimensions in light of Latin America's particular circumstances.
 
 | Geeraerts and Salman | Possible adaptation to Latin America |
-|------------------------------------|------------------------------------|
+|----|----|
 | Economic capability | The capacity to withstand external economic pressure, including fiscal resources, reserves, access to alternative markets and sources of finance. |
 | Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. |
 | Decision-making capability | The capacity to coordinate foreign, economic and security policy, sustain strategic priorities and manage competing external relationships across changes of government. |
