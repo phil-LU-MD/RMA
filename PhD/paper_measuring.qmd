@@ -46,7 +46,31 @@ Political alignments are also less stable than these economic constraints. Incum
 
 This research analyses the state capacities to manage the risks arising from their relationships with both powers. Hedging is widely used to examine how states preserve room for manoeuvre, but the concept was developed largely in the context of Southeast Asia. Its application to a hierarchical regional order, in which the hegemon is both the main security provider and a potential source of coercion, is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging through a combination of trade and arms ties [@sims_lee_2025_hedging_hegemony], potentially capturing structural dependence as much as political choice.
 
+What would be original about your approach?**
+
+I would formulate the contribution around the interaction between **the persistence of structural dependence and the volatility of political alignment**.
+
+Latin American governments can change their political orientation towards Washington and Beijing following elections, changes in leadership or shifts in the international environment. Yet such political changes do not necessarily translate into corresponding changes in economic and security relationships. This creates a potential mismatch between governments' political preferences and the structural constraints they face.
+
+Your research could investigate three related questions:
+
+- Under what conditions can governments translate political preferences into changes in their external relationships?
+
+- When do structural dependencies constrain their ability to do so, and when can governments develop alternatives that increase their room for manoeuvre?
+
+- Under what conditions does the management of these relationships constitute strategic hedging, rather than reactive adaptation to external pressure or straightforward political alignment?
+
+
 #### 2. Conceptual framework / What is Strategic Hedging?
+
+Geeraerts and Salman conceptualise strategic hedging primarily in relation to a system leader. They argue that second-tier states may seek to improve their economic and military capabilities while avoiding direct confrontation with that leader. Their framework therefore places considerable emphasis on the resources that allow a state to absorb the costs of a deteriorating relationship with the dominant power.
+
+Latin America presents a different configuration. The United States remains the dominant regional military power, with considerable capacity to exert political, economic and security pressure. China, meanwhile, has become a major economic partner, and in some countries the principal trading partner. These relationships create different, although potentially overlapping, constraints.
+
+A government might therefore have considerable incentives to maintain close political and security relations with Washington while preserving economic ties with Beijing. The difficulty is that these relationships are not necessarily interchangeable. A country cannot automatically replace Chinese demand for its commodity exports, for instance, with US demand. Nor can it necessarily compensate for a deterioration in its relationship with Washington by deepening its economic relationship with China.
+
+This is important because it means that the challenge is not simply to avoid confrontation with a dominant power. It is to manage relationships with two powerful actors whose influence operates through different channels.
+
 
 The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy [@russell_tokatlian2003_relational], autonomy through diversification [@vigevani_cepaluni2007_lula], and active non-alignment [@fortin_heine_ominami2023_ana], all framed against the structure of US hierarchy [@lake2009_hierarchy].
 
@@ -54,9 +78,82 @@ Strategic hedging aims to cover the ground between hard and soft power, where th
 
 *Second-tier states engage in strategic hedging when their behavior shows the following pattern: the hedging state (1) develops its economic capacity to deal with short-term domestic and international costs flowing from tensions with the system leader, including increasing strategic reserves affected by the system leader’s public good provision; (2) improves its military capability in anticipation of a possible confrontation with the system leader while, at the same time, avoiding outright provocation of the latter2; (3) coordinates decisions to do so centrally at the highest levels of government since national security interests are at stake.* [@geeraerts_salman2016_measuring]
 
+What Geeraerts and Salman propose
+
+Their [@geeraerts_salman2016_measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
+
+They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
+
+**Geeraerts and Salman's strategic hedging capability framework**
+
+**1. Economic capability**
+
+- GDP
+
+- Foreign exchange and gold reserves
+
+- Government debt
+
+**2. Military power**
+
+- Military expenditure
+
+- Growth of military arsenal
+
+**3. Decision-making capability**
+
+\- Democracy (used as a negative indicator)
+
+The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy.
+
+
+##### 2.2 Dependence is not the same as alignment**
+
+This is arguably the most important theoretical extension of your project.
+
+Geeraerts and Salman's framework focuses on the capabilities that enable states to pursue a hedging strategy. Your research could add a more explicit consideration of the **structural dependencies that constrain the choices available to them**.
+
+For example:
+
+- A country may be economically dependent on China because of the composition of its exports, the importance of Chinese demand or its reliance on Chinese investment.
+
+- The same country may remain dependent on the United States in security terms because of geographical proximity, military cooperation, intelligence relationships or access to equipment and training.
+
+- Neither of these relationships necessarily indicates political alignment with the respective power.
+
+This distinction matters because a government may change its political orientation relatively quickly, while the economic and security structures within which it operates remain much more difficult to change. A new government may seek closer relations with Washington, for example, without being able or willing to reduce economic dependence on China.
+
+Your research could consequently distinguish between three dimensions:
+
+1.  **Structural dependence:** the existing economic, financial and security relationships that create exposure and constrain policy options.
+
+2.  **Hedging capability:** the resources and institutional capacity available to governments to manage these dependencies and absorb external pressure.
+
+3.  **Foreign-policy behaviour:** the observable choices governments make in their diplomatic, economic, institutional and security relations with the United States, China and other relevant actors.
+
+These dimensions should not be collapsed into a single measure. A country can be highly dependent but possess little capacity to manage that dependence. Another may have considerable resources and alternatives but choose not to use them. And neither situation, by itself, establishes whether the government is pursuing a hedging strategy.
+
+This also follows an important qualification in Geeraerts and Salman's article: they explicitly distinguish a state's hedging capability from its actual behaviour, noting that there is no direct causal relationship between the two.
+
 #### 3. Indicators
 
-##### 3.1 Trade Salience
+##### 3.1 Economic Capacity
+
+For @geeraerts_salman2016_measuring, economic capability allows a state to absorb the short-term costs associated with tensions with the system leader.
+
+This is directly relevant to your argument about Latin America. A country heavily dependent on Chinese demand for a narrow range of commodity exports may have limited room to manoeuvre if Washington pressures it to restrict economic relations with Beijing.
+
+therefore distinguish between:
+
+- **Domestic economic capacity:** GDP, fiscal position and foreign exchange reserves.
+
+- **External economic vulnerability:** concentration of exports, dependence on particular commodity markets, and exposure to external financing. trade salience (\@Kreps).
+
+The distinction is important. Geeraerts and Salman's indicators primarily measure the resources available to a state. Your research should also measure the constraints on its ability to use those resources independently.
+
+For instance, two countries might have similar GDP and foreign exchange reserves but very different levels of dependence on the Chinese market. Their capacity to absorb a deterioration in relations with Beijing would therefore differ.
+
+##### 3.2 Trade Salience
 
 Trade Salience captures asymmetric trade dependence, that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
 
@@ -70,10 +167,76 @@ The data are bilateral goods trade from the IMF's International Trade in Goods b
 
 In raw UN Comtrade, Country A’s reported exports to Country B rarely match Country B’s reported imports from Country A (due to CIF vs. FOB valuation, re-exports through hubs like Rotterdam or Hong Kong, and reporting lags).
 
-For 2025 bilateral trade data on Latin American countries, IMF International Trade in Goods by Partner Country were pulled in R directly from the IMF's SDMX API and paired with World Bank GDP via WDI.
+For 2025 bilateral trade data on Latin American countries, IMF International Trade in Goods by Partner Country were pulled in R directly from the IMF's SDMX API and paired with World Bank GDP via WDI. The table is here @tbl-trade-salience
+
+##### 3.3 Military Power
+
+What are we measuring here? give it some more thoughts.
+Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. 
+
+There is an important qualification concerning the military dimension. In Latin America, measuring military expenditure or arsenal growth as indicators of hedging capability may be less meaningful than in the context Geeraerts and Salman examine. The US military advantage is so pronounced that the ability of individual Latin American states to improve their military competitiveness vis-à-vis Washington is limited. The more relevant question may be whether they can preserve some degree of autonomy in their security relationships, including through diversification of partnerships and reduced dependence on particular forms of US assistance.
+
+
+Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a composite Strategic Hedging Capability Index, their framework for measuring military power suffers from significant construct validity and operational flaws\[3\]. First, by relying on absolute military expenditure in USD to measure baseline military power (Section 3.2.1), their index introduces a scale bias that conflates absolute state size with strategic hedging effort—effectively double-counting national economic volume, which is already captured under Gross Domestic Product in Section 3.1.1. Second, while Section 3.2.2 is nominally designated as the "Growth of Military Arsenal," it is operationalized using a static, single-year cross-sectional snapshot of military spending relative to GDP (for 2013) rather than tracking longitudinal expansion or hardware acquisition over time. This creates a stark operational mismatch, producing paradoxical rankings wherein states with flat defense budgets (such as Japan) achieve maximum scores for "arsenal growth" while states undergoing significant military expansion (such as Russia) receive scores of zero due to their higher baseline spending ratios\[5\]. To resolve these methodological contradictions, my approach re-specifies the military capability sub-index in two key ways: first, by normalizing military expenditure relative to GDP to measure a state’s relative defense commitment regardless of economic scale; and second, by incorporating a genuine temporal delta metric—measuring multi-year percentage changes in defense allocations—to accurately capture dynamic arsenal growth over time.
+
+##### 3.3.1 the ability to withstand security pressure\*\*
+
+*Geeraerts and Salman argue that a hedging state needs to improve its military capabilities while avoiding actions that provoke the system leader.*
+
+*This is where the Latin American context requires a substantial modification.*
+
+*Unlike Southeast Asia, where states face uncertainty about China's future military intentions and the regional balance of power, Latin American governments operate in a region dominated militarily by the United States. The asymmetry is considerable, and individual Latin American countries have very limited capacity to counterbalance Washington militarily.*
+
+*I would therefore not simply transfer military expenditure and arsenal growth as positive and negative indicators of hedging capability.*
+
+*Instead, consider:*
+
+- *Military capacity relative to the United States.*
+
+- *Dependence on US military assistance, equipment, training and intelligence.*
+
+- *Security agreements and institutional relationships with Washington.*
+
+- *Diversification of military and security partnerships, including relationships with other external powers.*
+
+*The objective would not be to measure whether a country can militarily challenge the United States. It would be to assess how far its security relationships constrain its foreign-policy options.*
+
+The two military indicators answer different questions, and because the size of the state varies so widely in the region they can rank countries differently. Military expenditure relative to GDP measures the burden of defence on the whole economy; relative to government spending it measures the claim of defence on the budget. Colombia, the region's heaviest military spender in 2025, shows why both are reported: 3.2 per cent of GDP is 9.3 per cent of general government spending, roughly a tenth of a budget equal to about a third of GDP, a burden shaped by the country's long internal armed conflict. A small public sector compresses the same effort in the opposite direction. Guatemala's 0.5 per cent of GDP becomes 3.5 per cent of government spending because its budget is only about 15 per cent of GDP, while Brazil's 1.1 per cent of GDP is just 2.2 per cent of spending, its budget approaching half of GDP. Read side by side, the two columns separate a country's military effort from the fiscal capacity that has to carry it.
+
+##### 3.4 Decision-making capability: the ability to coordinate foreign policy**
+
+This is arguably the most interesting dimension for your project.
+
+Geeraerts and Salman use democracy as a negative indicator, arguing that democratic institutions can constrain centralised decision-making and therefore reduce the ability to coordinate hedging policies (pp. 66–67).
+
+I would be cautious about adopting this assumption. Democracy does not necessarily prevent strategic coordination, and authoritarian centralisation does not automatically produce an effective or consistent foreign policy.
+
+- The institutional continuity of foreign-policy priorities across changes of government. (also the continuity of the public servants)
+
+Sim and Lee argue that state capacity is required for hedging.
+
+The levels interact: foreign-policy choices can alter structural dependencies, and external pressure can change both capabilities and behaviour.
+
+The key is that they should not be collapsed into one index.
+
+For example, a country might have:
+
+- High economic dependence on China.
+
+- High security dependence on the United States.
+
+- Limited domestic resources to absorb external pressure.
+
+- A government that nevertheless pursues an independent diplomatic position.
+
+Its behaviour might look like hedging, but its capacity to sustain that strategy could be limited. Conversely, a country with substantial economic resources and diversified security relationships might have considerable hedging capability without actually pursuing a hedging strategy.
+
+I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy.
+see wintgens and sim who argue for a strong central state. 
 
 #### 4. Data and Analysis
-##### 4.1 Sources and Description 
+
+##### 4.1 Sources and Description
 
 The data are shown in @tbl-datasets
 
@@ -522,10 +685,9 @@ ihtml_unsortable <- function(tbl, column, id) {
 ihtml_unsortable(capability_tbl, "milex_hist", id = "capability-table")
 ```
 
-The two military indicators answer different questions, and because the size of the state varies so widely in the region they can rank countries differently. Military expenditure relative to GDP measures the burden of defence on the whole economy; relative to government spending it measures the claim of defence on the budget. Colombia, the region's heaviest military spender in 2025, shows why both are reported: 3.2 per cent of GDP is 9.3 per cent of general government spending, roughly a tenth of a budget equal to about a third of GDP, a burden shaped by the country's long internal armed conflict. A small public sector compresses the same effort in the opposite direction. Guatemala's 0.5 per cent of GDP becomes 3.5 per cent of government spending because its budget is only about 15 per cent of GDP, while Brazil's 1.1 per cent of GDP is just 2.2 per cent of spending, its budget approaching half of GDP. Read side by side, the two columns separate a country's military effort from the fiscal capacity that has to carry it.
-
 ```{r}
-#| label: trade-salience-table
+#| label: tbl-trade-salience
+#| tbl-cap: "Trade Salience"
 #| message: false
 #| echo: true
 
@@ -569,9 +731,17 @@ trade_salience_table <- salience_latest |>
 trade_salience_table
 ```
 
-### A composite capability score
+##### 4.2 Country Analysis
+
+A composite capability score
 
 The columns in the two tables above are in different units and point in different directions, so they cannot simply be added together. The table below rescales each of the six indicators to a 0–100 range across the 17 countries that report all six using min–max scaling, so that on every column the country with the highest value scores 100 and the lowest scores 0. Public debt and both trade-salience measures are inverted before scoring: a larger public debt and greater dependence on trade with either China or the United States leave a government with less room to hedge. GDP and reserves enter in levels rather than per capita, so the largest economies take most of the range. The total score is the average of the six scores.
+
+For GDP and reserves, the value fed in is the absolute size — total GDP in US\$ billion, total reserves in US\$ million — not a per-person or per-economy-size measure. Because the top of the range is set by Brazil (US\$ 2,280 bn) and the bottom by Nicaragua (US\$ 22 bn), the scale is extremely lopsided: Brazil scores 100, Mexico 80, Argentina 29, and the remaining fourteen countries all cluster near 0 (Colombia 19, Chile 15, El Salvador 0.6, Nicaragua 0).
+
+So the GDP and reserves columns mostly say "large economy vs. small economy", and the many small countries are squeezed into a few points of difference. The consequence is that those two columns add little discrimination among the smaller states — a country is either Brazil/Mexico or it isn't — and about half the total score is effectively driven by GDP and reserves size rather than by debt or military burden, which do spread more evenly.
+
+Alternatives are GDP per capita, reserves as a share of GDP (or months of imports), or a log transform before scaling but hedging decision taken at central government level so it is the absolute size that matters.
 
 Cuba and Venezuela are left out. Neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators and would not be comparable with the rest; leaving them in the sample would also stretch the min–max ranges on the indicators they do report.
 
@@ -609,34 +779,76 @@ capability_index <- salience_latest |>
   mutate(across(all_of(names(index_dir)),
                 ~ minmax_score(.x, index_dir[[cur_column()]]),
                 .names = "score_{.col}")) |>
-  mutate(total_score = rowMeans(pick(starts_with("score_")))) |>
+  # Alternative GDP score on the log scale, where a doubling counts the same at
+  # any size, and a total that uses it instead of GDP in levels
+  mutate(score_gdp_log = minmax_score(log(gdp_bn), 1)) |>
+  mutate(
+    total_score = rowMeans(pick(score_gdp_bn, score_reserves_usd_m, score_debt_pct,
+                                score_milex_govt_pct, score_salience_chn,
+                                score_salience_usa)),
+    total_log   = rowMeans(pick(score_gdp_log, score_reserves_usd_m, score_debt_pct,
+                                score_milex_govt_pct, score_salience_chn,
+                                score_salience_usa))) |>
   arrange(desc(total_score))
 
+# Column label set at 45 degrees, reading up to the right. The container is as
+# tall as the longest label once rotated, so the header row grows to fit it and
+# the columns below can stay narrow.
+slant_label <- function(label) {
+  html(paste0('<div style="position: relative; height: 98px;">',
+              '<span style="position: absolute; left: 2px; bottom: 2px; ',
+              'transform: rotate(-45deg); transform-origin: left bottom; ',
+              'white-space: nowrap;">', label, '</span></div>'))
+}
+
 capability_index_table <- capability_index |>
-  select(country, starts_with("score_"), total_score) |>
+  select(country, score_gdp_bn, score_gdp_log, score_reserves_usd_m,
+         score_debt_pct, score_milex_govt_pct, score_salience_chn,
+         score_salience_usa, total_score, total_log) |>
   gt() |>
   cols_label(country              = "Country",
-             score_gdp_bn         = md("GDP"),
-             score_reserves_usd_m = md("Reserves"),
-             score_debt_pct       = md("Public<br>debt"),
-             score_milex_govt_pct = md("Military<br>spending"),
-             score_salience_chn   = md("Trade salience,<br>China"),
-             score_salience_usa   = md("Trade salience,<br>USA"),
-             total_score          = md("Total<br>score")) |>
+             score_gdp_bn         = slant_label("GDP"),
+             score_gdp_log        = slant_label("GDP (log)"),
+             score_reserves_usd_m = slant_label("Reserves"),
+             score_debt_pct       = slant_label("Public debt"),
+             score_milex_govt_pct = slant_label("Military spending"),
+             score_salience_chn   = slant_label("Trade salience, China"),
+             score_salience_usa   = slant_label("Trade salience, USA"),
+             total_score          = slant_label("Total score"),
+             total_log            = slant_label("Total score, GDP log")) |>
   fmt_number(columns = starts_with("score_"), decimals = 0) |>
-  fmt_number(columns = total_score, decimals = 1) |>
+  fmt_number(columns = c(total_score, total_log), decimals = 1) |>
   sub_missing(columns = -country, missing_text = "\u2013") |>
   cols_align(align = "center", columns = -country) |>
+  # Narrow columns so the ten-column table fits the page width
+  cols_width(country              ~ px(84),
+             score_gdp_bn         ~ px(44),
+             score_gdp_log        ~ px(50),
+             score_reserves_usd_m ~ px(58),
+             score_debt_pct       ~ px(54),
+             score_milex_govt_pct ~ px(62),
+             score_salience_chn   ~ px(56),
+             score_salience_usa   ~ px(56),
+             total_score          ~ px(50),
+             total_log            ~ px(56)) |>
+  tab_options(data_row.padding = px(2), column_labels.padding = px(3)) |>
   tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   tab_style(style = cell_text(weight = "bold"),
-            locations = cells_body(columns = total_score)) |>
+            locations = cells_body(columns = c(total_score, total_log))) |>
   # Darker means a better score, so the columns can be read the same way round
   data_color(columns = starts_with("score_"), domain = c(0, 100),
              palette = c("white", "#2166ac")) |>
-  data_color(columns = total_score, domain = c(0, 100),
+  data_color(columns = c(total_score, total_log), domain = c(0, 100),
              palette = c("white", "#2166ac")) |>
+  # The log-GDP score is a variant of the GDP column, so shade it grey and leave
+  # it unheated rather than letting it read as a seventh indicator
+  tab_style(style = list(cell_fill(color = "#e8e8e8"),
+                         cell_text(color = "#222222")),
+            locations = list(cells_body(columns = score_gdp_log),
+                             cells_column_labels(columns = score_gdp_log))) |>
   tab_source_note(justify_note("Each column is a score from 0 to 100, min\u2013max rescaled across the 17 countries that report all six indicators: 100 is the highest value observed on that indicator, 0 the lowest. Public debt and both trade-salience measures are inverted, so a higher score always means more room to hedge. The underlying values are in the two tables above.")) |>
   tab_source_note(justify_note("Cuba and Venezuela are excluded: neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators. The total score is the mean of the six scores.")) |>
+  tab_source_note(justify_note("The shaded GDP (log) column and the last column repeat the GDP score and the total with GDP logged before rescaling, so size differences enter as proportional gaps rather than in dollars. The other columns are identical in both versions.")) |>
   tab_source_note(justify_note("Indicators: GDP at current prices and total reserves (includes gold) from World Bank, World Development Indicators; general government gross debt from IMF, World Economic Outlook; military expenditure as a share of government spending from SIPRI; trade salience as the sum of exports and imports with the partner relative to GDP, from IMF IMTS and World Bank GDP. All values for 2025, or the latest available year where 2025 is not yet reported.")) |>
   opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
 
@@ -680,185 +892,8 @@ html <- inline_asset(html, '<script src="(lib/[^"]+\\.js)"></script>', "<script>
 writeLines(html, out_html)
 ```
 
-Three points about coverage:
 
-- **Cuba.** World Bank GDP for Cuba stops in 2020 (Cuba is not an IMF member and is not covered by WEO either), so Cuba's scores run only to 2020. The trade data themselves are available for the whole period. If you want Cuba in recent years you'd need another GDP source, e.g. ECLAC/CEPALSTAT.
-- **2025.** Trade and GDP for 2025 are the latest available vintages and may still be revised; the panel is saved in `import/trade_salience_latam.csv` so earlier years can be used as a robustness check.
-- **Valuation.** Exports are recorded FOB and imports CIF, so the numerator is slightly larger than a single-valuation measure of total trade. This is the standard convention in the trade-dependence literature and is applied consistently across countries and years.
-
-## What Geeraerts and Salman propose
-
-Their [@geeraerts_salman2016_measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
-
-They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
-
-**Geeraerts and Salman's strategic hedging capability framework**
-
-**1. Economic capability**
-
-- GDP
-
-- Foreign exchange and gold reserves
-
-- Government debt
-
-**2. Military power**
-
-- Military expenditure
-
-- Growth of military arsenal
-
-**3. Decision-making capability**
-
-\- Democracy (used as a negative indicator)
-
-The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy
-
-### Military Expenditure
-
-Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a composite Strategic Hedging Capability Index, their framework for measuring military power suffers from significant construct validity and operational flaws\[3\]. First, by relying on absolute military expenditure in USD to measure baseline military power (Section 3.2.1), their index introduces a scale bias that conflates absolute state size with strategic hedging effort—effectively double-counting national economic volume, which is already captured under Gross Domestic Product in Section 3.1.1. Second, while Section 3.2.2 is nominally designated as the "Growth of Military Arsenal," it is operationalized using a static, single-year cross-sectional snapshot of military spending relative to GDP (for 2013) rather than tracking longitudinal expansion or hardware acquisition over time. This creates a stark operational mismatch, producing paradoxical rankings wherein states with flat defense budgets (such as Japan) achieve maximum scores for "arsenal growth" while states undergoing significant military expansion (such as Russia) receive scores of zero due to their higher baseline spending ratios\[5\]. To resolve these methodological contradictions, my approach re-specifies the military capability sub-index in two key ways: first, by normalizing military expenditure relative to GDP to measure a state’s relative defense commitment regardless of economic scale; and second, by incorporating a genuine temporal delta metric—measuring multi-year percentage changes in defense allocations—to accurately capture dynamic arsenal growth over time.
-
-## **2. How I would adapt it to Latin America**
-
-I would retain the three dimensions but reinterpret them in light of the regional context and your research question.
-
-### **A. Economic capability: the capacity to absorb external pressure**
-
-For Geeraerts and Salman, economic capability allows a state to absorb the short-term costs associated with tensions with the system leader.
-
-This is directly relevant to your argument about Latin America. A country heavily dependent on Chinese demand for a narrow range of commodity exports may have limited room to manoeuvre if Washington pressures it to restrict economic relations with Beijing.
-
-I would therefore distinguish between:
-
-- **Domestic economic capacity:** GDP, fiscal position and foreign exchange reserves.
-
-- **External economic vulnerability:** concentration of exports, dependence on particular commodity markets, and exposure to external financing. trade salience (\@Kreps).
-
-The distinction is important. Geeraerts and Salman's indicators primarily measure the resources available to a state. Your research should also measure the constraints on its ability to use those resources independently.
-
-For instance, two countries might have similar GDP and foreign exchange reserves but very different levels of dependence on the Chinese market. Their capacity to absorb a deterioration in relations with Beijing would therefore differ.
-
-### **B. Military capability: the ability to withstand security pressure**
-
-Geeraerts and Salman argue that a hedging state needs to improve its military capabilities while avoiding actions that provoke the system leader.
-
-This is where the Latin American context requires a substantial modification.
-
-Unlike Southeast Asia, where states face uncertainty about China's future military intentions and the regional balance of power, Latin American governments operate in a region dominated militarily by the United States. The asymmetry is considerable, and individual Latin American countries have very limited capacity to counterbalance Washington militarily.
-
-I would therefore not simply transfer military expenditure and arsenal growth as positive and negative indicators of hedging capability.
-
-Instead, consider:
-
-- Military capacity relative to the United States.
-
-- Dependence on US military assistance, equipment, training and intelligence.
-
-- Security agreements and institutional relationships with Washington.
-
-- Diversification of military and security partnerships, including relationships with other external powers.
-
-The objective would not be to measure whether a country can militarily challenge the United States. It would be to assess how far its security relationships constrain its foreign-policy options.
-
-### **C. Decision-making capability: the ability to coordinate foreign policy**
-
-This is arguably the most interesting dimension for your project.
-
-Geeraerts and Salman use democracy as a negative indicator, arguing that democratic institutions can constrain centralised decision-making and therefore reduce the ability to coordinate hedging policies (pp. 66–67).
-
-I would be cautious about adopting this assumption. Democracy does not necessarily prevent strategic coordination, and authoritarian centralisation does not automatically produce an effective or consistent foreign policy.
-
-- The institutional continuity of foreign-policy priorities across changes of government. (also the continuity of the public servants)
-
-Sim and Lee argue that state capacity is required for hedging.
-
-The levels interact: foreign-policy choices can alter structural dependencies, and external pressure can change both capabilities and behaviour.
-
-The key is that they should not be collapsed into one index.
-
-For example, a country might have:
-
-- High economic dependence on China.
-
-- High security dependence on the United States.
-
-- Limited domestic resources to absorb external pressure.
-
-- A government that nevertheless pursues an independent diplomatic position.
-
-Its behaviour might look like hedging, but its capacity to sustain that strategy could be limited. Conversely, a country with substantial economic resources and diversified security relationships might have considerable hedging capability without actually pursuing a hedging strategy.
-
-------------------------------------------------------------------------
-
-Geeraerts and Salman conceptualise strategic hedging primarily in relation to a system leader. They argue that second-tier states may seek to improve their economic and military capabilities while avoiding direct confrontation with that leader. Their framework therefore places considerable emphasis on the resources that allow a state to absorb the costs of a deteriorating relationship with the dominant power.
-
-Latin America presents a different configuration. The United States remains the dominant regional military power, with considerable capacity to exert political, economic and security pressure. China, meanwhile, has become a major economic partner, and in some countries the principal trading partner. These relationships create different, although potentially overlapping, constraints.
-
-A government might therefore have considerable incentives to maintain close political and security relations with Washington while preserving economic ties with Beijing. The difficulty is that these relationships are not necessarily interchangeable. A country cannot automatically replace Chinese demand for its commodity exports, for instance, with US demand. Nor can it necessarily compensate for a deterioration in its relationship with Washington by deepening its economic relationship with China.
-
-This is important because it means that the challenge is not simply to avoid confrontation with a dominant power. It is to manage relationships with two powerful actors whose influence operates through different channels.
-
-### **2. Dependence is not the same as alignment**
-
-This is arguably the most important theoretical extension of your project.
-
-Geeraerts and Salman's framework focuses on the capabilities that enable states to pursue a hedging strategy. Your research could add a more explicit consideration of the **structural dependencies that constrain the choices available to them**.
-
-For example:
-
-- A country may be economically dependent on China because of the composition of its exports, the importance of Chinese demand or its reliance on Chinese investment.
-
-- The same country may remain dependent on the United States in security terms because of geographical proximity, military cooperation, intelligence relationships or access to equipment and training.
-
-- Neither of these relationships necessarily indicates political alignment with the respective power.
-
-This distinction matters because a government may change its political orientation relatively quickly, while the economic and security structures within which it operates remain much more difficult to change. A new government may seek closer relations with Washington, for example, without being able or willing to reduce economic dependence on China.
-
-Your research could consequently distinguish between three dimensions:
-
-1.  **Structural dependence:** the existing economic, financial and security relationships that create exposure and constrain policy options.
-
-2.  **Hedging capability:** the resources and institutional capacity available to governments to manage these dependencies and absorb external pressure.
-
-3.  **Foreign-policy behaviour:** the observable choices governments make in their diplomatic, economic, institutional and security relations with the United States, China and other relevant actors.
-
-These dimensions should not be collapsed into a single measure. A country can be highly dependent but possess little capacity to manage that dependence. Another may have considerable resources and alternatives but choose not to use them. And neither situation, by itself, establishes whether the government is pursuing a hedging strategy.
-
-This also follows an important qualification in Geeraerts and Salman's article: they explicitly distinguish a state's hedging capability from its actual behaviour, noting that there is no direct causal relationship between the two.
-
-### **3. From hedging capability to the management of asymmetric dependence**
-
-This is where you could make a more original contribution.
-
-Geeraerts and Salman identify economic capability, military power and decision-making capability as the three principal dimensions of hedging capability. You could retain this starting point but reinterpret the dimensions in light of Latin America's particular circumstances.
-
-| Geeraerts and Salman | Possible adaptation to Latin America |
-|------------------------------------|------------------------------------|
-| Economic capability | The capacity to withstand external economic pressure, including fiscal resources, reserves, access to alternative markets and sources of finance. |
-| Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. |
-| Decision-making capability | The capacity to coordinate foreign, economic and security policy, sustain strategic priorities and manage competing external relationships across changes of government. |
-
-There is an important qualification concerning the military dimension. In Latin America, measuring military expenditure or arsenal growth as indicators of hedging capability may be less meaningful than in the context Geeraerts and Salman examine. The US military advantage is so pronounced that the ability of individual Latin American states to improve their military competitiveness vis-à-vis Washington is limited. The more relevant question may be whether they can preserve some degree of autonomy in their security relationships, including through diversification of partnerships and reduced dependence on particular forms of US assistance.
-
-Similarly, I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy.
-
-### **4. What would be original about your approach?**
-
-I would formulate the contribution around the interaction between **the persistence of structural dependence and the volatility of political alignment**.
-
-Latin American governments can change their political orientation towards Washington and Beijing following elections, changes in leadership or shifts in the international environment. Yet such political changes do not necessarily translate into corresponding changes in economic and security relationships. This creates a potential mismatch between governments' political preferences and the structural constraints they face.
-
-Your research could investigate three related questions:
-
-- Under what conditions can governments translate political preferences into changes in their external relationships?
-
-- When do structural dependencies constrain their ability to do so, and when can governments develop alternatives that increase their room for manoeuvre?
-
-- Under what conditions does the management of these relationships constitute strategic hedging, rather than reactive adaptation to external pressure or straightforward political alignment?
-
-This would also give the multilayer network approach a clearer theoretical purpose. The networks would not simply measure whether a country is closer to the United States or China. They would help identify the structure of its relationships across different domains, the concentration of its dependencies, the availability of alternative partners and changes in these patterns over time. You would then need qualitative evidence to establish whether governments are deliberately managing these relationships as part of a hedging strategy.
-
-------------------------------------------------------------------------
+#### 5. Conclusion
 
 Geeraerts and Salman's framework provides a useful starting point for examining the capabilities that allow states to pursue strategic hedging. However, it does not fully capture the particular structural predicament facing weaker states in Latin America. Unlike the second-tier powers examined in their study, Latin American countries operate in a context characterised by the enduring military predominance of the United States and the growing economic importance of China. They must therefore manage simultaneous, but qualitatively different, forms of dependence. While the United States retains considerable political and military leverage in the region, China's economic importance, particularly as a market for commodity exports and a source of investment, can create constraints on the extent to which governments can alter their external relationships. These dependencies are not necessarily reflected in political alignment, nor can they be readily changed following a change of government. A central challenge for Latin American governments is consequently to reconcile their political and strategic preferences with the structural constraints arising from their existing relationships with both powers.
 
