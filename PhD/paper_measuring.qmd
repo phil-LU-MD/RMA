@@ -19,9 +19,28 @@ date-format: "D/M/YY"
 
 title-block-banner: "#090620"
 title-block-banner-color: "#DB3027"
+
+abstract: |
+  Hedging represents a strategic response to risks arising from specific state vulnerabilities, wherein states adopt postures designed to enhance their competitive resilience while simultaneously avoiding direct confrontation with major contenders. Intensifying Sino-American competition increasingly impacts Latin American states, generating heightened strategic uncertainty. As China expands its regional footprint—challenging long-standing US supremacy in the Western Hemisphere and reshaping the strategic calculus of regional actors, hedging emerges as a distinct strategic choice situated between traditional balancing and bandwagoning. However, scholarly consensus on the theoretical concept of hedging, let alone its quantitative operationalization, remains elusive. This study measures the underlying foundations that enable state hedging behavior across Latin America. By constructing a composite index, it provides a comparative snapshot of Latin American nations focused on key indicators of economic capacity, asymmetric trade dependence on great powers, and military power.
 ---
 
+```{css}
+.abstract p {
+  text-align: justify !important;
+}
+```
+
 Latin America represents a particular dynamic between the global powers. One the one hand, the United States aims to reassert its dominance in the region and is undoubtedly the dominant military force in the region which it also uses to secure its interests. China is no military rival in the region but it plays and increasingly important role economically as it has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+
+The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy (Russell & Tokatlian, 2003), autonomy through diversification (Vigevani & Cepaluni, 2007) and active non-alignment (Fortin et al., 2023), all framed against the structure of US hierarchy (Lake, 2009).
+
+hedging as a response to risks arising from specific vulnerabilities [@tessman2011great; @tunsjo2013_security].
+
+Strategic hedging aims to cover the ground between hard and soft power, where the hedging state seeks to improve its competitive capability (military and economic) while, at the same time, avoiding direct confrontation with the system leader.
+
+Second-tier states engage in strategic hedging when their behavior shows the following pattern: the hedging state (1) develops its economic capacity to deal with short-term domestic and international costs flowing from tensions with the system leader, including increasing strategic reserves affected by the system leader’s public good provision; (2) improves its military capability in anticipation of a possible confrontation with the system leader while, at the same time, avoiding outright provocation of the latter2; (3) coordinates decisions to do so centrally at the highest levels of government since national security interests are at stake.
+
+[@geeraerts_salman2016_measuring]
 
 **Trade Salience** captures **asymmetric trade dependence**—that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
 
@@ -67,8 +86,9 @@ library(readr)
 library(gt)         # table with heatmaps
 
 # Latin American countries (ISO3). Cuba is included; see the note on GDP below.
-latam_iso3   <- c("ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU",
-                  "SLV", "GTM", "HND", "MEX", "NIC", "PAN", "PRY", "PER", "URY", "VEN")
+latam_iso3   <- c("ARG", "BLZ", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM",
+                  "ECU", "SLV", "GTM", "GUY", "HND", "MEX", "NIC", "PAN", "PRY",
+                  "PER", "SUR", "URY", "VEN")
 partners_iso3 <- c("CHN", "USA")
 years         <- 2000:2025
 
@@ -348,6 +368,19 @@ milex_stale_note <- salience_latest |>
   pull(label) |>
   paste(collapse = "; ")
 
+# Full note text, or "" when no country needs a value carried forward, so the
+# table never shows a note without countries in it
+govt_stale_labels <- salience_latest |>
+  filter(milex_govt_stale) |>
+  mutate(label = paste0(country, " (", milex_govt_year, ")")) |>
+  pull(label)
+
+milex_govt_stale_note <- if (length(govt_stale_labels) > 0) {
+  paste0("SIPRI does not yet report military expenditure as a share of government spending for 2025 for ",
+         paste(govt_stale_labels, collapse = "; "),
+         "; the latest available year is shown.")
+} else ""
+
 milex_govt_missing_note <- salience_latest |>
   filter(milex_govt_missing) |>
   pull(country) |>
@@ -362,6 +395,26 @@ justify_note <- function(text) {
   html(paste0('<div style="text-align: justify;">', text, "</div>"))
 }
 
+# Each cell-level note gets its own superscript marker, so a reader can tell
+# which note belongs to which flagged cell. Registered in the order the notes
+# appear below the table.
+note_mark <- c(cuba               = "\u1d43",
+               reserves_carried   = "\u1d47",
+               reserves_stale     = "\u1d9c",
+               debt               = "\u1d48",
+               milex              = "\u1d49",
+               milex_govt_stale   = "\u1da0",
+               milex_govt_missing = "\u1d4d")
+
+# Prefix a note with its marker
+mark_note <- function(mark, text) paste0(note_mark[[mark]], " ", text)
+
+# Add a source note only when there is something to say
+note_if <- function(tbl, mark, text) {
+  if (!nzchar(text)) return(tbl)
+  tab_source_note(tbl, justify_note(mark_note(mark, text)))
+}
+
 ```
 
 ```{r}
@@ -374,7 +427,7 @@ capability_tbl <- salience_latest |>
   left_join(milex_hist, by = "reporter") |>
   select(country, reporter, gdp_bn, reserves_usd_m, debt_pct, milex_pct,
          milex_govt_pct, milex_hist, reserves_carried, reserves_stale,
-         debt_missing, milex_stale, milex_govt_missing) |>
+         debt_missing, milex_stale, milex_govt_stale, milex_govt_missing) |>
   gt() |>
   cols_label(country        = "Country",
              gdp_bn         = md("GDP<br>(US$ billion)"),
@@ -382,7 +435,7 @@ capability_tbl <- salience_latest |>
              debt_pct       = md("Public<br>debt<br>(% of GDP)"),
              milex_pct      = md("Military<br>spending<br>(% of GDP)"),
              milex_govt_pct = md("Military<br>spending<br>(% of government<br>spending)"),
-             milex_hist     = md("Military<br>spending<br>2016\u20132025")) |>
+             milex_hist     = md("Military<br>spending<br>2016\u20132025<br>(% of GDP)")) |>
   fmt_number(columns = gdp_bn, decimals = 1) |>
   fmt_number(columns = reserves_usd_m, decimals = 0, use_seps = TRUE) |>
   fmt_number(columns = debt_pct, decimals = 1) |>
@@ -395,35 +448,48 @@ capability_tbl <- salience_latest |>
   # Fixed widths so the column labels wrap cleanly and the sparkline has room
   cols_width(country ~ px(128), gdp_bn ~ px(96), reserves_usd_m ~ px(104),
              debt_pct ~ px(96), milex_pct ~ px(102), milex_govt_pct ~ px(116),
-             milex_hist ~ px(124)) |>
+             milex_hist ~ px(136)) |>
   tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
-                 fn = function(x) paste0(x, "*")) |>
+                 fn = function(x) paste0(x, note_mark[["cuba"]])) |>
+  # Carried-forward and blank reserves get separate markers
   text_transform(locations = cells_body(columns = reserves_usd_m,
-                                        rows = reserves_carried | reserves_stale),
-                 fn = function(x) paste0(x, "*")) |>
+                                        rows = reserves_carried),
+                 fn = function(x) paste0(x, note_mark[["reserves_carried"]])) |>
+  text_transform(locations = cells_body(columns = reserves_usd_m,
+                                        rows = reserves_stale),
+                 fn = function(x) paste0(x, note_mark[["reserves_stale"]])) |>
   text_transform(locations = cells_body(columns = debt_pct, rows = debt_missing),
-                 fn = function(x) paste0(x, "*")) |>
+                 fn = function(x) paste0(x, note_mark[["debt"]])) |>
   text_transform(locations = cells_body(columns = milex_pct, rows = milex_stale),
-                 fn = function(x) paste0(x, "*")) |>
+                 fn = function(x) paste0(x, note_mark[["milex"]])) |>
+  text_transform(locations = cells_body(columns = milex_govt_pct,
+                                        rows = milex_govt_stale),
+                 fn = function(x) paste0(x, note_mark[["milex_govt_stale"]])) |>
   text_transform(locations = cells_body(columns = milex_govt_pct,
                                         rows = milex_govt_missing),
-                 fn = function(x) paste0(x, "*")) |>
+                 fn = function(x) paste0(x, note_mark[["milex_govt_missing"]])) |>
   cols_hide(columns = c(reporter, reserves_carried, reserves_stale, debt_missing,
-                        milex_stale, milex_govt_missing)) |>
-  tab_source_note(justify_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.")) |>
-  tab_source_note(justify_note(paste0("* Reserves for 2025 are not yet published for ", reserves_note,
-                                      "; the latest available year is shown."))) |>
-  tab_source_note(justify_note(paste0("* Reserves for 2025 are not yet published for ", reserves_stale_note,
-                                      "; the latest available data are from that year, so the cell is left blank."))) |>
-  tab_source_note(justify_note(paste0("* The IMF World Economic Outlook publishes no general government gross debt series for ",
-                                      debt_missing_note, "; these cells are left blank."))) |>
-  tab_source_note(justify_note(paste0("* SIPRI does not report military expenditure for 2025 for ", milex_stale_note,
-                                      "; the latest available year is shown."))) |>
-  tab_source_note(justify_note(paste0("* SIPRI reports military expenditure only as a share of GDP for ",
-                                      milex_govt_missing_note,
-                                      ", since no general government expenditure series is available; the share of government spending is left blank."))) |>
-  tab_source_note(justify_note("* The trend line plots military expenditure as a share of GDP, 2016\u20132025, on a separate scale for each country. No line is drawn for Venezuela and Cuba, which have fewer than five years of SIPRI data in that span.")) |>
+                        milex_stale, milex_govt_stale, milex_govt_missing)) |>
+  tab_source_note(justify_note(mark_note("cuba", "Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data."))) |>
+  tab_source_note(justify_note(mark_note("reserves_carried",
+                                         paste0("Reserves for 2025 are not yet published for ", reserves_note,
+                                                "; the latest available year is shown.")))) |>
+  tab_source_note(justify_note(mark_note("reserves_stale",
+                                         paste0("Reserves for 2025 are not yet published for ", reserves_stale_note,
+                                                "; the latest available data are from that year, so the cell is left blank.")))) |>
+  tab_source_note(justify_note(mark_note("debt",
+                                         paste0("The IMF World Economic Outlook publishes no general government gross debt series for ",
+                                                debt_missing_note, "; these cells are left blank.")))) |>
+  tab_source_note(justify_note(mark_note("milex",
+                                         paste0("SIPRI does not report military expenditure for 2025 for ", milex_stale_note,
+                                                "; the latest available year is shown.")))) |>
+  note_if("milex_govt_stale", milex_govt_stale_note) |>
+  tab_source_note(justify_note(mark_note("milex_govt_missing",
+                                         paste0("SIPRI reports military expenditure only as a share of GDP for ",
+                                                milex_govt_missing_note,
+                                                ", since no general government expenditure series is available; the share of government spending is left blank.")))) |>
+  tab_source_note(justify_note("The trend line plots military expenditure as a share of GDP, 2016\u20132025, on a separate scale for each country. No line is drawn for Venezuela and Cuba, which have fewer than five years of SIPRI data in that span.")) |>
   tab_source_note(justify_note("Sources: GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP); military expenditure from the SIPRI Military Expenditure Database (SIPRI-Milex-data-1949-2025_v1.2), sheets \u201cShare of GDP\u201d and \u201cShare of Govt. spending\u201d.")) |>
   # The sparkline is an SVG string, so pass it through untouched; interactive
   # tables render it while the rest of the table stays sortable
@@ -491,6 +557,80 @@ trade_salience_table <- salience_latest |>
   opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
 
 trade_salience_table
+```
+
+### A composite capability score
+
+The columns in the two tables above are in different units and point in different directions, so they cannot simply be added together. The table below rescales each of the six indicators to a 0–100 range across the 17 countries that report all six using min–max scaling, so that on every column the country with the highest value scores 100 and the lowest scores 0. Public debt and both trade-salience measures are inverted before scoring: a larger public debt and greater dependence on trade with either China or the United States leave a government with less room to hedge. GDP and reserves enter in levels rather than per capita, so the largest economies take most of the range. The total score is the average of the six scores.
+
+Cuba and Venezuela are left out. Neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators and would not be comparable with the rest; leaving them in the sample would also stretch the min–max ranges on the indicators they do report.
+
+Because both salience measures enter negatively, the score rewards low trade dependence, so countries that trade little with either partner sit at the top of those two columns. That is a consequence of the sign choice, not evidence that they are better placed to hedge.
+
+```{r}
+#| label: capability-index
+#| message: false
+#| echo: true
+
+# Composite index: each indicator rescaled to 0-100 across countries. Direction
+# is +1 where a higher value means more room to hedge and -1 where it means less,
+# so every score runs from worst (0) to best (100).
+index_dir <- c(gdp_bn         =  1,
+               reserves_usd_m =  1,
+               debt_pct       = -1,
+               milex_govt_pct =  1,
+               salience_chn   = -1,
+               salience_usa   = -1)
+
+minmax_score <- function(x, direction) {
+  rng <- range(x, na.rm = TRUE)
+  if (!is.finite(diff(rng)) || diff(rng) == 0) return(rep(NA_real_, length(x)))
+  score <- (x - rng[1]) / diff(rng) * 100
+  if (direction < 0) 100 - score else score
+}
+
+capability_index <- salience_latest |>
+  select(country, reporter, all_of(names(index_dir))) |>
+  # Only countries with every indicator are scored: Cuba and Venezuela report
+  # neither a military spending share nor public debt, so a total would rest on
+  # three of the six indicators, and their values would also stretch the
+  # min-max ranges of the indicators they do report
+  filter(if_all(all_of(names(index_dir)), ~ !is.na(.x))) |>
+  mutate(across(all_of(names(index_dir)),
+                ~ minmax_score(.x, index_dir[[cur_column()]]),
+                .names = "score_{.col}")) |>
+  mutate(total_score = rowMeans(pick(starts_with("score_")))) |>
+  arrange(desc(total_score))
+
+capability_index_table <- capability_index |>
+  select(country, starts_with("score_"), total_score) |>
+  gt() |>
+  cols_label(country              = "Country",
+             score_gdp_bn         = md("GDP"),
+             score_reserves_usd_m = md("Reserves"),
+             score_debt_pct       = md("Public<br>debt"),
+             score_milex_govt_pct = md("Military<br>spending"),
+             score_salience_chn   = md("Trade salience,<br>China"),
+             score_salience_usa   = md("Trade salience,<br>USA"),
+             total_score          = md("Total<br>score")) |>
+  fmt_number(columns = starts_with("score_"), decimals = 0) |>
+  fmt_number(columns = total_score, decimals = 1) |>
+  sub_missing(columns = -country, missing_text = "\u2013") |>
+  cols_align(align = "center", columns = -country) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  tab_style(style = cell_text(weight = "bold"),
+            locations = cells_body(columns = total_score)) |>
+  # Darker means a better score, so the columns can be read the same way round
+  data_color(columns = starts_with("score_"), domain = c(0, 100),
+             palette = c("white", "#2166ac")) |>
+  data_color(columns = total_score, domain = c(0, 100),
+             palette = c("white", "#2166ac")) |>
+  tab_source_note(justify_note("Each column is a score from 0 to 100, min\u2013max rescaled across the 17 countries that report all six indicators: 100 is the highest value observed on that indicator, 0 the lowest. Public debt and both trade-salience measures are inverted, so a higher score always means more room to hedge. The underlying values are in the two tables above.")) |>
+  tab_source_note(justify_note("Cuba and Venezuela are excluded: neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators. The total score is the mean of the six scores.")) |>
+  tab_source_note(justify_note("Indicators: GDP at current prices and total reserves (includes gold) from World Bank, World Development Indicators; general government gross debt from IMF, World Economic Outlook; military expenditure as a share of government spending from SIPRI; trade salience as the sum of exports and imports with the partner relative to GDP, from IMF IMTS and World Bank GDP. All values for 2025, or the latest available year where 2025 is not yet reported.")) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+capability_index_table
 ```
 
 ```{r}
