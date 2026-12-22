@@ -1,0 +1,116 @@
+---
+title: "Measuring Strategic Hedging in Latin America"
+subtitle: "PhD research proposal"
+
+format:
+  typst:
+    output-file: PhD.pdf
+  html:
+    output-dir: _site
+
+#with format typst run first this in terminal in order to copy main references doc: cp /Users/philippedecker/Documents/R/RMA/references.bib /Users/philippedecker/Documents/R/RMA/PhD/references.bib
+# with format html change bibliography to : ../references.bib
+
+author: 
+  name: "Philippe Decker"
+  email: "Philippe.Decker@mil.be"
+  affiliation: Royal Military Academy
+
+bibliography: references.bib
+csl: apa.csl
+
+date: today
+date-format: "D/M/YY"
+
+title-block-banner: "#090620"
+title-block-banner-color: "#DB3027"
+---
+
+```{=html}
+<style>
+body {
+  text-align: justify;
+}
+h1, h2, h3, h4 {
+  margin-top: 2.5em;
+}
+</style>
+```
+
+```{=typst}
+// Start bibliography on a new page, heading at heading-2 size
+#show bibliography: it => {
+  pagebreak()
+  set heading(level: 2)
+  it
+}
+// More space before headings
+#show heading: set block(above: 2em, below: 0.8em)
+```
+### **Research Problem**
+
+Latin America, long regarded as Washington's backyard, has attracted renewed attention under the second Trump administration. Its National Security Strategy proclaims a "Trump Corollary" to the Monroe Doctrine and commits the United States to preventing non-hemispheric powers from gaining a strategic foothold in the region [@whitehouse2025]. Since Javier Milei's victory in Argentina in 2023, a wave of right-wing governments has taken office, most of them ideologically close to Washington. Brazil, Mexico and Uruguay remain the main exceptions. Yet this political realignment coincides with an economic trend pointing in the opposite direction. China has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+
+These two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists [@prebisch1950_economic; @singer1950_distribution]. Many depend on a handful of products sold to a dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil [@un_comtrade_database]. This dependence is asymmetric. Washington cannot readily replace China as a market for these exports, while China can, to some extent, diversify its sources of raw materials. This may give Beijing political leverage over its suppliers. At the same time, the United States remains the hemisphere's overwhelming military power and has demonstrated its willingness to use force, as the capture of Nicolás Maduro in January 2026 showed [@elliott2026venezuela]. Governments must therefore manage the risk of US coercion while preserving economic relationships with China that they cannot easily replace.
+
+Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly [@phillips2026_breaking]. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 [@salazar_xirinachs_boeninger_2026_endogenous_governance]. If this pattern persists, the region may become politically more diverse while remaining economically dependent on China.
+
+How governments manage the risks arising from their relationships with both powers is the subject of this research. Hedging is widely used to examine how states preserve room for manoeuvre, but the concept was developed largely in the context of Southeast Asia. Its application to a hierarchical regional order, in which the hegemon is both the main security provider and a potential source of coercion, is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging through a combination of trade and arms ties [@sims_lee_2025_hedging_hegemony], potentially capturing structural dependence as much as political choice.
+
+The research therefore asks three questions. How can alignment be measured so as to distinguish structural dependence from political choice? Under what conditions do governments hedge, rather than adapt reactively to pressure or align ideologically? And how do changes of government and shifts in US and Chinese pressure affect these strategies and their implications for strategic autonomy?
+
+### **Conceptual framework**
+
+An important distinction in the measurement of strategic hedging is that between a state's capability to hedge and its actual hedging behaviour. Geeraerts and Salman [-@geeraerts2016measuring] address this distinction by developing a composite index of hedging capability based on economic capability, military power and decision-making capability, drawing on Tessman and Wolfe's [-@tessman2011great] work. Their argument is that states require sufficient economic resources to absorb the costs of tensions with the system leader, military capabilities to improve their competitive position, and institutional capacity to coordinate such policies.
+
+Their framework provides a useful starting point, but its application to Latin America requires adaptation. The region's pronounced military asymmetry with the United States, combined with several countries' economic dependence on China, creates a strategic environment that differs from those in which much of the existing hedging literature was developed. The ability to preserve room for manoeuvre is not simply a function of economic and military resources, but also of exposure to external dependencies and the availability of alternative partners. This research therefore distinguishes between the structural conditions under which governments operate, their capacity to manage the associated risks, and their observable foreign-policy behaviour. This makes it possible to examine not only whether governments pursue hedging strategies, but also whether they possess the capacity to sustain them.
+
+The research builds on Haacke's [-@haacke2019_concept] reformulation of hedging as a form of risk management, distinct from balancing and bandwagoning, which respond to acknowledged threats. Hedging is anticipatory, targets a risk perceived by the leadership and involves measures designed to mitigate it. Kuik [-@kuik2021_hedging] further argues that uncertainty concerns both the reliability of the principal patron and the intentions of the principal threat, while the room for hedging narrows as rivalry intensifies.
+
+Latin America presents a different configuration of these relationships. In Southeast Asia, the source of risk (China) and the principal security provider (the United States) are distinct. In Latin America, both powers are partners and potential sources of risk, albeit in different domains. The United States remains the region's principal security power and a source of military, financial and market-access pressure [@lake2009_hierarchy]. China is a major commercial partner for several countries and offers alternative institutional platforms, including BRICS and the China-CELAC Forum, but no security guarantee. Dependence on China creates risks of its own. A dominant buyer can reduce or redirect demand, while changes in China's growth model and the energy transition could affect demand for commodities such as copper [@iea2025_copper].
+
+These external relationships are also shaped by domestic political considerations. Leaders may prioritise regime survival over the interests of the state [@david1991_explaining], while Latin American foreign policy has its own tradition of autonomy-seeking [@russell_tokatlian2003_relational; @vigevani_cepaluni2007_lula; @fortin_heine_ominami2023_ana]. The research consequently examines hedging not as an attempt to maintain equal distance from Washington and Beijing, but as a strategy for managing exposure to both while preserving room for independent action.
+
+### **Working definition**
+
+For this research, hedging is a pattern of behaviour through which a government manages perceived risks arising from its exposure to one or more great powers. It combines engagement with these powers and measures to reduce vulnerability to any single one, without making any of them its exclusive fallback. It has four defining elements:
+
+1.  **Perceived risk.** The leadership regards one or more powers as a potential source of harm. Risks may be coercive (sanctions, tariffs or military pressure), economic (dependence on a buyer or financier) or relational (unreliable support from a patron).
+
+2.  **Targeted mitigation.** The government adopts measures aimed at reducing the identified risk. These may include diversifying markets, sources of finance and suppliers, building domestic capabilities and financial buffers, or engaging selectively with the source of risk to reduce the likelihood of coercion.
+
+3.  **Preserved optionality.** No power becomes the exclusive fallback. The government maintains relationships and alternatives that allow it to avoid excessive dependence on a single partner.
+
+4.  **Persistence.** The pattern is sustained over time and, where possible, across political or external shocks. A single policy decision or diplomatic gesture does not constitute hedging.
+
+Maintaining ties with multiple powers is therefore necessary but not sufficient to establish hedging. Such ties may result from geography, commodity demand or political affinity rather than a deliberate strategy. Classification requires evidence that the government perceives a risk and adopts measures to mitigate it. Accommodating a source of risk can constitute hedging if it forms part of such a strategy; a shift following external pressure without sustained mitigation is better understood as reactive adaptation. Hedging describes behaviour and its underlying strategic rationale, not its success. Whether a strategy actually preserves autonomy is a separate empirical question.
+
+### **Hedging and its alternatives**
+
+The research distinguishes hedging from other foreign-policy behaviours through their observable patterns, while using evidence of perceived risk and strategic rationale to establish whether a pattern constitutes hedging. Structural dependence, by contrast, refers to inherited economic, financial and security ties that constrain governments regardless of their political orientation. It forms the baseline against which behaviour is assessed.
+
+| Behaviour | Observable pattern |
+|----|----|
+| **Hedging** | Mixed signals across domains, targeted measures to mitigate perceived risks and persistence over time. |
+| **Reactive adaptation** | A shift towards one power following external pressure or a change of government, without sustained measures to mitigate underlying dependencies. |
+| **Alignment** | Consistent closeness to one power across domains, whether the United States, China, Russia or another actor, including resistance to a power openly regarded as a threat. |
+
+### **Measurement approach**
+
+The research will operationalise these distinctions by examining the components of the working definition and keeping structural dependence separate from foreign-policy behaviour. The precise combination of quantitative and qualitative methods will depend on data availability and the development of the research.
+
+| Component | What to observe | Quantitative options | Qualitative options |
+|----|----|----|----|
+| **Perceived risk** | Whether leaders frame a power as a potential risk, a present threat or a partner. | Computational text analysis of official documents and speeches. | Analysis of defence strategies, speeches and interviews. |
+| **Targeted mitigation** | Measures aimed at reducing a specific exposure. | Data on market, finance and supplier diversification, financial buffers and institutional commitments. | Case evidence on the purpose and timing of measures. |
+| **Preserved optionality** | The maintenance of alternatives and mixed signals across domains. | Multilayer networks with weighted ties to each power across different domains. | Comparative assessment of official statements, agreements and policy decisions. |
+| **Persistence and sequence** | Whether behaviour survives external shocks and changes of government. | Longitudinal analysis around elections and dated pressure events. | Within-case comparison across governments and process tracing. |
+| **Structural baseline** | Inherited economic, financial and security dependence. | Concentration of trade, commodity exports, finance and arms suppliers. | Country-level assessments of existing dependencies and constraints. |
+
+The observable signals will be grouped into three broad domains. Diplomatic and institutional commitments include participation in initiatives associated with each power and positions in international organisations. Economic and financial ties extend beyond trade volumes to investment, lending, infrastructure, technology choices and trade agreements. Security relationships include agreements, access, cooperation and procurement decisions.
+
+External pressure and inducements, including tariffs, sanctions, visa revocations and conditional aid, will be recorded as dated events and treated as explanatory variables rather than incorporated directly into the alignment measure. This will allow the research to examine whether changes in foreign-policy behaviour follow external pressure, rather than treating the pressure itself as evidence of alignment.
+
+### **Expected contribution**
+
+The research adapts a risk-based understanding of hedging to a hierarchical regional order in which the two principal external powers are both partners and potential sources of risk. It distinguishes structural dependence, hedging capability and foreign-policy behaviour, and separates hedging from reactive adaptation and alignment. By examining relationships across diplomatic, economic and security domains, it aims to explain how Latin American governments manage competing external pressures and preserve strategic autonomy.

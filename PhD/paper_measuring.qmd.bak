@@ -1,0 +1,870 @@
+---
+title: "Measuring Hedging Capabilities in Latin America"
+subtitle: ""
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-depth: 4
+    toc-title: "Contents"
+    code-fold: true
+    code-summary: "Show code"
+
+author: 
+  name: "Philippe Decker"
+  email: "Philippe.Decker@mil.be"
+  affiliation: Royal Military Academy
+
+bibliography: references.bib
+reference-section-title: "Bibliography"
+csl: apa.csl
+
+date: today
+date-format: "D/M/YY"
+
+title-block-banner: "#090620"
+title-block-banner-color: "#DB3027"
+
+abstract: |
+  Hedging represents a strategic response to risks arising from specific state vulnerabilities, wherein states adopt postures designed to enhance their competitive resilience while simultaneously avoiding direct confrontation with major contenders. Intensifying Sino-American competition increasingly impacts Latin American states, generating heightened strategic uncertainty. As China expands its regional footprint, challenging long-standing US supremacy in the Western Hemisphere and reshaping the strategic calculus of regional actors, hedging emerges as a distinct strategic choice situated between traditional balancing and bandwagoning. However, scholarly consensus on the theoretical concept of hedging, let alone its quantitative operationalization, remains elusive. This study measures the underlying foundations that enable state hedging behavior across Latin America. By constructing a composite index, it provides a comparative snapshot of Latin American nations focused on key indicators of economic capacity, asymmetric trade dependence on great powers, and military power.
+---
+
+```{css}
+/*| echo: false */
+.abstract p {
+  text-align: justify !important;
+}
+```
+
+#### 1. Introduction
+
+Latin America, long regarded as Washington's backyard, has attracted renewed attention under the second Trump administration. Its National Security Strategy proclaims a "Trump Corollary" to the Monroe Doctrine and commits the United States to preventing non-hemispheric powers from gaining a strategic foothold in the region [@whitehouse2025]. Since Javier Milei's victory in Argentina in 2023, a wave of right-wing governments has taken office, most of them ideologically close to Washington. Brazil, Mexico and Uruguay remain the main exceptions. Yet this political realignment coincides with an economic trend pointing in the opposite direction. China has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+
+These two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists [@prebisch1950_economic; @singer1950_distribution]. Many depend on a handful of products sold to a dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil [@un_comtrade_database]. This dependence is asymmetric. Washington cannot readily replace China as a market for these exports, while China can, to some extent, diversify its sources of raw materials. This may give Beijing political leverage over its suppliers. At the same time, the United States remains the hemisphere's overwhelming military power and has demonstrated its willingness to use force, as the capture of Nicolás Maduro in January 2026 showed [@elliott2026venezuela]. Governments must therefore manage the risk of US coercion while preserving economic relationships with China that they cannot easily replace.
+
+Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly [@phillips2026_breaking]. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 [@salazar_xirinachs_boeninger_2026_endogenous_governance]. If this pattern persists, the region may become politically more diverse while remaining economically dependent on China.
+
+This research analyses the state capacities to manage the risks arising from their relationships with both powers. Hedging is widely used to examine how states preserve room for manoeuvre, but the concept was developed largely in the context of Southeast Asia. Its application to a hierarchical regional order, in which the hegemon is both the main security provider and a potential source of coercion, is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging through a combination of trade and arms ties [@sims_lee_2025_hedging_hegemony], potentially capturing structural dependence as much as political choice.
+
+
+#### 2. Conceptual framework / What is Strategic Hedging?
+
+The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy [@russell_tokatlian2003_relational], autonomy through diversification [@vigevani_cepaluni2007_lula], and active non-alignment [@fortin_heine_ominami2023_ana], all framed against the structure of US hierarchy [@lake2009_hierarchy].
+
+Strategic hedging aims to cover the ground between hard and soft power, where the hedging state seeks to improve its competitive capability (military and economic) while, at the same time, avoiding direct confrontation with the system leader [@tessman2011great; @tunsjo2013_security]. 
+
+Second-tier states engage in strategic hedging when their behavior shows the following pattern: the hedging state (1) develops its economic capacity to deal with short-term domestic and international costs flowing from tensions with the system leader, including increasing strategic reserves affected by the system leader’s public good provision; (2) improves its military capability in anticipation of a possible confrontation with the system leader while, at the same time, avoiding outright provocation of the latter2; (3) coordinates decisions to do so centrally at the highest levels of government since national security interests are at stake.
+
+[@geeraerts_salman2016_measuring]
+
+**Trade Salience** captures **asymmetric trade dependence**—that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
+
+Notes:
+
+Mirror Data Discrepancies
+
+• The Problem: In raw UN Comtrade, Country A’s reported exports to Country B rarely match Country B’s reported imports from Country A (due to CIF vs. FOB valuation, re-exports through hubs like Rotterdam or Hong Kong, and reporting lags). Calculating dependence without resolving this yields skewed numbers depending on which partner's report you trust.
+
+What to Do If You Need Post-2014 Data
+
+If your study requires aggregate trade dependence after 2014, skip raw UN Comtrade and use a pre-reconciled macro dataset instead:
+
+• IMF Direction of Trade Statistics (DOTS): Tracks aggregate bilateral merchandise trade from 1948 to the present, already harmonized at the country-pair level.
+
+• CEPII BACI: A cleaned version of UN Comtrade (1995–present / covers through 2024) that algorithmically resolves mirror discrepancies and maps cleanly to standard country codes.
+
+For 2025 bilateral trade data on Latin American countries in R, pull IMF International Trade in Goods by Partner Country (IMTS, the successor to DOTS) directly from the IMF's SDMX API and pair it with World Bank GDP via WDI. The `imfr` package is not on CRAN for recent R versions and targets the retired `dataservices.imf.org` endpoint, so the code below queries `api.imf.org` with `httr2`.
+
+### Measuring trade salience [@flores_macias_kreps2013_foreign_policy]
+
+Trade salience measures how important the commercial relationship with a given partner is relative to the trading partner's own economic output. For country $i$, partner $j$ and year $t$:
+
+$$\text{Trade Salience}_{i,t}^{j} = \frac{M_{ij,t} + X_{ij,t}}{\text{GDP}_{i,t}}$$
+
+where $M_{ij,t}$ are imports of goods from $j$ and $X_{ij,t}$ exports of goods to $j$, both in current US dollars, and $\text{GDP}_{i,t}$ is current-price GDP in US dollars. A score of 0.10 means that trade with that partner equals 10 per cent of the country's GDP.
+
+Two choices follow from the mirror-data problem described above. Bilateral trade comes from the IMF's *International Trade in Goods by Partner Country* (IMTS), the successor to DOTS, which harmonises reporters' records at the country-pair level and fills gaps with mirror estimates, so there is no need to choose between two conflicting reports. The denominator comes from the World Bank's World Development Indicators (`NY.GDP.MKTP.CD`).
+
+```{r}
+#| label: datasets
+#| message: false
+#| echo: true
+
+library(httr2)      # IMF SDMX API
+library(xml2)       # parse the XML response
+library(readxl)     # SIPRI military expenditure workbook
+library(WDI)        # World Bank GDP
+library(countrycode)
+library(dplyr)
+library(tidyr)
+library(readr)
+library(gt)         # table with heatmaps
+
+# Latin American countries (ISO3). Cuba is included; see the note on GDP below.
+latam_iso3   <- c("ARG", "BLZ", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM",
+                  "ECU", "SLV", "GTM", "GUY", "HND", "MEX", "NIC", "PAN", "PRY",
+                  "PER", "SUR", "URY", "VEN")
+partners_iso3 <- c("CHN", "USA")
+years         <- 2000:2025
+
+# Key structure: COUNTRY.INDICATOR.COUNTERPART_COUNTRY.FREQUENCY
+#   MG_CIF_USD = imports of goods (CIF), XG_FOB_USD = exports of goods (FOB)
+imts_url <- "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS,1.0.0"
+
+# Trade and GDP are cached in import/ (see the other projects in this repository).
+# Pass refresh = TRUE to force a new download.
+fetch_imts <- function(reporter, partners = partners_iso3,
+                       start = min(years), end = max(years), refresh = FALSE) {
+  cache <- file.path("import", paste0("imts_", tolower(reporter), ".rds"))
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  key <- paste(reporter, "MG_CIF_USD+XG_FOB_USD",
+               paste(partners, collapse = "+"), "A", sep = ".")
+  doc <- request(paste(imts_url, key, sep = "/")) |>
+    req_url_query(startPeriod = start, endPeriod = end) |>
+    req_retry(max_tries = 3) |>
+    req_perform() |>
+    resp_body_xml()
+  out <- bind_rows(lapply(xml_find_all(doc, ".//Series"), function(s) {
+    obs <- xml_find_all(s, ".//Obs")
+    tibble(reporter  = xml_attr(s, "COUNTRY"),
+           partner   = xml_attr(s, "COUNTERPART_COUNTRY"),
+           indicator = xml_attr(s, "INDICATOR"),
+           year      = as.integer(xml_attr(obs, "TIME_PERIOD")),
+           value_usd = as.numeric(xml_attr(obs, "OBS_VALUE")))
+  }))
+  attr(out, "requested") <- c(start, end)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+# One request per country the first time; cached afterwards
+trade_raw <- bind_rows(lapply(latam_iso3, function(cc) {
+  Sys.sleep(0.3)   # keep the API happy
+  fetch_imts(cc, refresh = FALSE)
+}))
+
+trade_wide <- trade_raw |>
+  mutate(flow = recode(indicator, MG_CIF_USD = "imports", XG_FOB_USD = "exports")) |>
+  select(reporter, partner, flow, year, value_usd) |>
+  pivot_wider(names_from = c(partner, flow), values_from = value_usd)
+
+# Current-price GDP in US dollars, cached in import/. Request one year beyond the panel so the latest available year is not dropped when the Bank has not yet published it.
+get_gdp <- function(refresh = FALSE) {
+  cache <- file.path("import", "wdi_gdp_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  out <- WDI(country = latam_iso3, indicator = "NY.GDP.MKTP.CD",
+             start = min(years), end = max(years) + 1, extra = FALSE) |>
+    as_tibble() |>
+    transmute(reporter = iso3c,
+              year     = as.integer(year),
+              gdp_usd  = NY.GDP.MKTP.CD)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+gdp <- get_gdp()
+
+trade_salience <- trade_wide |>
+  left_join(gdp, by = c("reporter", "year")) |>
+  mutate(trade_chn    = CHN_exports + CHN_imports,
+         trade_usa    = USA_exports + USA_imports,
+         salience_chn = trade_chn / gdp_usd,
+         salience_usa = trade_usa / gdp_usd,
+         salience_gap = salience_chn - salience_usa) |>
+  select(reporter, year, exports_chn = CHN_exports, imports_chn = CHN_imports,
+         exports_usa = USA_exports, imports_usa = USA_imports,
+         gdp_usd, salience_chn, salience_usa, salience_gap) |>
+  arrange(reporter, year)
+
+dir.create("import", showWarnings = FALSE)
+write_csv(trade_salience, "import/trade_salience_latam.csv")
+
+# --- Economic capability indicators (denominator-side resources) -------------
+
+# Total reserves including gold, current US$, from the World Bank's copy of IMF
+# IFS indicator FI.RES.TOTL.CD.
+get_reserves <- function(refresh = FALSE) {
+  cache <- file.path("import", "wdi_reserves_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  out <- WDI(country = latam_iso3, indicator = "FI.RES.TOTL.CD",
+             start = min(years), end = max(years) + 1, extra = FALSE) |>
+    as_tibble() |>
+    transmute(reporter     = iso3c,
+              year         = as.integer(year),
+              reserves_usd = FI.RES.TOTL.CD)
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+# General government gross debt, per cent of GDP, from the IMF WEO.
+weo_url <- "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO,9.0.0"
+
+get_debt <- function(refresh = FALSE) {
+  cache <- file.path("import", "weo_debt_latam.rds")
+  if (file.exists(cache) && !refresh) {
+    return(readRDS(cache))
+  }
+  key <- paste(paste(latam_iso3, collapse = "+"), "GGXWDG_NGDP", "A", sep = ".")
+  doc <- request(paste(weo_url, key, sep = "/")) |>
+    req_url_query(startPeriod = min(years), endPeriod = max(years) + 1) |>
+    req_retry(max_tries = 3) |>
+    req_perform() |>
+    resp_body_xml()
+  out <- bind_rows(lapply(xml_find_all(doc, ".//Series"), function(s) {
+    obs <- xml_find_all(s, ".//Obs")
+    tibble(reporter = xml_attr(s, "COUNTRY"),
+           year     = as.integer(xml_attr(obs, "TIME_PERIOD")),
+           debt_pct = as.numeric(xml_attr(obs, "OBS_VALUE")))
+  }))
+  dir.create("import", showWarnings = FALSE)
+  saveRDS(out, cache)
+  out
+}
+
+# Military expenditure from the SIPRI Military Expenditure Database in two
+# variants: as a share of GDP and as a share of government spending. SIPRI ships
+# no R package, so read its Excel workbook directly. Each sheet has one row per
+# country and one column per year, and stores the shares as proportions, so
+# multiply by 100 to express them in per cent.
+sipri_file <- file.path("import", "SIPRI-Milex-data-1949-2025_v1.2.xlsx")
+
+read_sipri_sheet <- function(sheet, header_row, first_year_col) {
+  raw  <- read_excel(sipri_file, sheet = sheet, col_names = FALSE,
+                     .name_repair = "minimal")
+  yrs  <- as.integer(unlist(raw[header_row, first_year_col:ncol(raw)]))
+  iso  <- countrycode(trimws(raw[[1]]), "country.name", "iso3c", warn = FALSE)
+  rows <- which(iso %in% latam_iso3)
+  bind_rows(lapply(rows, function(r) {
+    tibble(reporter = iso[r],
+           year     = yrs,
+           value    = suppressWarnings(
+             as.numeric(unlist(raw[r, first_year_col:ncol(raw)]))) * 100)
+  })) |>
+    filter(year %in% years)
+}
+
+get_milex <- function() {
+  # "Share of GDP": header in row 6, years start in column C
+  gdp_share  <- read_sipri_sheet("Share of GDP", header_row = 6,
+                                 first_year_col = 3)
+  # "Share of Govt. spending": header in row 8 and column C holds the reporting
+  # year, so the year columns start in column D
+  govt_share <- read_sipri_sheet("Share of Govt. spending", header_row = 8,
+                                 first_year_col = 4)
+  full_join(gdp_share  |> rename(milex_pct      = value),
+            govt_share |> rename(milex_govt_pct = value),
+            by = c("reporter", "year"))
+}
+
+capabilities <- trade_salience |>
+  left_join(get_reserves(), by = c("reporter", "year")) |>
+  left_join(get_debt(), by = c("reporter", "year")) |>
+  left_join(get_milex(), by = c("reporter", "year")) |>
+  mutate(gdp_bn         = gdp_usd / 1e9,
+         reserves_usd_m = reserves_usd / 1e6) |>
+  select(reporter, year, gdp_bn, reserves_usd_m, debt_pct, milex_pct,
+         milex_govt_pct, exports_chn, imports_chn, exports_usa, imports_usa,
+         salience_chn, salience_usa, salience_gap)
+
+# Some countries have not yet reported reserves for the latest year. For those,
+# carry forward the most recent observation and flag the cell in the table.
+reserves_fill <- capabilities |>
+  filter(!is.na(reserves_usd_m)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, reserves_fill = reserves_usd_m, reserves_year = year)
+
+# Latest available military expenditure observation per country, for each variant
+milex_fill <- capabilities |>
+  filter(!is.na(milex_pct)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, milex_fill = milex_pct, milex_year = year)
+
+milex_govt_fill <- capabilities |>
+  filter(!is.na(milex_govt_pct)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(reporter, milex_govt_fill = milex_govt_pct, milex_govt_year = year)
+
+# Sparkline for the trend column, drawn as an inline SVG line. gt's interactive
+# tables (opt_interactive) render HTML cells but not gtExtras sparklines, so the
+# line is built here; each series is scaled to its own range. A line is drawn
+# only when enough years are reported, otherwise the cell shows an en dash.
+spark_svg <- function(x, width = 96, height = 22, pad = 3, min_years = 5) {
+  x <- x[!is.na(x)]
+  if (length(x) < min_years) return("\u2013")
+  xs  <- seq(pad, width - pad, length.out = length(x))
+  rng <- range(x)
+  ys  <- if (diff(rng) == 0) rep(height / 2, length(x)) else
+    height - pad - (x - rng[1]) / diff(rng) * (height - 2 * pad)
+  sprintf(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" ',
+                 'style="width:%dpx;height:%dpx;vertical-align:middle" ',
+                 'viewBox="0 0 %d %d"><polyline points="%s" fill="none" ',
+                 'stroke="#222222" stroke-width="1.4" stroke-linejoin="round" ',
+                 'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="1.7" ',
+                 'fill="#222222"/></svg>'),
+          width, height, width, height, width, height,
+          paste(sprintf("%.1f,%.1f", xs, ys), collapse = " "),
+          xs[length(xs)], ys[length(ys)])
+}
+
+# Military expenditure (% of GDP) over the last ten years, one line per country.
+# Missing years are dropped so each line plots only the observations SIPRI
+# reports.
+milex_hist <- capabilities |>
+  filter(year >= max(years) - 9, !is.na(milex_pct)) |>
+  arrange(reporter, year) |>
+  group_by(reporter) |>
+  summarise(milex_hist = spark_svg(milex_pct), .groups = "drop")
+
+salience_latest <- capabilities |>
+  filter(!is.na(salience_chn), !is.na(salience_usa)) |>
+  group_by(reporter) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  left_join(reserves_fill, by = "reporter") |>
+  left_join(milex_fill, by = "reporter") |>
+  left_join(milex_govt_fill, by = "reporter") |>
+  mutate(gap_years         = year - reserves_year,
+         needs_fill        = is.na(reserves_usd_m) & !is.na(reserves_fill),
+         # carry forward one year only; anything older stays blank
+         reserves_carried  = needs_fill & coalesce(gap_years, Inf) <= 1,
+         reserves_stale    = needs_fill & coalesce(gap_years, Inf) > 1,
+         reserves_usd_m   = if_else(reserves_carried, reserves_fill, reserves_usd_m),
+         debt_missing     = is.na(debt_pct),
+         # SIPRI can lag the reference year; show the latest available
+         # observation and flag it in the table
+         milex_pct        = coalesce(milex_pct, milex_fill),
+         milex_stale      = !is.na(milex_year) & milex_year < year,
+         milex_missing    = is.na(milex_pct),
+         milex_govt_pct   = coalesce(milex_govt_pct, milex_govt_fill),
+         milex_govt_stale = !is.na(milex_govt_year) & milex_govt_year < year,
+         milex_govt_missing = is.na(milex_govt_pct),
+         country          = countrycode(reporter, "iso3c", "country.name")) |>
+  arrange(desc(salience_chn)) |>
+  select(reporter, country, year, gdp_bn, reserves_usd_m, reserves_carried,
+         reserves_stale, reserves_year, debt_pct, debt_missing, milex_pct,
+         milex_year, milex_stale, milex_missing, milex_govt_pct,
+         milex_govt_year, milex_govt_stale, milex_govt_missing, salience_chn,
+         salience_usa, salience_gap)
+
+note_for <- function(flag) {
+  salience_latest |>
+    filter({{ flag }}) |>
+    mutate(label = paste0(country, " (", reserves_year, ")")) |>
+    pull(label) |>
+    paste(collapse = "; ")
+}
+
+reserves_note   <- note_for(reserves_carried)
+reserves_stale_note <- note_for(reserves_stale)
+
+debt_missing_note <- salience_latest |>
+  filter(debt_missing) |>
+  pull(country) |>
+  paste(collapse = ", ")
+
+milex_stale_note <- salience_latest |>
+  filter(milex_stale) |>
+  mutate(label = paste0(country, " (", milex_year, ")")) |>
+  pull(label) |>
+  paste(collapse = "; ")
+
+# Full note text, or "" when no country needs a value carried forward, so the
+# table never shows a note without countries in it
+govt_stale_labels <- salience_latest |>
+  filter(milex_govt_stale) |>
+  mutate(label = paste0(country, " (", milex_govt_year, ")")) |>
+  pull(label)
+
+milex_govt_stale_note <- if (length(govt_stale_labels) > 0) {
+  paste0("SIPRI does not yet report military expenditure as a share of government spending for 2025 for ",
+         paste(govt_stale_labels, collapse = "; "),
+         "; the latest available year is shown.")
+} else ""
+
+milex_govt_missing_note <- salience_latest |>
+  filter(milex_govt_missing) |>
+  pull(country) |>
+  paste(collapse = " and ")
+
+# Symmetric range around zero so the neutral colour falls at a gap of zero
+gap_max <- max(abs(salience_latest$salience_gap), na.rm = TRUE)
+
+# gt renders each source note as its own block; justify the text so every note
+# below the table shares flush left and right edges.
+justify_note <- function(text) {
+  html(paste0('<div style="text-align: justify;">', text, "</div>"))
+}
+
+# Each cell-level note gets its own superscript marker, so a reader can tell
+# which note belongs to which flagged cell. Registered in the order the notes
+# appear below the table.
+note_mark <- c(cuba               = "\u1d43",
+               reserves_carried   = "\u1d47",
+               reserves_stale     = "\u1d9c",
+               debt               = "\u1d48",
+               milex              = "\u1d49",
+               milex_govt_stale   = "\u1da0",
+               milex_govt_missing = "\u1d4d")
+
+# Prefix a note with its marker
+mark_note <- function(mark, text) paste0(note_mark[[mark]], " ", text)
+
+# Add a source note only when there is something to say
+note_if <- function(tbl, mark, text) {
+  if (!nzchar(text)) return(tbl)
+  tab_source_note(tbl, justify_note(mark_note(mark, text)))
+}
+
+```
+
+```{r}
+#| label: capability-table
+#| message: false
+#| echo: true
+
+# Economic capability table: GDP, reserves, government debt and military burden
+capability_tbl <- salience_latest |>
+  left_join(milex_hist, by = "reporter") |>
+  select(country, reporter, gdp_bn, reserves_usd_m, debt_pct, milex_pct,
+         milex_govt_pct, milex_hist, reserves_carried, reserves_stale,
+         debt_missing, milex_stale, milex_govt_stale, milex_govt_missing) |>
+  gt() |>
+  cols_label(country        = "Country",
+             gdp_bn         = md("GDP<br>(US$ billion)"),
+             reserves_usd_m = md("Reserves<br>(US$ million)"),
+             debt_pct       = md("Public<br>debt<br>(% of GDP)"),
+             milex_pct      = md("Military<br>spending<br>(% of GDP)"),
+             milex_govt_pct = md("Military<br>spending<br>(% of government<br>spending)"),
+             milex_hist     = md("Military<br>spending<br>2016\u20132025<br>(% of GDP)")) |>
+  fmt_number(columns = gdp_bn, decimals = 1) |>
+  fmt_number(columns = reserves_usd_m, decimals = 0, use_seps = TRUE) |>
+  fmt_number(columns = debt_pct, decimals = 1) |>
+  fmt_number(columns = milex_pct, decimals = 1) |>
+  fmt_number(columns = milex_govt_pct, decimals = 1) |>
+  # Scoped to the numeric columns: sub_missing() across all columns makes gt's
+  # interactive renderer treat the sparkline column as text, which escapes the SVG
+  sub_missing(columns = -c(country, milex_hist), missing_text = "\u2013") |>
+  cols_align(align = "center", columns = -country) |>
+  # Fixed widths so the column labels wrap cleanly and the sparkline has room
+  cols_width(country ~ px(128), gdp_bn ~ px(96), reserves_usd_m ~ px(104),
+             debt_pct ~ px(96), milex_pct ~ px(102), milex_govt_pct ~ px(116),
+             milex_hist ~ px(136)) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
+                 fn = function(x) paste0(x, note_mark[["cuba"]])) |>
+  # Carried-forward and blank reserves get separate markers
+  text_transform(locations = cells_body(columns = reserves_usd_m,
+                                        rows = reserves_carried),
+                 fn = function(x) paste0(x, note_mark[["reserves_carried"]])) |>
+  text_transform(locations = cells_body(columns = reserves_usd_m,
+                                        rows = reserves_stale),
+                 fn = function(x) paste0(x, note_mark[["reserves_stale"]])) |>
+  text_transform(locations = cells_body(columns = debt_pct, rows = debt_missing),
+                 fn = function(x) paste0(x, note_mark[["debt"]])) |>
+  text_transform(locations = cells_body(columns = milex_pct, rows = milex_stale),
+                 fn = function(x) paste0(x, note_mark[["milex"]])) |>
+  text_transform(locations = cells_body(columns = milex_govt_pct,
+                                        rows = milex_govt_stale),
+                 fn = function(x) paste0(x, note_mark[["milex_govt_stale"]])) |>
+  text_transform(locations = cells_body(columns = milex_govt_pct,
+                                        rows = milex_govt_missing),
+                 fn = function(x) paste0(x, note_mark[["milex_govt_missing"]])) |>
+  cols_hide(columns = c(reporter, reserves_carried, reserves_stale, debt_missing,
+                        milex_stale, milex_govt_stale, milex_govt_missing)) |>
+  tab_source_note(justify_note(mark_note("cuba", "Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data."))) |>
+  tab_source_note(justify_note(mark_note("reserves_carried",
+                                         paste0("Reserves for 2025 are not yet published for ", reserves_note,
+                                                "; the latest available year is shown.")))) |>
+  tab_source_note(justify_note(mark_note("reserves_stale",
+                                         paste0("Reserves for 2025 are not yet published for ", reserves_stale_note,
+                                                "; the latest available data are from that year, so the cell is left blank.")))) |>
+  tab_source_note(justify_note(mark_note("debt",
+                                         paste0("The IMF World Economic Outlook publishes no general government gross debt series for ",
+                                                debt_missing_note, "; these cells are left blank.")))) |>
+  tab_source_note(justify_note(mark_note("milex",
+                                         paste0("SIPRI does not report military expenditure for 2025 for ", milex_stale_note,
+                                                "; the latest available year is shown.")))) |>
+  note_if("milex_govt_stale", milex_govt_stale_note) |>
+  tab_source_note(justify_note(mark_note("milex_govt_missing",
+                                         paste0("SIPRI reports military expenditure only as a share of GDP for ",
+                                                milex_govt_missing_note,
+                                                ", since no general government expenditure series is available; the share of government spending is left blank.")))) |>
+  tab_source_note(justify_note("The trend line plots military expenditure as a share of GDP, 2016\u20132025, on a separate scale for each country. No line is drawn for Venezuela and Cuba, which have fewer than five years of SIPRI data in that span.")) |>
+  tab_source_note(justify_note("Sources: GDP and total reserves (includes gold, from IMF IFS) from World Bank, World Development Indicators (NY.GDP.MKTP.CD, FI.RES.TOTL.CD); government debt from IMF, World Economic Outlook (GGXWDG_NGDP); military expenditure from the SIPRI Military Expenditure Database (SIPRI-Milex-data-1949-2025_v1.2), sheets \u201cShare of GDP\u201d and \u201cShare of Govt. spending\u201d.")) |>
+  # The sparkline is an SVG string, so pass it through untouched; interactive
+  # tables render it while the rest of the table stays sortable
+  text_transform(locations = cells_body(columns = milex_hist), fn = function(x) x) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+# gt's interactive tables are reactable widgets, whose payload can be adjusted
+# before printing. The sparkline column holds SVG markup rather than a number, so
+# sorting on it is meaningless: switch its sorting off, leave the rest sortable.
+ihtml_unsortable <- function(tbl, column, id) {
+  widget <- gt:::render_as_ihtml(tbl, id = id)
+  cols   <- widget$x$tag$attribs$columns
+  for (i in seq_along(cols)) {
+    if (identical(cols[[i]]$id, column)) cols[[i]]$sortable <- FALSE
+  }
+  widget$x$tag$attribs$columns <- cols
+  widget
+}
+
+ihtml_unsortable(capability_tbl, "milex_hist", id = "capability-table")
+```
+
+The two military indicators answer different questions, and because the size of the state varies so widely in the region they can rank countries differently. Military expenditure relative to GDP measures the burden of defence on the whole economy; relative to government spending it measures the claim of defence on the budget. Colombia, the region's heaviest military spender in 2025, shows why both are reported: 3.2 per cent of GDP is 9.3 per cent of general government spending, roughly a tenth of a budget equal to about a third of GDP, a burden shaped by the country's long internal armed conflict. A small public sector compresses the same effort in the opposite direction. Guatemala's 0.5 per cent of GDP becomes 3.5 per cent of government spending because its budget is only about 15 per cent of GDP, while Brazil's 1.1 per cent of GDP is just 2.2 per cent of spending, its budget approaching half of GDP. Read side by side, the two columns separate a country's military effort from the fiscal capacity that has to carry it.
+
+```{r}
+#| label: trade-salience-table
+#| message: false
+#| echo: true
+
+# Trade salience table: dependence on China versus the USA
+trade_salience_table <- salience_latest |>
+  select(country, reporter, salience_chn, salience_usa, salience_gap) |>
+  gt() |>
+  # Interactive tables draw the heading outside the table element, where
+  # tab_options() heading settings do not reach, so style the text inline.
+  # Sizes and colours copy bbplot::bbc_style(): title 28 bold, subtitle 22,
+  # both in #222222 on Helvetica, left aligned.
+  tab_header(
+    title = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                        'font-size: 28px; font-weight: bold; color: #222222;">',
+                        'Trade Salience with China and the USA</div>')),
+    subtitle = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                           'font-size: 22px; color: #222222; margin-top: 6px;">',
+                           'Salience is measured as the sum of exports and imports relative to GDP, 2025</div>'))) |>
+  tab_options(heading.align = "left") |>
+  cols_label(country      = "Country",
+             salience_chn = "China",
+             salience_usa = "USA",
+             salience_gap = md("Gap<br>(China \u2212 USA)")) |>
+  fmt_number(columns = c(salience_chn, salience_usa, salience_gap), decimals = 3) |>
+  sub_missing(missing_text = "\u2013") |>
+  data_color(columns = salience_chn, palette = c("white", "#b2182b")) |>
+  data_color(columns = salience_usa, palette = c("white", "#2166ac")) |>
+  data_color(columns = salience_gap,
+             palette = c("#2166ac", "white", "#b2182b"),
+             domain = c(-gap_max, gap_max)) |>
+  cols_align(align = "center", columns = -country) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  text_transform(locations = cells_body(columns = country, rows = reporter == "CUB"),
+                 fn = function(x) paste0(x, "*")) |>
+  cols_hide(columns = reporter) |>
+  tab_source_note(justify_note("* Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data.")) |>
+  tab_source_note(justify_note("Note: Trade salience for country <i>i</i> with respect to country <i>j</i> at time <i>t</i> is Salience<sub><i>i,t</i></sub> = (Imports<sub><i>ij,t</i></sub> + Exports<sub><i>ij,t</i></sub>) / GDP<sub><i>i,t</i></sub>.")) |>
+  tab_source_note(justify_note("Sources: bilateral goods trade (exports FOB, imports CIF) from IMF, International Trade in Goods by Partner Country (IMTS); GDP from World Bank, World Development Indicators (NY.GDP.MKTP.CD). Trade salience is trade with the partner as a share of GDP; the gap is China minus USA.")) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+trade_salience_table
+```
+
+### A composite capability score
+
+The columns in the two tables above are in different units and point in different directions, so they cannot simply be added together. The table below rescales each of the six indicators to a 0–100 range across the 17 countries that report all six using min–max scaling, so that on every column the country with the highest value scores 100 and the lowest scores 0. Public debt and both trade-salience measures are inverted before scoring: a larger public debt and greater dependence on trade with either China or the United States leave a government with less room to hedge. GDP and reserves enter in levels rather than per capita, so the largest economies take most of the range. The total score is the average of the six scores.
+
+Cuba and Venezuela are left out. Neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators and would not be comparable with the rest; leaving them in the sample would also stretch the min–max ranges on the indicators they do report.
+
+Because both salience measures enter negatively, the score rewards low trade dependence, so countries that trade little with either partner sit at the top of those two columns. That is a consequence of the sign choice, not evidence that they are better placed to hedge.
+
+```{r}
+#| label: capability-index
+#| message: false
+#| echo: true
+
+# Composite index: each indicator rescaled to 0-100 across countries. Direction
+# is +1 where a higher value means more room to hedge and -1 where it means less,
+# so every score runs from worst (0) to best (100).
+index_dir <- c(gdp_bn         =  1,
+               reserves_usd_m =  1,
+               debt_pct       = -1,
+               milex_govt_pct =  1,
+               salience_chn   = -1,
+               salience_usa   = -1)
+
+minmax_score <- function(x, direction) {
+  rng <- range(x, na.rm = TRUE)
+  if (!is.finite(diff(rng)) || diff(rng) == 0) return(rep(NA_real_, length(x)))
+  score <- (x - rng[1]) / diff(rng) * 100
+  if (direction < 0) 100 - score else score
+}
+
+capability_index <- salience_latest |>
+  select(country, reporter, all_of(names(index_dir))) |>
+  # Only countries with every indicator are scored: Cuba and Venezuela report
+  # neither a military spending share nor public debt, so a total would rest on
+  # three of the six indicators, and their values would also stretch the
+  # min-max ranges of the indicators they do report
+  filter(if_all(all_of(names(index_dir)), ~ !is.na(.x))) |>
+  mutate(across(all_of(names(index_dir)),
+                ~ minmax_score(.x, index_dir[[cur_column()]]),
+                .names = "score_{.col}")) |>
+  mutate(total_score = rowMeans(pick(starts_with("score_")))) |>
+  arrange(desc(total_score))
+
+capability_index_table <- capability_index |>
+  select(country, starts_with("score_"), total_score) |>
+  gt() |>
+  cols_label(country              = "Country",
+             score_gdp_bn         = md("GDP"),
+             score_reserves_usd_m = md("Reserves"),
+             score_debt_pct       = md("Public<br>debt"),
+             score_milex_govt_pct = md("Military<br>spending"),
+             score_salience_chn   = md("Trade salience,<br>China"),
+             score_salience_usa   = md("Trade salience,<br>USA"),
+             total_score          = md("Total<br>score")) |>
+  fmt_number(columns = starts_with("score_"), decimals = 0) |>
+  fmt_number(columns = total_score, decimals = 1) |>
+  sub_missing(columns = -country, missing_text = "\u2013") |>
+  cols_align(align = "center", columns = -country) |>
+  tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
+  tab_style(style = cell_text(weight = "bold"),
+            locations = cells_body(columns = total_score)) |>
+  # Darker means a better score, so the columns can be read the same way round
+  data_color(columns = starts_with("score_"), domain = c(0, 100),
+             palette = c("white", "#2166ac")) |>
+  data_color(columns = total_score, domain = c(0, 100),
+             palette = c("white", "#2166ac")) |>
+  tab_source_note(justify_note("Each column is a score from 0 to 100, min\u2013max rescaled across the 17 countries that report all six indicators: 100 is the highest value observed on that indicator, 0 the lowest. Public debt and both trade-salience measures are inverted, so a higher score always means more room to hedge. The underlying values are in the two tables above.")) |>
+  tab_source_note(justify_note("Cuba and Venezuela are excluded: neither reports a military spending share or a public debt series, so their total would rest on three of the six indicators. The total score is the mean of the six scores.")) |>
+  tab_source_note(justify_note("Indicators: GDP at current prices and total reserves (includes gold) from World Bank, World Development Indicators; general government gross debt from IMF, World Economic Outlook; military expenditure as a share of government spending from SIPRI; trade salience as the sum of exports and imports with the partner relative to GDP, from IMF IMTS and World Bank GDP. All values for 2025, or the latest available year where 2025 is not yet reported.")) |>
+  opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
+
+capability_index_table
+```
+
+```{r}
+#| label: export-trade-salience-table
+#| include: false
+# Save the interactive table for poldev_LA.qmd, which embeds this exact version.
+# gtsave() writes the widget's JS/CSS to export/lib/ as separate files, and
+# relative asset paths do not resolve inside the iframe srcdoc that poldev_LA
+# uses, so inline those files into the HTML itself.
+out_html <- "export/trade_salience_latam_2025.html"
+
+# poldev_LA shows this table next to its trade heatmap, whose title and
+# subtitle are 28px and 22px inside an 864-wide SVG. Setting the same sizes in
+# vw keeps the table header the same on-screen size as the heatmap's.
+poldev_table <- trade_salience_table |>
+  tab_header(
+    title = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                        'font-size: 3.241vw; font-weight: bold; color: #222222;">',
+                        'Trade Salience with China and the USA</div>')),
+    subtitle = html(paste0('<div style="text-align: left; font-family: Helvetica, Arial, sans-serif; ',
+                           'font-size: 2.546vw; color: #222222; margin-top: 6px;">',
+                           'Salience is measured as the sum of exports and imports relative to GDP, 2025</div>')))
+gtsave(poldev_table, out_html)
+
+inline_asset <- function(html, pattern, open, close) {
+  for (tag in regmatches(html, gregexpr(pattern, html, perl = TRUE))[[1]]) {
+    ref <- sub(pattern, "\\1", tag, perl = TRUE)
+    body <- paste(readLines(file.path("export", ref), warn = FALSE), collapse = "\n")
+    html <- sub(tag, paste0(open, body, close), html, fixed = TRUE)
+  }
+  html
+}
+
+html <- paste(readLines(out_html, warn = FALSE), collapse = "\n")
+html <- inline_asset(html, '<link[^>]*href="(lib/[^"]+\\.css)"[^>]*>', "<style>", "</style>")
+html <- inline_asset(html, '<script src="(lib/[^"]+\\.js)"></script>', "<script>", "</script>")
+writeLines(html, out_html)
+```
+
+Three points about coverage:
+
+- **Cuba.** World Bank GDP for Cuba stops in 2020 (Cuba is not an IMF member and is not covered by WEO either), so Cuba's scores run only to 2020. The trade data themselves are available for the whole period. If you want Cuba in recent years you'd need another GDP source, e.g. ECLAC/CEPALSTAT.
+- **2025.** Trade and GDP for 2025 are the latest available vintages and may still be revised; the panel is saved in `import/trade_salience_latam.csv` so earlier years can be used as a robustness check.
+- **Valuation.** Exports are recorded FOB and imports CIF, so the numerator is slightly larger than a single-valuation measure of total trade. This is the standard convention in the trade-dependence literature and is applied consistently across countries and years.
+
+## What Geeraerts and Salman propose
+
+Their [@geeraerts2016measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
+
+They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
+
+**Geeraerts and Salman's strategic hedging capability framework**
+
+**1. Economic capability**
+
+- GDP
+
+- Foreign exchange and gold reserves
+
+- Government debt
+
+**2. Military power**
+
+- Military expenditure
+
+- Growth of military arsenal
+
+**3. Decision-making capability**
+
+\- Democracy (used as a negative indicator)
+
+The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy
+
+### Military Expenditure
+
+Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a composite Strategic Hedging Capability Index, their framework for measuring military power suffers from significant construct validity and operational flaws\[3\]. First, by relying on absolute military expenditure in USD to measure baseline military power (Section 3.2.1), their index introduces a scale bias that conflates absolute state size with strategic hedging effort—effectively double-counting national economic volume, which is already captured under Gross Domestic Product in Section 3.1.1. Second, while Section 3.2.2 is nominally designated as the "Growth of Military Arsenal," it is operationalized using a static, single-year cross-sectional snapshot of military spending relative to GDP (for 2013) rather than tracking longitudinal expansion or hardware acquisition over time. This creates a stark operational mismatch, producing paradoxical rankings wherein states with flat defense budgets (such as Japan) achieve maximum scores for "arsenal growth" while states undergoing significant military expansion (such as Russia) receive scores of zero due to their higher baseline spending ratios\[5\]. To resolve these methodological contradictions, my approach re-specifies the military capability sub-index in two key ways: first, by normalizing military expenditure relative to GDP to measure a state’s relative defense commitment regardless of economic scale; and second, by incorporating a genuine temporal delta metric—measuring multi-year percentage changes in defense allocations—to accurately capture dynamic arsenal growth over time.
+
+## **2. How I would adapt it to Latin America**
+
+I would retain the three dimensions but reinterpret them in light of the regional context and your research question.
+
+### **A. Economic capability: the capacity to absorb external pressure**
+
+For Geeraerts and Salman, economic capability allows a state to absorb the short-term costs associated with tensions with the system leader.
+
+This is directly relevant to your argument about Latin America. A country heavily dependent on Chinese demand for a narrow range of commodity exports may have limited room to manoeuvre if Washington pressures it to restrict economic relations with Beijing.
+
+I would therefore distinguish between:
+
+- **Domestic economic capacity:** GDP, fiscal position and foreign exchange reserves.
+
+- **External economic vulnerability:** concentration of exports, dependence on particular commodity markets, and exposure to external financing. trade salience (\@Kreps).
+
+The distinction is important. Geeraerts and Salman's indicators primarily measure the resources available to a state. Your research should also measure the constraints on its ability to use those resources independently.
+
+For instance, two countries might have similar GDP and foreign exchange reserves but very different levels of dependence on the Chinese market. Their capacity to absorb a deterioration in relations with Beijing would therefore differ.
+
+### **B. Military capability: the ability to withstand security pressure**
+
+Geeraerts and Salman argue that a hedging state needs to improve its military capabilities while avoiding actions that provoke the system leader.
+
+This is where the Latin American context requires a substantial modification.
+
+Unlike Southeast Asia, where states face uncertainty about China's future military intentions and the regional balance of power, Latin American governments operate in a region dominated militarily by the United States. The asymmetry is considerable, and individual Latin American countries have very limited capacity to counterbalance Washington militarily.
+
+I would therefore not simply transfer military expenditure and arsenal growth as positive and negative indicators of hedging capability.
+
+Instead, consider:
+
+- Military capacity relative to the United States.
+
+- Dependence on US military assistance, equipment, training and intelligence.
+
+- Security agreements and institutional relationships with Washington.
+
+- Diversification of military and security partnerships, including relationships with other external powers.
+
+The objective would not be to measure whether a country can militarily challenge the United States. It would be to assess how far its security relationships constrain its foreign-policy options.
+
+### **C. Decision-making capability: the ability to coordinate foreign policy**
+
+This is arguably the most interesting dimension for your project.
+
+Geeraerts and Salman use democracy as a negative indicator, arguing that democratic institutions can constrain centralised decision-making and therefore reduce the ability to coordinate hedging policies (pp. 66–67).
+
+I would be cautious about adopting this assumption. Democracy does not necessarily prevent strategic coordination, and authoritarian centralisation does not automatically produce an effective or consistent foreign policy.
+
+- The institutional continuity of foreign-policy priorities across changes of government. (also the continuity of the public servants)
+
+Sim and Lee argue that state capacity is required for hedging.
+
+The levels interact: foreign-policy choices can alter structural dependencies, and external pressure can change both capabilities and behaviour.
+
+The key is that they should not be collapsed into one index.
+
+For example, a country might have:
+
+- High economic dependence on China.
+
+- High security dependence on the United States.
+
+- Limited domestic resources to absorb external pressure.
+
+- A government that nevertheless pursues an independent diplomatic position.
+
+Its behaviour might look like hedging, but its capacity to sustain that strategy could be limited. Conversely, a country with substantial economic resources and diversified security relationships might have considerable hedging capability without actually pursuing a hedging strategy.
+
+------------------------------------------------------------------------
+
+Geeraerts and Salman conceptualise strategic hedging primarily in relation to a system leader. They argue that second-tier states may seek to improve their economic and military capabilities while avoiding direct confrontation with that leader. Their framework therefore places considerable emphasis on the resources that allow a state to absorb the costs of a deteriorating relationship with the dominant power.
+
+Latin America presents a different configuration. The United States remains the dominant regional military power, with considerable capacity to exert political, economic and security pressure. China, meanwhile, has become a major economic partner, and in some countries the principal trading partner. These relationships create different, although potentially overlapping, constraints.
+
+A government might therefore have considerable incentives to maintain close political and security relations with Washington while preserving economic ties with Beijing. The difficulty is that these relationships are not necessarily interchangeable. A country cannot automatically replace Chinese demand for its commodity exports, for instance, with US demand. Nor can it necessarily compensate for a deterioration in its relationship with Washington by deepening its economic relationship with China.
+
+This is important because it means that the challenge is not simply to avoid confrontation with a dominant power. It is to manage relationships with two powerful actors whose influence operates through different channels.
+
+### **2. Dependence is not the same as alignment**
+
+This is arguably the most important theoretical extension of your project.
+
+Geeraerts and Salman's framework focuses on the capabilities that enable states to pursue a hedging strategy. Your research could add a more explicit consideration of the **structural dependencies that constrain the choices available to them**.
+
+For example:
+
+- A country may be economically dependent on China because of the composition of its exports, the importance of Chinese demand or its reliance on Chinese investment.
+
+- The same country may remain dependent on the United States in security terms because of geographical proximity, military cooperation, intelligence relationships or access to equipment and training.
+
+- Neither of these relationships necessarily indicates political alignment with the respective power.
+
+This distinction matters because a government may change its political orientation relatively quickly, while the economic and security structures within which it operates remain much more difficult to change. A new government may seek closer relations with Washington, for example, without being able or willing to reduce economic dependence on China.
+
+Your research could consequently distinguish between three dimensions:
+
+1.  **Structural dependence:** the existing economic, financial and security relationships that create exposure and constrain policy options.
+
+2.  **Hedging capability:** the resources and institutional capacity available to governments to manage these dependencies and absorb external pressure.
+
+3.  **Foreign-policy behaviour:** the observable choices governments make in their diplomatic, economic, institutional and security relations with the United States, China and other relevant actors.
+
+These dimensions should not be collapsed into a single measure. A country can be highly dependent but possess little capacity to manage that dependence. Another may have considerable resources and alternatives but choose not to use them. And neither situation, by itself, establishes whether the government is pursuing a hedging strategy.
+
+This also follows an important qualification in Geeraerts and Salman's article: they explicitly distinguish a state's hedging capability from its actual behaviour, noting that there is no direct causal relationship between the two.
+
+### **3. From hedging capability to the management of asymmetric dependence**
+
+This is where you could make a more original contribution.
+
+Geeraerts and Salman identify economic capability, military power and decision-making capability as the three principal dimensions of hedging capability. You could retain this starting point but reinterpret the dimensions in light of Latin America's particular circumstances.
+
+| Geeraerts and Salman | Possible adaptation to Latin America |
+|------------------------------------|------------------------------------|
+| Economic capability | The capacity to withstand external economic pressure, including fiscal resources, reserves, access to alternative markets and sources of finance. |
+| Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. |
+| Decision-making capability | The capacity to coordinate foreign, economic and security policy, sustain strategic priorities and manage competing external relationships across changes of government. |
+
+There is an important qualification concerning the military dimension. In Latin America, measuring military expenditure or arsenal growth as indicators of hedging capability may be less meaningful than in the context Geeraerts and Salman examine. The US military advantage is so pronounced that the ability of individual Latin American states to improve their military competitiveness vis-à-vis Washington is limited. The more relevant question may be whether they can preserve some degree of autonomy in their security relationships, including through diversification of partnerships and reduced dependence on particular forms of US assistance.
+
+Similarly, I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy.
+
+### **4. What would be original about your approach?**
+
+I would formulate the contribution around the interaction between **the persistence of structural dependence and the volatility of political alignment**.
+
+Latin American governments can change their political orientation towards Washington and Beijing following elections, changes in leadership or shifts in the international environment. Yet such political changes do not necessarily translate into corresponding changes in economic and security relationships. This creates a potential mismatch between governments' political preferences and the structural constraints they face.
+
+Your research could investigate three related questions:
+
+- Under what conditions can governments translate political preferences into changes in their external relationships?
+
+- When do structural dependencies constrain their ability to do so, and when can governments develop alternatives that increase their room for manoeuvre?
+
+- Under what conditions does the management of these relationships constitute strategic hedging, rather than reactive adaptation to external pressure or straightforward political alignment?
+
+This would also give the multilayer network approach a clearer theoretical purpose. The networks would not simply measure whether a country is closer to the United States or China. They would help identify the structure of its relationships across different domains, the concentration of its dependencies, the availability of alternative partners and changes in these patterns over time. You would then need qualitative evidence to establish whether governments are deliberately managing these relationships as part of a hedging strategy.
+
+------------------------------------------------------------------------
+
+Geeraerts and Salman's framework provides a useful starting point for examining the capabilities that allow states to pursue strategic hedging. However, it does not fully capture the particular structural predicament facing weaker states in Latin America. Unlike the second-tier powers examined in their study, Latin American countries operate in a context characterised by the enduring military predominance of the United States and the growing economic importance of China. They must therefore manage simultaneous, but qualitatively different, forms of dependence. While the United States retains considerable political and military leverage in the region, China's economic importance, particularly as a market for commodity exports and a source of investment, can create constraints on the extent to which governments can alter their external relationships. These dependencies are not necessarily reflected in political alignment, nor can they be readily changed following a change of government. A central challenge for Latin American governments is consequently to reconcile their political and strategic preferences with the structural constraints arising from their existing relationships with both powers.
+
+This research adapts Geeraerts and Salman's approach by distinguishing between structural dependence, hedging capability and foreign-policy behaviour. It examines not only the resources and institutional capacities that enable governments to manage external pressure, but also the configuration of their existing relationships with the United States, China and other relevant actors. This distinction makes it possible to investigate when governments are capable of pursuing a deliberate strategy to preserve their room for manoeuvre, and when their foreign-policy choices are instead constrained by inherited dependencies or represent reactive adaptations to changing external pressures.

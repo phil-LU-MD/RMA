@@ -3,6 +3,10 @@ title: "Measuring Hedging Capabilities in Latin America"
 subtitle: ""
 format:
   html:
+    toc: true
+    toc-location: left
+    toc-depth: 4
+    toc-title: "Contents"
     code-fold: true
     code-summary: "Show code"
 
@@ -12,6 +16,7 @@ author:
   affiliation: Royal Military Academy
 
 bibliography: references.bib
+reference-section-title: "Bibliography"
 csl: apa.csl
 
 date: today
@@ -25,54 +30,59 @@ abstract: |
 ---
 
 ```{css}
+/*| echo: false */
 .abstract p {
   text-align: justify !important;
 }
 ```
 
-Latin America represents a particular dynamic between the global powers. One the one hand, the United States aims to reassert its dominance in the region and is undoubtedly the dominant military force in the region which it also uses to secure its interests. China is no military rival in the region but it plays and increasingly important role economically as it has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
+#### 1. Introduction
 
-The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy (Russell & Tokatlian, 2003), autonomy through diversification (Vigevani & Cepaluni, 2007) and active non-alignment (Fortin et al., 2023), all framed against the structure of US hierarchy (Lake, 2009).
+Latin America, long regarded as Washington's backyard, has attracted renewed attention under the second Trump administration. Its National Security Strategy proclaims a "Trump Corollary" to the Monroe Doctrine and commits the United States to preventing non-hemispheric powers from gaining a strategic foothold in the region [@whitehouse2025]. Since Javier Milei's victory in Argentina in 2023, a wave of right-wing governments has taken office, most of them ideologically close to Washington. Brazil, Mexico and Uruguay remain the main exceptions. Yet this political realignment coincides with an economic trend pointing in the opposite direction. China has become the leading trading partner of a growing number of Latin American countries, including Brazil, Bolivia, Chile and Peru, and in 2025 it was a close second for Ecuador and Argentina [@un_comtrade_database].
 
-hedging as a response to risks arising from specific vulnerabilities [@tessman2011great; @tunsjo2013_security].
+These two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists [@prebisch1950_economic; @singer1950_distribution]. Many depend on a handful of products sold to a dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil [@un_comtrade_database]. This dependence is asymmetric. Washington cannot readily replace China as a market for these exports, while China can, to some extent, diversify its sources of raw materials. This may give Beijing political leverage over its suppliers. At the same time, the United States remains the hemisphere's overwhelming military power and has demonstrated its willingness to use force, as the capture of Nicolás Maduro in January 2026 showed [@elliott2026venezuela]. Governments must therefore manage the risk of US coercion while preserving economic relationships with China that they cannot easily replace.
 
-Strategic hedging aims to cover the ground between hard and soft power, where the hedging state seeks to improve its competitive capability (military and economic) while, at the same time, avoiding direct confrontation with the system leader.
+Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly [@phillips2026_breaking]. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 [@salazar_xirinachs_boeninger_2026_endogenous_governance]. If this pattern persists, the region may become politically more diverse while remaining economically dependent on China.
 
-Second-tier states engage in strategic hedging when their behavior shows the following pattern: the hedging state (1) develops its economic capacity to deal with short-term domestic and international costs flowing from tensions with the system leader, including increasing strategic reserves affected by the system leader’s public good provision; (2) improves its military capability in anticipation of a possible confrontation with the system leader while, at the same time, avoiding outright provocation of the latter2; (3) coordinates decisions to do so centrally at the highest levels of government since national security interests are at stake.
+This research analyses the state capacities to manage the risks arising from their relationships with both powers. Hedging is widely used to examine how states preserve room for manoeuvre, but the concept was developed largely in the context of Southeast Asia. Its application to a hierarchical regional order, in which the hegemon is both the main security provider and a potential source of coercion, is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging through a combination of trade and arms ties [@sims_lee_2025_hedging_hegemony], potentially capturing structural dependence as much as political choice.
 
-[@geeraerts_salman2016_measuring]
+#### 2. Conceptual framework / What is Strategic Hedging?
 
-**Trade Salience** captures **asymmetric trade dependence**—that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
+The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy [@russell_tokatlian2003_relational], autonomy through diversification [@vigevani_cepaluni2007_lula], and active non-alignment [@fortin_heine_ominami2023_ana], all framed against the structure of US hierarchy [@lake2009_hierarchy].
 
-Notes:
+Strategic hedging aims to cover the ground between hard and soft power, where the hedging state seeks to improve its competitive capability (military and economic) while, at the same time, avoiding direct confrontation with the system leader. Review this definition in line with @tessman2011great, @russell_tokatlian2003_relational and @tunsjo2013_security.
 
-Mirror Data Discrepancies
+*Second-tier states engage in strategic hedging when their behavior shows the following pattern: the hedging state (1) develops its economic capacity to deal with short-term domestic and international costs flowing from tensions with the system leader, including increasing strategic reserves affected by the system leader’s public good provision; (2) improves its military capability in anticipation of a possible confrontation with the system leader while, at the same time, avoiding outright provocation of the latter2; (3) coordinates decisions to do so centrally at the highest levels of government since national security interests are at stake.* [@geeraerts_salman2016_measuring]
 
-• The Problem: In raw UN Comtrade, Country A’s reported exports to Country B rarely match Country B’s reported imports from Country A (due to CIF vs. FOB valuation, re-exports through hubs like Rotterdam or Hong Kong, and reporting lags). Calculating dependence without resolving this yields skewed numbers depending on which partner's report you trust.
+#### 3. Indicators
 
-What to Do If You Need Post-2014 Data
+##### 3.1 Trade Salience
 
-If your study requires aggregate trade dependence after 2014, skip raw UN Comtrade and use a pre-reconciled macro dataset instead:
-
-• IMF Direction of Trade Statistics (DOTS): Tracks aggregate bilateral merchandise trade from 1948 to the present, already harmonized at the country-pair level.
-
-• CEPII BACI: A cleaned version of UN Comtrade (1995–present / covers through 2024) that algorithmically resolves mirror discrepancies and maps cleanly to standard country codes.
-
-For 2025 bilateral trade data on Latin American countries in R, pull IMF International Trade in Goods by Partner Country (IMTS, the successor to DOTS) directly from the IMF's SDMX API and pair it with World Bank GDP via WDI. The `imfr` package is not on CRAN for recent R versions and targets the retired `dataservices.imf.org` endpoint, so the code below queries `api.imf.org` with `httr2`.
-
-### Measuring trade salience [@flores_macias_kreps2013_foreign_policy]
+Trade Salience captures asymmetric trade dependence, that is, how deeply reliant the partner country's overall domestic economy is on its trade with China/USA.
 
 Trade salience measures how important the commercial relationship with a given partner is relative to the trading partner's own economic output. For country $i$, partner $j$ and year $t$:
 
 $$\text{Trade Salience}_{i,t}^{j} = \frac{M_{ij,t} + X_{ij,t}}{\text{GDP}_{i,t}}$$
 
-where $M_{ij,t}$ are imports of goods from $j$ and $X_{ij,t}$ exports of goods to $j$, both in current US dollars, and $\text{GDP}_{i,t}$ is current-price GDP in US dollars. A score of 0.10 means that trade with that partner equals 10 per cent of the country's GDP.
+where $M_{ij,t}$ are imports of goods from $j$ and $X_{ij,t}$ exports of goods to $j$, both in current US dollars, and $\text{GDP}_{i,t}$ is current-price GDP in US dollars. A score of 0.10 means that trade with that partner equals 10 per cent of the country's GDP [@flores_macias_kreps2013_foreign_policy].
 
-Two choices follow from the mirror-data problem described above. Bilateral trade comes from the IMF's *International Trade in Goods by Partner Country* (IMTS), the successor to DOTS, which harmonises reporters' records at the country-pair level and fills gaps with mirror estimates, so there is no need to choose between two conflicting reports. The denominator comes from the World Bank's World Development Indicators (`NY.GDP.MKTP.CD`).
+The data are bilateral goods trade from the IMF's International Trade in Goods by Partner Country, which reports exports (FOB) and imports (CIF) for 22 Latin American states against China and the United States from 2000 to 2025, divided by current-price GDP from the World Bank's World Development Indicators. IMTS is used rather than raw UN Comtrade because it harmonises each country pair's two reports into a single series, so the measure does not depend on which partner's record is trusted, and because it keeps the series current beyond 2014, where mirror discrepancies in the raw Comtrade data become too large to ignore.
+
+In raw UN Comtrade, Country A’s reported exports to Country B rarely match Country B’s reported imports from Country A (due to CIF vs. FOB valuation, re-exports through hubs like Rotterdam or Hong Kong, and reporting lags).
+
+For 2025 bilateral trade data on Latin American countries, IMF International Trade in Goods by Partner Country were pulled in R directly from the IMF's SDMX API and paired with World Bank GDP via WDI.
+
+#### 4. Data and Analysis
+##### 4.1 Sources and Description 
+
+The data are shown in @tbl-datasets
 
 ```{r}
-#| label: datasets
+#| label: tbl-datasets
+#| tbl-cap: "Datasets for hedging capabilities in 2025"
 #| message: false
+#| warning: false
+#| collapse: true
 #| echo: true
 
 library(httr2)      # IMF SDMX API
@@ -346,27 +356,30 @@ salience_latest <- capabilities |>
          milex_govt_year, milex_govt_stale, milex_govt_missing, salience_chn,
          salience_usa, salience_gap)
 
-note_for <- function(flag) {
-  salience_latest |>
-    filter({{ flag }}) |>
-    mutate(label = paste0(country, " (", reserves_year, ")")) |>
-    pull(label) |>
-    paste(collapse = "; ")
+# Join names for prose: "A", "A and B", "A, B and C"
+join_and <- function(x) {
+  if (length(x) < 2) return(paste(x, collapse = ""))
+  paste0(paste(x[-length(x)], collapse = ", "), " and ", x[length(x)])
 }
 
-reserves_note   <- note_for(reserves_carried)
-reserves_stale_note <- note_for(reserves_stale)
+# Countries behind each flag, and the year their value comes from. The two are
+# kept apart so each note can put the year where it reads best.
+reserves_rows       <- filter(salience_latest, reserves_carried)
+reserves_stale_rows <- filter(salience_latest, reserves_stale)
+milex_stale_rows    <- filter(salience_latest, milex_stale)
+
+reserves_note            <- join_and(reserves_rows$country)
+reserves_year_note       <- join_and(reserves_rows$reserves_year)
+reserves_stale_note      <- join_and(reserves_stale_rows$country)
+reserves_stale_year_note <- join_and(reserves_stale_rows$reserves_year)
 
 debt_missing_note <- salience_latest |>
   filter(debt_missing) |>
   pull(country) |>
   paste(collapse = ", ")
 
-milex_stale_note <- salience_latest |>
-  filter(milex_stale) |>
-  mutate(label = paste0(country, " (", milex_year, ")")) |>
-  pull(label) |>
-  paste(collapse = "; ")
+milex_stale_note      <- join_and(milex_stale_rows$country)
+milex_stale_year_note <- paste(milex_stale_rows$milex_year, collapse = " respectively ")
 
 # Full note text, or "" when no country needs a value carried forward, so the
 # table never shows a note without countries in it
@@ -414,13 +427,6 @@ note_if <- function(tbl, mark, text) {
   if (!nzchar(text)) return(tbl)
   tab_source_note(tbl, justify_note(mark_note(mark, text)))
 }
-
-```
-
-```{r}
-#| label: capability-table
-#| message: false
-#| echo: true
 
 # Economic capability table: GDP, reserves, government debt and military burden
 capability_tbl <- salience_latest |>
@@ -474,16 +480,20 @@ capability_tbl <- salience_latest |>
   tab_source_note(justify_note(mark_note("cuba", "Cuba: World Bank GDP is missing after 2020, so all values for Cuba refer to 2020, the latest year with data."))) |>
   tab_source_note(justify_note(mark_note("reserves_carried",
                                          paste0("Reserves for 2025 are not yet published for ", reserves_note,
-                                                "; the latest available year is shown.")))) |>
+                                                "; the latest available year is shown (",
+                                                reserves_year_note, ").")))) |>
   tab_source_note(justify_note(mark_note("reserves_stale",
                                          paste0("Reserves for 2025 are not yet published for ", reserves_stale_note,
-                                                "; the latest available data are from that year, so the cell is left blank.")))) |>
+                                                "; the latest available data are from ",
+                                                reserves_stale_year_note,
+                                                ", so the cell is left blank.")))) |>
   tab_source_note(justify_note(mark_note("debt",
                                          paste0("The IMF World Economic Outlook publishes no general government gross debt series for ",
                                                 debt_missing_note, "; these cells are left blank.")))) |>
   tab_source_note(justify_note(mark_note("milex",
                                          paste0("SIPRI does not report military expenditure for 2025 for ", milex_stale_note,
-                                                "; the latest available year is shown.")))) |>
+                                                "; the latest available year is shown, ",
+                                                milex_stale_year_note, ".")))) |>
   note_if("milex_govt_stale", milex_govt_stale_note) |>
   tab_source_note(justify_note(mark_note("milex_govt_missing",
                                          paste0("SIPRI reports military expenditure only as a share of GDP for ",
@@ -678,7 +688,7 @@ Three points about coverage:
 
 ## What Geeraerts and Salman propose
 
-Their [@geeraerts2016measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
+Their [@geeraerts_salman2016_measuring] framework conceptualises strategic hedging as behaviour through which states seek to improve their economic and military competitiveness while avoiding direct confrontation with the system leader. It is particularly relevant to states facing uncertainty resulting from structural changes in the international system.
 
 They argue that successful hedging requires three underlying capabilities: (based on the work by ...? )
 
@@ -823,7 +833,7 @@ This is where you could make a more original contribution.
 Geeraerts and Salman identify economic capability, military power and decision-making capability as the three principal dimensions of hedging capability. You could retain this starting point but reinterpret the dimensions in light of Latin America's particular circumstances.
 
 | Geeraerts and Salman | Possible adaptation to Latin America |
-|----|----|
+|------------------------------------|------------------------------------|
 | Economic capability | The capacity to withstand external economic pressure, including fiscal resources, reserves, access to alternative markets and sources of finance. |
 | Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. |
 | Decision-making capability | The capacity to coordinate foreign, economic and security policy, sustain strategic priorities and manage competing external relationships across changes of government. |
