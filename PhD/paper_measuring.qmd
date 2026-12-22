@@ -34,6 +34,34 @@ abstract: |
 .abstract p {
   text-align: justify !important;
 }
+
+/* Slanted column labels in the capability index table. reactable renders the
+   column label as text, so the rotation has to come from CSS: each header's
+   inner box is lifted out of the flow, kept on one line and rotated 45 degrees
+   about its bottom-left corner, which lets the columns stay narrow. The header
+   row is tall enough for the longest label, and overflow is visible so the
+   table does not clip what the rotation pushes outside the cell. */
+.slanted-head .rt-thead .rt-th {
+  height: 104px;
+  overflow: visible !important;
+}
+.slanted-head .rt-thead {
+  font-size: 12px;
+}
+.slanted-head .rt-thead .rt-th .rt-th-inner {
+  position: absolute !important;
+  left: 2px;
+  bottom: 14px;
+  width: max-content !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  transform: rotate(-45deg);
+  transform-origin: left bottom;
+}
+.slanted-head .rt-thead .rt-th:first-child .rt-th-inner {
+  transform: none;
+  white-space: normal !important;
+}
 ```
 
 #### 1. Introduction
@@ -791,46 +819,36 @@ capability_index <- salience_latest |>
                                 score_salience_usa))) |>
   arrange(desc(total_score))
 
-# Column label set at 45 degrees, reading up to the right. The container is as
-# tall as the longest label once rotated, so the header row grows to fit it and
-# the columns below can stay narrow.
-slant_label <- function(label) {
-  html(paste0('<div style="position: relative; height: 98px;">',
-              '<span style="position: absolute; left: 2px; bottom: 2px; ',
-              'transform: rotate(-45deg); transform-origin: left bottom; ',
-              'white-space: nowrap;">', label, '</span></div>'))
-}
-
 capability_index_table <- capability_index |>
   select(country, score_gdp_bn, score_gdp_log, score_reserves_usd_m,
          score_debt_pct, score_milex_govt_pct, score_salience_chn,
          score_salience_usa, total_score, total_log) |>
   gt() |>
   cols_label(country              = "Country",
-             score_gdp_bn         = slant_label("GDP"),
-             score_gdp_log        = slant_label("GDP (log)"),
-             score_reserves_usd_m = slant_label("Reserves"),
-             score_debt_pct       = slant_label("Public debt"),
-             score_milex_govt_pct = slant_label("Military spending"),
-             score_salience_chn   = slant_label("Trade salience, China"),
-             score_salience_usa   = slant_label("Trade salience, USA"),
-             total_score          = slant_label("Total score"),
-             total_log            = slant_label("Total score, GDP log")) |>
+             score_gdp_bn         = "GDP",
+             score_gdp_log        = "GDP (log)",
+             score_reserves_usd_m = "Reserves",
+             score_debt_pct       = "Public debt",
+             score_milex_govt_pct = "Military spending",
+             score_salience_chn   = "Trade sal. China",
+             score_salience_usa   = "Trade sal. USA",
+             total_score          = "Total",
+             total_log            = "Total (GDP log)") |>
   fmt_number(columns = starts_with("score_"), decimals = 0) |>
   fmt_number(columns = c(total_score, total_log), decimals = 1) |>
   sub_missing(columns = -country, missing_text = "\u2013") |>
   cols_align(align = "center", columns = -country) |>
   # Narrow columns so the ten-column table fits the page width
-  cols_width(country              ~ px(84),
-             score_gdp_bn         ~ px(44),
-             score_gdp_log        ~ px(50),
+  cols_width(country              ~ px(96),
+             score_gdp_bn         ~ px(50),
+             score_gdp_log        ~ px(56),
              score_reserves_usd_m ~ px(58),
-             score_debt_pct       ~ px(54),
-             score_milex_govt_pct ~ px(62),
+             score_debt_pct       ~ px(52),
+             score_milex_govt_pct ~ px(58),
              score_salience_chn   ~ px(56),
              score_salience_usa   ~ px(56),
-             total_score          ~ px(50),
-             total_log            ~ px(56)) |>
+             total_score          ~ px(54),
+             total_log            ~ px(58)) |>
   tab_options(data_row.padding = px(2), column_labels.padding = px(3)) |>
   tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
   tab_style(style = cell_text(weight = "bold"),
@@ -852,7 +870,28 @@ capability_index_table <- capability_index |>
   tab_source_note(justify_note("Indicators: GDP at current prices and total reserves (includes gold) from World Bank, World Development Indicators; general government gross debt from IMF, World Economic Outlook; military expenditure as a share of government spending from SIPRI; trade salience as the sum of exports and imports with the partner relative to GDP, from IMF IMTS and World Bank GDP. All values for 2025, or the latest available year where 2025 is not yet reported.")) |>
   opt_interactive(use_sorting = TRUE, use_pagination = FALSE)
 
-capability_index_table
+# gt's interactive renderer gives every column a 125px minimum, which overrides
+# cols_width(), so set the minimum to the intended width as well
+index_widths <- c(country = 96, score_gdp_bn = 50, score_gdp_log = 56,
+                  score_reserves_usd_m = 58, score_debt_pct = 52,
+                  score_milex_govt_pct = 58, score_salience_chn = 56,
+                  score_salience_usa = 56, total_score = 54, total_log = 58)
+
+ihtml_col_widths <- function(tbl, widths, id) {
+  widget <- gt:::render_as_ihtml(tbl, id = id)
+  cols   <- widget$x$tag$attribs$columns
+  for (i in seq_along(cols)) {
+    w <- widths[[cols[[i]]$id]]
+    if (!is.null(w)) cols[[i]]$width <- cols[[i]]$minWidth <- w
+  }
+  widget$x$tag$attribs$columns <- cols
+  widget
+}
+
+# The class carries the CSS that slants the column labels
+htmltools::div(class = "slanted-head",
+               ihtml_col_widths(capability_index_table, index_widths,
+                                id = "capability-index"))
 ```
 
 ```{r}
