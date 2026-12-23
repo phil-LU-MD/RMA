@@ -5,7 +5,7 @@ format:
   html:
     toc: true
     toc-location: left
-    toc-depth: 4
+    toc-depth: 5
     toc-title: "Contents"
     code-fold: true
     code-summary: "Show code"
@@ -37,29 +37,44 @@ abstract: |
 
 /* Slanted column labels in the capability index table. reactable renders the
    column label as text, so the rotation has to come from CSS: each header's
-   inner box is lifted out of the flow, kept on one line and rotated 45 degrees
-   about its bottom-left corner, which lets the columns stay narrow. The header
-   row is tall enough for the longest label, and overflow is visible so the
-   table does not clip what the rotation pushes outside the cell. */
+   inner box spans the full cell so its centre sits on the column centre, and
+   the box is rotated 45 degrees about that centre, which lets the columns stay
+   narrow while each label still straddles its own column. The header row is
+   tall enough for the longest label, and overflow is visible so the table does
+   not clip what the rotation pushes outside the cell. */
 .slanted-head .rt-thead .rt-th {
   height: 104px;
   overflow: visible !important;
 }
 .slanted-head .rt-thead {
-  font-size: 12px;
+  font-size: 11px;
 }
 .slanted-head .rt-thead .rt-th .rt-th-inner {
   position: absolute !important;
-  left: 2px;
-  bottom: 14px;
-  width: max-content !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 20px !important;
+  width: auto !important;
   overflow: visible !important;
   white-space: nowrap !important;
-  transform: rotate(-45deg);
-  transform-origin: left bottom;
+  text-align: center !important;
+  transform-origin: center center !important;
+  transform: rotate(-45deg) !important;
+}
+.slanted-head .rt-thead .rt-th .rt-text-content {
+  /* reactable clips the label text inside this box */
+  overflow: visible !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+.slanted-head .rt-thead .rt-th:not([aria-sort]) .rt-sort-right {
+  display: none;
 }
 .slanted-head .rt-thead .rt-th:first-child .rt-th-inner {
-  transform: none;
+  left: 4px !important;
+  right: auto !important;
+  transform: none !important;
+  text-align: left !important;
   white-space: normal !important;
 }
 ```
@@ -70,11 +85,13 @@ Latin America, long regarded as Washington's backyard, has attracted renewed att
 
 These two trends rest on structures of very different durability. In South America above all, the economic model has changed little since the colonial period, and economies remain suppliers of primary commodities, a pattern long analysed by structuralist economists [@prebisch1950_economic; @singer1950_distribution]. Many depend on a handful of products sold to a dominant buyer, such as copper in Chile and Peru or soya and iron ore in Brazil [@un_comtrade_database]. This dependence is asymmetric. Washington cannot readily replace China as a market for these exports, while China can, to some extent, diversify its sources of raw materials. This may give Beijing political leverage over its suppliers. At the same time, the United States remains the hemisphere's overwhelming military power and has demonstrated its willingness to use force, as the capture of Nicolás Maduro in January 2026 showed [@elliott2026venezuela]. Governments must therefore manage the risk of US coercion while preserving economic relationships with China that they cannot easily replace.
 
+Beijing increased its tone after the nine people had their visa revoked by the United States over their alleged links to the Communist Party [@reuters2026china_latin_america]. "The Trump Administration has taken steps to impose visa restrictions on individuals acting on behalf of the Chinese Communist Party (CCP) to undermine America’s national security interests in our hemisphere. Our actions on nationals of Belize, Jamaica, Panama, and Trinidad and Tobago—steadfast partners of the United States—reaffirm our rejection of Beijing’s efforts to coerce and corrupt our regional partners. We will not allow corrupt actors to undermine our strong economic and security partnerships, nor compromise critical infrastructure or threaten the sovereignty of countries in our hemispher" [@rubio2026_visa_restrictions].
+
 Political alignments are also less stable than these economic constraints. Incumbents across the region face mounting voter dissatisfaction, and several governments close to Washington are already losing popularity rapidly [@phillips2026_breaking]. Between 2015 and 2025, incumbent parties or coalitions lost 74 per cent of presidential elections, compared with 44 per cent between 2003 and 2014 [@salazar_xirinachs_boeninger_2026_endogenous_governance]. If this pattern persists, the region may become politically more diverse while remaining economically dependent on China.
 
 This research analyses the state capacities to manage the risks arising from their relationships with both powers. Hedging is widely used to examine how states preserve room for manoeuvre, but the concept was developed largely in the context of Southeast Asia. Its application to a hierarchical regional order, in which the hegemon is both the main security provider and a potential source of coercion, is not straightforward [@haacke2019_concept; @kuik2021_hedging]. The most systematic regional application measures hedging through a combination of trade and arms ties [@sims_lee_2025_hedging_hegemony], potentially capturing structural dependence as much as political choice.
 
-What would be original about your approach?**
+What would be original about your approach?\*\*
 
 I would formulate the contribution around the interaction between **the persistence of structural dependence and the volatility of political alignment**.
 
@@ -88,7 +105,6 @@ Your research could investigate three related questions:
 
 - Under what conditions does the management of these relationships constitute strategic hedging, rather than reactive adaptation to external pressure or straightforward political alignment?
 
-
 #### 2. Conceptual framework / What is Strategic Hedging?
 
 Geeraerts and Salman conceptualise strategic hedging primarily in relation to a system leader. They argue that second-tier states may seek to improve their economic and military capabilities while avoiding direct confrontation with that leader. Their framework therefore places considerable emphasis on the resources that allow a state to absorb the costs of a deteriorating relationship with the dominant power.
@@ -98,7 +114,6 @@ Latin America presents a different configuration. The United States remains the 
 A government might therefore have considerable incentives to maintain close political and security relations with Washington while preserving economic ties with Beijing. The difficulty is that these relationships are not necessarily interchangeable. A country cannot automatically replace Chinese demand for its commodity exports, for instance, with US demand. Nor can it necessarily compensate for a deterioration in its relationship with Washington by deepening its economic relationship with China.
 
 This is important because it means that the challenge is not simply to avoid confrontation with a dominant power. It is to manage relationships with two powerful actors whose influence operates through different channels.
-
 
 The region also has its own vocabulary for strategies towards a hegemon, notably relational autonomy [@russell_tokatlian2003_relational], autonomy through diversification [@vigevani_cepaluni2007_lula], and active non-alignment [@fortin_heine_ominami2023_ana], all framed against the structure of US hierarchy [@lake2009_hierarchy].
 
@@ -134,8 +149,7 @@ They argue that successful hedging requires three underlying capabilities: (base
 
 The underlying argument is that states need sufficient economic resources to absorb the costs of hedging, military capabilities to improve their competitive position, and centralised decision-making to coordinate these policies. Their index is designed to measure the *capability* to hedge, rather than directly observing whether a state actually pursues a hedging strategy.
 
-
-##### 2.2 Dependence is not the same as alignment**
+##### 2.2 Dependence is not the same as alignment\*\*
 
 This is arguably the most important theoretical extension of your project.
 
@@ -199,11 +213,9 @@ For 2025 bilateral trade data on Latin American countries, IMF International Tra
 
 ##### 3.3 Military Power
 
-What are we measuring here? give it some more thoughts.
-Military power | Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner. 
+What are we measuring here? give it some more thoughts. Military power \| Not the capacity to challenge US military predominance, but the extent to which states can maintain security options and avoid excessive dependence on a single external partner.
 
 There is an important qualification concerning the military dimension. In Latin America, measuring military expenditure or arsenal growth as indicators of hedging capability may be less meaningful than in the context Geeraerts and Salman examine. The US military advantage is so pronounced that the ability of individual Latin American states to improve their military competitiveness vis-à-vis Washington is limited. The more relevant question may be whether they can preserve some degree of autonomy in their security relationships, including through diversification of partnerships and reduced dependence on particular forms of US assistance.
-
 
 Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a composite Strategic Hedging Capability Index, their framework for measuring military power suffers from significant construct validity and operational flaws\[3\]. First, by relying on absolute military expenditure in USD to measure baseline military power (Section 3.2.1), their index introduces a scale bias that conflates absolute state size with strategic hedging effort—effectively double-counting national economic volume, which is already captured under Gross Domestic Product in Section 3.1.1. Second, while Section 3.2.2 is nominally designated as the "Growth of Military Arsenal," it is operationalized using a static, single-year cross-sectional snapshot of military spending relative to GDP (for 2013) rather than tracking longitudinal expansion or hardware acquisition over time. This creates a stark operational mismatch, producing paradoxical rankings wherein states with flat defense budgets (such as Japan) achieve maximum scores for "arsenal growth" while states undergoing significant military expansion (such as Russia) receive scores of zero due to their higher baseline spending ratios\[5\]. To resolve these methodological contradictions, my approach re-specifies the military capability sub-index in two key ways: first, by normalizing military expenditure relative to GDP to measure a state’s relative defense commitment regardless of economic scale; and second, by incorporating a genuine temporal delta metric—measuring multi-year percentage changes in defense allocations—to accurately capture dynamic arsenal growth over time.
 
@@ -231,7 +243,7 @@ Although Geeraerts and Salman (2016) offer a pioneering attempt to construct a c
 
 The two military indicators answer different questions, and because the size of the state varies so widely in the region they can rank countries differently. Military expenditure relative to GDP measures the burden of defence on the whole economy; relative to government spending it measures the claim of defence on the budget. Colombia, the region's heaviest military spender in 2025, shows why both are reported: 3.2 per cent of GDP is 9.3 per cent of general government spending, roughly a tenth of a budget equal to about a third of GDP, a burden shaped by the country's long internal armed conflict. A small public sector compresses the same effort in the opposite direction. Guatemala's 0.5 per cent of GDP becomes 3.5 per cent of government spending because its budget is only about 15 per cent of GDP, while Brazil's 1.1 per cent of GDP is just 2.2 per cent of spending, its budget approaching half of GDP. Read side by side, the two columns separate a country's military effort from the fiscal capacity that has to carry it.
 
-##### 3.4 Decision-making capability: the ability to coordinate foreign policy**
+##### 3.4 Decision-making capability: the ability to coordinate foreign policy\*\*
 
 This is arguably the most interesting dimension for your project.
 
@@ -259,8 +271,7 @@ For example, a country might have:
 
 Its behaviour might look like hedging, but its capacity to sustain that strategy could be limited. Conversely, a country with substantial economic resources and diversified security relationships might have considerable hedging capability without actually pursuing a hedging strategy.
 
-I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy.
-see wintgens and sim who argue for a strong central state. 
+I would not simply reproduce their use of democracy as an indicator of decision-making capability. The relevant issue for your research is not whether a government is democratic or authoritarian, but whether it has the institutional capacity to formulate and coordinate a sufficiently coherent external strategy. see wintgens and sim who argue for a strong central state.
 
 #### 4. Data and Analysis
 
@@ -930,7 +941,6 @@ html <- inline_asset(html, '<link[^>]*href="(lib/[^"]+\\.css)"[^>]*>', "<style>"
 html <- inline_asset(html, '<script src="(lib/[^"]+\\.js)"></script>', "<script>", "</script>")
 writeLines(html, out_html)
 ```
-
 
 #### 5. Conclusion
 

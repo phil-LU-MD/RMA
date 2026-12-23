@@ -210,9 +210,23 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
-  <li><a href="#conceptual-framework-what-is-strategic-hedging" id="toc-conceptual-framework-what-is-strategic-hedging" class="nav-link" data-scroll-target="#conceptual-framework-what-is-strategic-hedging">2. Conceptual framework / What is Strategic Hedging?</a></li>
-  <li><a href="#indicators" id="toc-indicators" class="nav-link" data-scroll-target="#indicators">3. Indicators</a></li>
-  <li><a href="#data-and-analysis" id="toc-data-and-analysis" class="nav-link" data-scroll-target="#data-and-analysis">4. Data and Analysis</a></li>
+  <li><a href="#conceptual-framework-what-is-strategic-hedging" id="toc-conceptual-framework-what-is-strategic-hedging" class="nav-link" data-scroll-target="#conceptual-framework-what-is-strategic-hedging">2. Conceptual framework / What is Strategic Hedging?</a>
+  <ul>
+  <li><a href="#dependence-is-not-the-same-as-alignment" id="toc-dependence-is-not-the-same-as-alignment" class="nav-link" data-scroll-target="#dependence-is-not-the-same-as-alignment">2.2 Dependence is not the same as alignment**</a></li>
+  </ul></li>
+  <li><a href="#indicators" id="toc-indicators" class="nav-link" data-scroll-target="#indicators">3. Indicators</a>
+  <ul>
+  <li><a href="#economic-capacity" id="toc-economic-capacity" class="nav-link" data-scroll-target="#economic-capacity">3.1 Economic Capacity</a></li>
+  <li><a href="#trade-salience" id="toc-trade-salience" class="nav-link" data-scroll-target="#trade-salience">3.2 Trade Salience</a></li>
+  <li><a href="#military-power" id="toc-military-power" class="nav-link" data-scroll-target="#military-power">3.3 Military Power</a></li>
+  <li><a href="#the-ability-to-withstand-security-pressure" id="toc-the-ability-to-withstand-security-pressure" class="nav-link" data-scroll-target="#the-ability-to-withstand-security-pressure">3.3.1 the ability to withstand security pressure**</a></li>
+  <li><a href="#decision-making-capability-the-ability-to-coordinate-foreign-policy" id="toc-decision-making-capability-the-ability-to-coordinate-foreign-policy" class="nav-link" data-scroll-target="#decision-making-capability-the-ability-to-coordinate-foreign-policy">3.4 Decision-making capability: the ability to coordinate foreign policy**</a></li>
+  </ul></li>
+  <li><a href="#data-and-analysis" id="toc-data-and-analysis" class="nav-link" data-scroll-target="#data-and-analysis">4. Data and Analysis</a>
+  <ul>
+  <li><a href="#sources-and-description" id="toc-sources-and-description" class="nav-link" data-scroll-target="#sources-and-description">4.1 Sources and Description</a></li>
+  <li><a href="#country-analysis" id="toc-country-analysis" class="nav-link" data-scroll-target="#country-analysis">4.2 Country Analysis</a></li>
+  </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">5. Conclusion</a></li>
   <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Bibliography</a></li>
   </ul>
@@ -234,29 +248,44 @@ window.Quarto = {
 
 /* Slanted column labels in the capability index table. reactable renders the
    column label as text, so the rotation has to come from CSS: each header's
-   inner box is lifted out of the flow, kept on one line and rotated 45 degrees
-   about its bottom-left corner, which lets the columns stay narrow. The header
-   row is tall enough for the longest label, and overflow is visible so the
-   table does not clip what the rotation pushes outside the cell. */
+   inner box spans the full cell so its centre sits on the column centre, and
+   the box is rotated 45 degrees about that centre, which lets the columns stay
+   narrow while each label still straddles its own column. The header row is
+   tall enough for the longest label, and overflow is visible so the table does
+   not clip what the rotation pushes outside the cell. */
 .slanted-head .rt-thead .rt-th {
   height: 104px;
   overflow: visible !important;
 }
 .slanted-head .rt-thead {
-  font-size: 12px;
+  font-size: 11px;
 }
 .slanted-head .rt-thead .rt-th .rt-th-inner {
   position: absolute !important;
-  left: 2px;
-  bottom: 14px;
-  width: max-content !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 20px !important;
+  width: auto !important;
   overflow: visible !important;
   white-space: nowrap !important;
-  transform: rotate(-45deg);
-  transform-origin: left bottom;
+  text-align: center !important;
+  transform-origin: center center !important;
+  transform: rotate(-45deg) !important;
+}
+.slanted-head .rt-thead .rt-th .rt-text-content {
+  /* reactable clips the label text inside this box */
+  overflow: visible !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+.slanted-head .rt-thead .rt-th:not([aria-sort]) .rt-sort-right {
+  display: none;
 }
 .slanted-head .rt-thead .rt-th:first-child .rt-th-inner {
-  transform: none;
+  left: 4px !important;
+  right: auto !important;
+  transform: none !important;
+  text-align: left !important;
   white-space: normal !important;
 }
 </style>
@@ -915,23 +944,23 @@ Table&nbsp;2: Trade Salience
 </figcaption>
 <div aria-describedby="tbl-trade-salience-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mpbtdvswlz" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mpbtdvswlz table {
+<div id="yvvzmkovge" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yvvzmkovge table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mpbtdvswlz thead, #mpbtdvswlz tbody, #mpbtdvswlz tfoot, #mpbtdvswlz tr, #mpbtdvswlz td, #mpbtdvswlz th {
+#yvvzmkovge thead, #yvvzmkovge tbody, #yvvzmkovge tfoot, #yvvzmkovge tr, #yvvzmkovge td, #yvvzmkovge th {
   border-style: none;
 }
 
-#mpbtdvswlz p {
+#yvvzmkovge p {
   margin: 0;
   padding: 0;
 }
 
-#mpbtdvswlz .gt_table {
+#yvvzmkovge .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -957,12 +986,12 @@ Table&nbsp;2: Trade Salience
   border-left-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_caption {
+#yvvzmkovge .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mpbtdvswlz .gt_title {
+#yvvzmkovge .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -974,7 +1003,7 @@ Table&nbsp;2: Trade Salience
   border-bottom-width: 0;
 }
 
-#mpbtdvswlz .gt_subtitle {
+#yvvzmkovge .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -986,7 +1015,7 @@ Table&nbsp;2: Trade Salience
   border-top-width: 0;
 }
 
-#mpbtdvswlz .gt_heading {
+#yvvzmkovge .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -998,13 +1027,13 @@ Table&nbsp;2: Trade Salience
   border-right-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_bottom_border {
+#yvvzmkovge .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_col_headings {
+#yvvzmkovge .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1019,7 +1048,7 @@ Table&nbsp;2: Trade Salience
   border-right-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_col_heading {
+#yvvzmkovge .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1039,7 +1068,7 @@ Table&nbsp;2: Trade Salience
   overflow-x: hidden;
 }
 
-#mpbtdvswlz .gt_column_spanner_outer {
+#yvvzmkovge .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1051,15 +1080,15 @@ Table&nbsp;2: Trade Salience
   padding-right: 4px;
 }
 
-#mpbtdvswlz .gt_column_spanner_outer:first-child {
+#yvvzmkovge .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mpbtdvswlz .gt_column_spanner_outer:last-child {
+#yvvzmkovge .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mpbtdvswlz .gt_column_spanner {
+#yvvzmkovge .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1071,11 +1100,11 @@ Table&nbsp;2: Trade Salience
   width: 100%;
 }
 
-#mpbtdvswlz .gt_spanner_row {
+#yvvzmkovge .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mpbtdvswlz .gt_group_heading {
+#yvvzmkovge .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1101,7 +1130,7 @@ Table&nbsp;2: Trade Salience
   text-align: left;
 }
 
-#mpbtdvswlz .gt_empty_group_heading {
+#yvvzmkovge .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1116,15 +1145,15 @@ Table&nbsp;2: Trade Salience
   vertical-align: middle;
 }
 
-#mpbtdvswlz .gt_from_md > :first-child {
+#yvvzmkovge .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mpbtdvswlz .gt_from_md > :last-child {
+#yvvzmkovge .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mpbtdvswlz .gt_row {
+#yvvzmkovge .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1143,7 +1172,7 @@ Table&nbsp;2: Trade Salience
   overflow-x: hidden;
 }
 
-#mpbtdvswlz .gt_stub {
+#yvvzmkovge .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1156,7 +1185,7 @@ Table&nbsp;2: Trade Salience
   padding-right: 5px;
 }
 
-#mpbtdvswlz .gt_stub_row_group {
+#yvvzmkovge .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1170,15 +1199,15 @@ Table&nbsp;2: Trade Salience
   vertical-align: top;
 }
 
-#mpbtdvswlz .gt_row_group_first td {
+#yvvzmkovge .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mpbtdvswlz .gt_row_group_first th {
+#yvvzmkovge .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mpbtdvswlz .gt_summary_row {
+#yvvzmkovge .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1188,16 +1217,16 @@ Table&nbsp;2: Trade Salience
   padding-right: 5px;
 }
 
-#mpbtdvswlz .gt_first_summary_row {
+#yvvzmkovge .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_first_summary_row.thick {
+#yvvzmkovge .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mpbtdvswlz .gt_last_summary_row {
+#yvvzmkovge .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1207,7 +1236,7 @@ Table&nbsp;2: Trade Salience
   border-bottom-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_grand_summary_row {
+#yvvzmkovge .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1217,7 +1246,7 @@ Table&nbsp;2: Trade Salience
   padding-right: 5px;
 }
 
-#mpbtdvswlz .gt_first_grand_summary_row {
+#yvvzmkovge .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1227,7 +1256,7 @@ Table&nbsp;2: Trade Salience
   border-top-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_last_grand_summary_row_top {
+#yvvzmkovge .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1237,11 +1266,11 @@ Table&nbsp;2: Trade Salience
   border-bottom-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_striped {
+#yvvzmkovge .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mpbtdvswlz .gt_table_body {
+#yvvzmkovge .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1250,7 +1279,7 @@ Table&nbsp;2: Trade Salience
   border-bottom-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_footnotes {
+#yvvzmkovge .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1264,7 +1293,7 @@ Table&nbsp;2: Trade Salience
   border-right-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_footnote {
+#yvvzmkovge .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1273,7 +1302,7 @@ Table&nbsp;2: Trade Salience
   padding-right: 5px;
 }
 
-#mpbtdvswlz .gt_sourcenotes {
+#yvvzmkovge .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1287,7 +1316,7 @@ Table&nbsp;2: Trade Salience
   border-right-color: #D3D3D3;
 }
 
-#mpbtdvswlz .gt_sourcenote {
+#yvvzmkovge .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1295,72 +1324,72 @@ Table&nbsp;2: Trade Salience
   padding-right: 5px;
 }
 
-#mpbtdvswlz .gt_left {
+#yvvzmkovge .gt_left {
   text-align: left;
 }
 
-#mpbtdvswlz .gt_center {
+#yvvzmkovge .gt_center {
   text-align: center;
 }
 
-#mpbtdvswlz .gt_right {
+#yvvzmkovge .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mpbtdvswlz .gt_font_normal {
+#yvvzmkovge .gt_font_normal {
   font-weight: normal;
 }
 
-#mpbtdvswlz .gt_font_bold {
+#yvvzmkovge .gt_font_bold {
   font-weight: bold;
 }
 
-#mpbtdvswlz .gt_font_italic {
+#yvvzmkovge .gt_font_italic {
   font-style: italic;
 }
 
-#mpbtdvswlz .gt_super {
+#yvvzmkovge .gt_super {
   font-size: 65%;
 }
 
-#mpbtdvswlz .gt_footnote_marks {
+#yvvzmkovge .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mpbtdvswlz .gt_asterisk {
+#yvvzmkovge .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mpbtdvswlz .gt_indent_1 {
+#yvvzmkovge .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mpbtdvswlz .gt_indent_2 {
+#yvvzmkovge .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mpbtdvswlz .gt_indent_3 {
+#yvvzmkovge .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mpbtdvswlz .gt_indent_4 {
+#yvvzmkovge .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mpbtdvswlz .gt_indent_5 {
+#yvvzmkovge .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mpbtdvswlz .katex-display {
+#yvvzmkovge .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mpbtdvswlz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yvvzmkovge div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1368,7 +1397,7 @@ Table&nbsp;2: Trade Salience
 <div class="gt_heading gt_title gt_font_normal" style="text-size:bigger;"><div style="text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 28px; font-weight: bold; color: #222222;">Trade Salience with China and the USA</div></div>
 <div class="gt_heading gt_subtitle "><div style="text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 22px; color: #222222; margin-top: 6px;">Salience is measured as the sum of exports and imports relative to GDP, 2025</div></div>
 </div>
-<div id="mpbtdvswlz" class="reactable html-widget" style="width:auto;height:auto;"></div>
+<div id="yvvzmkovge" class="reactable html-widget" style="width:auto;height:auto;"></div>
 <div style="font-family:system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;border-top-style:solid;border-top-width:2px;border-top-color:#D3D3D3;border-bottom-style:solid;border-bottom-width:2px;border-bottom-color:#D3D3D3;padding-top:6px;padding-bottom:6px;padding-left:10px;padding-right:10px;">
 <div>
 <div class="gt_sourcenotes">
@@ -1379,7 +1408,7 @@ Table&nbsp;2: Trade Salience
 </div>
 <div></div>
 </div>
-<script type="application/json" data-for="mpbtdvswlz">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"country":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba"],"salience_chn":[0.187773316545268,0.144392791920915,0.144290678396664,0.110720291861176,0.0985121475063685,0.0877662405950531,0.0826548681981509,0.0785905782766859,0.0768056464801757,0.070706045120167,0.0658128011472357,0.055519407876963,0.0505201107854495,0.0493481991325638,0.0459565607533059,0.0450117975843003,0.0404885383022708,0.0243793044971071,0.0124366786180043],"salience_usa":[0.0960687657443944,0.0696891023168474,0.0376926468581284,0.123149511072851,0.185355272118341,0.179437468527674,0.445389433333008,0.185021015335268,0.0380179157710104,0.0588653827644249,0.0140342318461262,0.0274788973608555,0.144300158535218,0.195064858154661,0.0678773117475015,0.127473671293325,0.0216508372642697,0.0293181369980522,0.00182748667002012],"salience_gap":[0.0917045508008735,0.0747036896040676,0.106598031538535,-0.0124292192116755,-0.0868431246119727,-0.0916712279326208,-0.362734565134857,-0.106430437058582,0.0387877307091653,0.0118406623557421,0.0517785693011096,0.0280405105161075,-0.0937800477497689,-0.145716659022097,-0.0219207509941956,-0.0824618737090245,0.0188377010380011,-0.00493883250094514,0.0106091919479842]},"columns":[{"id":"country","name":"Country","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba*"],"html":true,"align":"left"},{"id":"salience_chn","name":"China","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.188","0.144","0.144","0.111","0.099","0.088","0.083","0.079","0.077","0.071","0.066","0.056","0.051","0.049","0.046","0.045","0.040","0.024","0.012"],"html":true,"align":"center"},{"id":"salience_usa","name":"USA","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.096","0.070","0.038","0.123","0.185","0.179","0.445","0.185","0.038","0.059","0.014","0.027","0.144","0.195","0.068","0.127","0.022","0.029","0.002"],"html":true,"align":"center"},{"id":"salience_gap","name":"<span data-qmd-base64=\"R2FwPGJyPihDaGluYSDiiJIgVVNBKQ==\"><span class='gt_from_md'>Gap<br>(China − USA)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.092","0.075","0.107","−0.012","−0.087","−0.092","−0.363","−0.106","0.039","0.012","0.052","0.028","−0.094","−0.146","−0.022","−0.082","0.019","−0.005","0.011"],"html":true,"align":"center"}],"pagination":false,"defaultPageSize":10,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":false,"showPageInfo":true,"minRows":1,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"mpbtdvswlz","dataKey":"f1f68ad5661c1fed48618e68af502c27"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style"],"jsHooks":[]}</script>
+<script type="application/json" data-for="yvvzmkovge">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"country":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba"],"salience_chn":[0.187773316545268,0.144392791920915,0.144290678396664,0.110720291861176,0.0985121475063685,0.0877662405950531,0.0826548681981509,0.0785905782766859,0.0768056464801757,0.070706045120167,0.0658128011472357,0.055519407876963,0.0505201107854495,0.0493481991325638,0.0459565607533059,0.0450117975843003,0.0404885383022708,0.0243793044971071,0.0124366786180043],"salience_usa":[0.0960687657443944,0.0696891023168474,0.0376926468581284,0.123149511072851,0.185355272118341,0.179437468527674,0.445389433333008,0.185021015335268,0.0380179157710104,0.0588653827644249,0.0140342318461262,0.0274788973608555,0.144300158535218,0.195064858154661,0.0678773117475015,0.127473671293325,0.0216508372642697,0.0293181369980522,0.00182748667002012],"salience_gap":[0.0917045508008735,0.0747036896040676,0.106598031538535,-0.0124292192116755,-0.0868431246119727,-0.0916712279326208,-0.362734565134857,-0.106430437058582,0.0387877307091653,0.0118406623557421,0.0517785693011096,0.0280405105161075,-0.0937800477497689,-0.145716659022097,-0.0219207509941956,-0.0824618737090245,0.0188377010380011,-0.00493883250094514,0.0106091919479842]},"columns":[{"id":"country","name":"Country","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["Chile","Peru","Paraguay","Ecuador","El Salvador","Nicaragua","Mexico","Honduras","Brazil","Venezuela","Bolivia","Uruguay","Dominican Republic","Costa Rica","Colombia","Guatemala","Argentina","Panama","Cuba*"],"html":true,"align":"left"},{"id":"salience_chn","name":"China","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.188","0.144","0.144","0.111","0.099","0.088","0.083","0.079","0.077","0.071","0.066","0.056","0.051","0.049","0.046","0.045","0.040","0.024","0.012"],"html":true,"align":"center"},{"id":"salience_usa","name":"USA","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.096","0.070","0.038","0.123","0.185","0.179","0.445","0.185","0.038","0.059","0.014","0.027","0.144","0.195","0.068","0.127","0.022","0.029","0.002"],"html":true,"align":"center"},{"id":"salience_gap","name":"<span data-qmd-base64=\"R2FwPGJyPihDaGluYSDiiJIgVVNBKQ==\"><span class='gt_from_md'>Gap<br>(China − USA)<\/span><\/span>","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\nif (colInfo.id === 'salience_chn' & rowIndex === 1) {\n  return { backgroundColor: '#B2182B', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 2) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 3) {\n  return { backgroundColor: '#CD5D5A', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 4) {\n  return { backgroundColor: '#DF8781', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 5) {\n  return { backgroundColor: '#E59690', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 6) {\n  return { backgroundColor: '#E9A39D', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 7) {\n  return { backgroundColor: '#EBA9A3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 8) {\n  return { backgroundColor: '#EDAEA8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 9) {\n  return { backgroundColor: '#EDB0AB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 10) {\n  return { backgroundColor: '#F0B8B2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 11) {\n  return { backgroundColor: '#F1BEB9', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 12) {\n  return { backgroundColor: '#F5CAC6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 13) {\n  return { backgroundColor: '#F6D0CC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 14) {\n  return { backgroundColor: '#F7D2CE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 15) {\n  return { backgroundColor: '#F8D6D2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 16) {\n  return { backgroundColor: '#F8D7D4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 17) {\n  return { backgroundColor: '#F9DCDA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 18) {\n  return { backgroundColor: '#FDF0EF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_chn' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 1) {\n  return { backgroundColor: '#D5DCED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 2) {\n  return { backgroundColor: '#E1E6F2', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 3) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 4) {\n  return { backgroundColor: '#C9D2E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 5) {\n  return { backgroundColor: '#ADBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 6) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 8) {\n  return { backgroundColor: '#AEBCDD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 9) {\n  return { backgroundColor: '#EFF2F8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 10) {\n  return { backgroundColor: '#E6EAF4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 11) {\n  return { backgroundColor: '#FAFAFD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 12) {\n  return { backgroundColor: '#F4F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 13) {\n  return { backgroundColor: '#C0CBE4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 14) {\n  return { backgroundColor: '#A9B9DB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 15) {\n  return { backgroundColor: '#E2E6F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 16) {\n  return { backgroundColor: '#C7D1E8', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 17) {\n  return { backgroundColor: '#F6F8FB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 18) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_usa' & rowIndex === 19) {\n  return { backgroundColor: '#FFFFFF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 1) {\n  return { backgroundColor: '#F4C9C4', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 2) {\n  return { backgroundColor: '#F7D3CF', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 3) {\n  return { backgroundColor: '#F2C0BB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 4) {\n  return { backgroundColor: '#F8F9FC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 5) {\n  return { backgroundColor: '#D0D8EB', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 6) {\n  return { backgroundColor: '#CDD6EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 7) {\n  return { backgroundColor: '#2166AC', color: '#FFFFFF' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 8) {\n  return { backgroundColor: '#C5CFE7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 9) {\n  return { backgroundColor: '#FBE8E6', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 10) {\n  return { backgroundColor: '#FEF8F7', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 11) {\n  return { backgroundColor: '#FAE0DD', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 12) {\n  return { backgroundColor: '#FCEEED', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 13) {\n  return { backgroundColor: '#CCD5EA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 14) {\n  return { backgroundColor: '#B0BEDE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 15) {\n  return { backgroundColor: '#F3F5FA', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 16) {\n  return { backgroundColor: '#D2DAEC', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 17) {\n  return { backgroundColor: '#FDF4F3', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 18) {\n  return { backgroundColor: '#FCFDFE', color: '#000000' }\n}\n\nif (colInfo.id === 'salience_gap' & rowIndex === 19) {\n  return { backgroundColor: '#FEF9F8', color: '#000000' }\n}\n\n}","cell":["0.092","0.075","0.107","−0.012","−0.087","−0.092","−0.363","−0.106","0.039","0.012","0.052","0.028","−0.094","−0.146","−0.022","−0.082","0.019","−0.005","0.011"],"html":true,"align":"center"}],"pagination":false,"defaultPageSize":10,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":false,"showPageInfo":true,"minRows":1,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"yvvzmkovge","dataKey":"f1f68ad5661c1fed48618e68af502c27"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style"],"jsHooks":[]}</script>
 </div>
 </div>
 </div>
