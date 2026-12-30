@@ -617,7 +617,7 @@ p_mercosur <- ggplot(bar_data, aes(y = country, x = value / 1e9, fill = partner)
     expand = expansion(mult = c(0, 0.18))
   ) +
   coord_cartesian(clip = "off") +
-  labs(
+  labs(y ldentr
     title = "L'UE face à la Chine et aux États-Unis en Amérique du Sud",
     subtitle = "Pays du Mercosur, 2025. Exportations et importations (hors services)",
     x = "Milliards de dollars US",
@@ -1070,3 +1070,287 @@ walk2(names(cri_sankeys), cri_sankeys, \(nm, p) {
 
 # plot_trade_sankey("BRA", "USA", 2024, n = 6)   # fewer categories on each side
 # plot_trade_sankey("CHL", "EU27", n = 5)        # the EU is summed from its members
+
+# ---- South America: Trump alignment map with on-map trade bars ----
+# Alignment follows The Economist graphic dated November 2026. Edit the table to
+# re-classify a country; the map picks it up directly.
+sa_align <- tribble(
+  ~iso,  ~country,      ~alignment,
+  "ARG", "Argentina",   "Aligned",
+  "BOL", "Bolivia",     "Aligned",
+  "BRA", "Brazil",      "Opposed/critical",
+  "CHL", "Chile",       "Aligned",
+  "COL", "Colombia",    "Aligned",
+  "ECU", "Ecuador",     "Aligned",
+  "GUY", "Guyana",      "Aligned",
+  "PRY", "Paraguay",    "Aligned",
+  "PER", "Peru",        "Aligned",
+  "SUR", "Suriname",    "Neutral",
+  "URY", "Uruguay",     "Neutral",
+  "VEN", "Venezuela",   "Aligned"
+)
+
+align_cols <- c(
+  "Aligned"          = "#1F5FA8",
+  "Neutral"          = "#F8D69B",
+  "Opposed/critical" = "#6E6E6E"
+)
+china_red <- "#E6392E"
+bar_grey  <- "#B4B4B4"
+map_bg    <- "#F5F4F0"
+
+# Bottom-left corner of each mini chart, in degrees of lon/lat: Pacific side for
+# the western countries, Atlantic side for the rest.
+sa_inset_pos <- tribble(
+  ~iso, ~ox,     ~oy,
+  "COL", -89.0,   8.0,
+  "ECU", -92.0, -10.0,
+  "PER", -92.0, -18.5,
+  "BOL", -92.0, -24.0,
+  "CHL", -84.0, -34.5,
+  "BRA", -33.0,  -12.0,
+  "PRY", -55.0, -21.4,
+  "URY", -52.0, -38.5,
+  "ARG", -63.0, -47.0
+)
+
+# Where each country name sits on the map; a dotted line runs from the name to
+# the country's mini chart.
+sa_label_pos <- tribble(
+  ~iso,  ~lx,    ~ly,
+  "COL", -73.0,   3.0,
+  "ECU", -93.5,  -0.5,
+  "PER", -74.0, -10.5,
+  "BOL", -64.5, -17.0,
+  "BRA", -52.0, -11.0,
+  # Paraguay's name sits on Brazil with a pointer to the country
+  "PRY", -49.5, -18.5,
+  "CHL", -77.8, -29.4,
+  "ARG", -64.5, -37.5,
+  "URY", -47.6, -35.4
+)
+
+# Names that sit on the dark fill get white text, the rest dark text
+sa_white_labels <- c("VEN", "COL", "PER", "BOL", "BRA", "ARG", "PRY")
+
+# Countries with no mini chart, labelled on their own. txt_col follows the fill
+# under the name: white on the dark "Aligned" blue, dark on the empty sea.
+sa_plain_labels <- tribble(
+  ~country,     ~ax,   ~ay,  ~lx,   ~ly,  ~txt_col,  ~hj,
+  "Venezuela", -66.3,  8.2, -66.3,  8.2, "white",    0.5,
+  # Suriname's name starts right of its vertical leader, clear of Guyana's line
+  "Suriname",  -55.6,  4.8, -53.5,  8.4, "#1A1A1A",  0.5,
+  "Guyana",    -59.1,  5.6, -58.4, 12.6, "#1A1A1A",  0.5
+)
+
+# top_trading_partners(): exports + imports with the n largest partners in the
+# latest year a country reports. Same cleaning as plot_top_partners().
+top_trading_partners <- function(iso, n = 3, start_year = 2000, end_year = 2025) {
+  raw <- get_partner_trade(toupper(iso), start_year, end_year)
+  d <- raw |>
+    mutate(partner_desc = if_else(partner_desc == "Other Asia, nes", "Taiwan", partner_desc)) |>
+    filter(!is.na(period), partner_iso != reporter_iso,
+           !partner_desc %in% c("World", "Free Zones"),
+           !str_detect(partner_desc, ", nes$")) |>
+    mutate(year = as.integer(period),
+           partner = if_else(partner_iso %in% eu27, "EU27", partner_desc)) |>
+    summarise(value = sum(primary_value, na.rm = TRUE), .by = c(year, partner))
+
+  latest <- max(d$year)
+  d |>
+    filter(year == latest) |>
+    slice_max(value, n = n) |>
+    mutate(iso = toupper(iso), year = latest)
+}
+
+# plot_sa_alignment(): map of South America coloured by alignment. With bars = TRUE
+# each country's top 3 partners are drawn as a small column chart beside it, with
+# China highlighted in red and the value in USD billions above each bar.
+plot_sa_alignment <- function(bars = TRUE) {
+  map_sf <- rnaturalearth::ne_countries(scale = "medium", continent = "South America",
+                                        returnclass = "sf") |>
+    filter(iso_a3 != "FLK") |>
+    select(iso_a3, geometry) |>
+    left_join(mutate(sa_align, alignment = factor(alignment, levels = names(align_cols))),
+              by = c("iso_a3" = "iso"))
+
+  # French Guiana is part of France in Natural Earth; cut it out and show it
+  # unlabelled in light grey so the northern coast looks complete.
+  french_guiana <- st_crop(
+    rnaturalearth::ne_countries(scale = "medium", country = "France", returnclass = "sf")[, "geometry"],
+    st_bbox(c(xmin = -55.5, xmax = -50, ymin = 1.5, ymax = 6.5), crs = 4326)
+  ) |>
+    filter(!st_is_empty(geometry))
+
+  p <- ggplot() +
+    geom_sf(data = map_sf, aes(fill = alignment), colour = "white", linewidth = 0.3) +
+    geom_sf(data = french_guiana, fill = "#D9D6CF", colour = "white", linewidth = 0.3) +
+    # Leaders for the names placed away from their country stop a little
+    # short of the text, so they never touch the letters
+    geom_segment(data = filter(sa_plain_labels, ay != ly),
+                 aes(x = ax, y = ay, xend = ax, yend = ly - 1.7),
+                 colour = "#4D4D4D", linewidth = 0.35) +
+    geom_point(data = filter(sa_plain_labels, ay != ly), aes(ax, ay),
+               colour = "#4D4D4D", size = 1.2) +
+    geom_text(data = sa_plain_labels, aes(lx, ly, label = country, colour = txt_col, hjust = hj),
+              size = 9, fontface = "bold") +
+    # Lollipop from Paraguay's name to Asunción
+    geom_segment(aes(x = -58.4, y = -23.4, xend = -57.65, yend = -25.3),
+                 colour = "#4D4D4D", linewidth = 0.35) +
+    geom_point(aes(-57.65, -25.3), colour = "#4D4D4D", size = 1.2) +
+    # Lollipop from Uruguay's name to the country itself
+    geom_segment(aes(x = -53.4, y = -33.5, xend = -55.9, yend = -32.9),
+                 colour = "#4D4D4D", linewidth = 0.35) +
+    geom_point(aes(-55.9, -32.9), colour = "#4D4D4D", size = 1.2)
+
+  if (bars) {
+    # Chart geometry in degrees: bar width, gap between bars, tallest bar height
+    # Wider gaps than bar width leave room for the numbers above the bars
+    bw <- 2.8; bgap <- 0.9; H <- 10.5
+
+    bar_dat <- map(sa_inset_pos$iso, \(iso) top_trading_partners(iso, n = 3)) |>
+      list_rbind() |>
+      group_by(iso) |>
+      mutate(rank = row_number()) |>
+      ungroup() |>
+      # One scale for every inset: divide by the global maximum, not by each
+      # country's own, so bar heights compare across the map
+      mutate(share = value / max(value)) |>
+      left_join(sa_inset_pos, by = "iso") |>
+      mutate(
+        xmin = ox + (rank - 1) * (bw + bgap),
+        xmax = xmin + bw,
+        ymax = oy + share * H,
+        val_lab = round(value / 1e9),
+        # Short codes let the partner labels stand horizontally under the bars
+        p_code = coalesce(
+          countrycode::countrycode(partner, "country.name", "iso3c",
+                                   custom_match = c(EU27 = "EU")),
+          partner
+        ),
+        bar_col = if_else(partner == "China", china_red, bar_grey)
+      )
+
+    heads <- sa_inset_pos |>
+      left_join(sa_label_pos, by = "iso") |>
+      left_join(sa_align, by = "iso") |>
+      mutate(txt_col = if_else(iso %in% sa_white_labels, "white", "#1A1A1A"),
+             box_w = 3 * bw + 2 * bgap,
+             # Leader runs from the name to the nearest point of the chart box,
+             # so it stays as short as the layout allows
+             xend = if_else(lx < ox, ox, ox + box_w),
+             yend = pmax(oy, pmin(ly, oy + H)),
+             # start the line just clear of the country name, like a lollipop stick
+             xstart = lx + if_else(xend < lx, -1.3, 1.3))
+
+    p <- p +
+      geom_text(data = heads, aes(lx, ly, label = country, colour = txt_col),
+                size = 9, fontface = "bold") +
+      geom_rect(data = bar_dat, aes(xmin = xmin, xmax = xmax, ymin = oy, ymax = ymax),
+                fill = bar_dat$bar_col, colour = NA) +
+      geom_text(data = bar_dat, aes((xmin + xmax) / 2, ymax + 0.2, label = val_lab),
+                vjust = 0, size = 5.2, fontface = "bold", colour = "#1A1A1A") +
+      geom_text(data = bar_dat, aes((xmin + xmax) / 2, oy - 0.35, label = p_code),
+                vjust = 1, size = 4.6, colour = "#404040")
+  } else {
+    # Without charts the countries still need their names
+    p <- p +
+      geom_text(data = left_join(sa_label_pos, sa_align, by = "iso") |>
+                  mutate(txt_col = if_else(iso %in% sa_white_labels, "white", "#1A1A1A")),
+                aes(lx, ly, label = country, colour = txt_col),
+                size = 9, fontface = "bold")
+  }
+
+  p +
+    scale_colour_identity() +
+    scale_fill_manual(values = align_cols, name = NULL, na.value = map_bg) +
+    coord_sf(crs = 4326, xlim = c(-99, -18), ylim = c(-58, 20.5), expand = FALSE) +
+    labs(
+      title = "Political alignment with Donald Trump",
+      # The trade claim only makes sense on the version that carries the charts
+      subtitle = if (bars) {
+        "Economic displacement by <b style='color:#E6392E'>China</b> (imports + exports in USD billions, 2025)"
+      } else {
+        "Fill = alignment with the US (The Economist, Nov 2026)"
+      },
+      caption = "Source: UN Comtrade \u00b7 Map by Philippe Decker"
+    ) +
+    theme_void(base_size = 15) +
+    theme(
+      legend.position = "top",
+      legend.direction = "horizontal",
+      # Push the legend down so it clears the subtitle
+      legend.margin = margin(6, 0, 0, 0),
+      legend.text = element_text(size = 16),
+      legend.key.size = unit(0.6, "cm"),
+      plot.title.position = "plot",
+      plot.title = element_text(face = "bold", hjust = 0, size = 46, margin = margin(6, 0, 4, 8)),
+      plot.subtitle = ggtext::element_markdown(hjust = 0, size = 26, colour = "grey30", margin = margin(0, 0, 0, 8)),
+      plot.caption = element_text(colour = "grey40", hjust = 1, size = 11),
+      plot.caption.position = "plot",
+      plot.background = element_rect(fill = map_bg, colour = NA),
+      panel.background = element_rect(fill = map_bg, colour = NA),
+      plot.margin = margin(10, 10, 10, 10)
+    )
+}
+
+# Per-facet ordering helpers (as in tidytext::reorder_within) so the bars are
+# sorted by size inside every country panel rather than globally.
+sa_reorder_within <- function(x, by, within, fun = sum, sep = "___") {
+  stats::reorder(paste(x, within, sep = sep), by, FUN = fun)
+}
+sa_scale_y_reordered <- function(sep = "___") {
+  scale_y_discrete(labels = \(x) sub(paste0(sep, ".*$"), "", x))
+}
+
+# plot_sa_top3_partners(): the same data as small-multiple bar charts, for a
+# larger, easier-to-read version of the trade side. Same colours as the map.
+plot_sa_top3_partners <- function(countries = c("BRA", "ARG", "COL", "CHL", "PER", "ECU", "BOL", "PRY"),
+                                  n = 3, ncol = 4) {
+  bars <- map(countries, top_trading_partners, n = n) |>
+    list_rbind() |>
+    mutate(panel = paste0(countrycode::countrycode(iso, "iso3c", "country.name"), " ", year),
+           y = sa_reorder_within(as.character(partner), value, iso),
+           bar_col = if_else(partner == "China", china_red, bar_grey))
+
+  ggplot(bars, aes(value / 1e9, y)) +
+    geom_col(width = 0.65, fill = bars$bar_col) +
+    geom_text(aes(label = scales::label_number(accuracy = 1)(value / 1e9)),
+              hjust = -0.15, size = 3.4, colour = "#222222", fontface = "bold") +
+    facet_wrap(vars(panel), ncol = ncol, scales = "free") +
+    sa_scale_y_reordered() +
+    scale_x_continuous(expand = expansion(mult = c(0.02, 0.3)), labels = scales::label_number()) +
+    labs(title = paste0("Top ", n, " trading partners"),
+         subtitle = "Exports + imports in the latest year with data, USD billions",
+         x = "USD billions", y = NULL, caption = "Source: UN Comtrade") +
+    theme_minimal(base_size = 13) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major.y = element_blank(),
+      plot.title.position = "plot",
+      plot.title = element_text(face = "bold"),
+      plot.subtitle = element_text(colour = "grey35"),
+      axis.text.y = element_text(face = "bold", size = 9.5),
+      strip.text = element_text(face = "bold", hjust = 0, size = 10),
+      plot.caption = element_text(colour = "grey40"),
+      plot.background = element_rect(fill = map_bg, colour = NA)
+    )
+}
+
+# 1. Map with the mini column charts drawn on it
+p_sa_map <- plot_sa_alignment()
+ggsave(file.path("export", "sa_alignment_2026.png"), p_sa_map,
+       width = 1400 / 72, height = 1200 / 72, dpi = 120, bg = map_bg)
+
+# 2. Plain map, no trade bars
+p_sa_map_plain <- plot_sa_alignment(bars = FALSE)
+ggsave(file.path("export", "sa_alignment_2026_plain.png"), p_sa_map_plain,
+       width = 1000 / 72, height = 1000 / 72, dpi = 120, bg = map_bg)
+
+# 3. The trade side on its own, at a readable size
+p_sa_bars <- plot_sa_top3_partners()
+ggsave(file.path("export", "sa_top3_partners.png"), p_sa_bars,
+       width = 1000 / 72, height = 520 / 72, dpi = 100, bg = map_bg)
+
+# plot_sa_top3_partners(c("BRA", "ARG", "URY", "PRY"), ncol = 2)   # pick your own countries
+# Move a mini chart by editing its ox/oy in sa_inset_pos, and its name in sa_label_pos.
