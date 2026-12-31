@@ -1076,24 +1076,24 @@ walk2(names(cri_sankeys), cri_sankeys, \(nm, p) {
 # re-classify a country; the map picks it up directly.
 sa_align <- tribble(
   ~iso,  ~country,      ~alignment,
-  "ARG", "Argentina",   "Aligned",
-  "BOL", "Bolivia",     "Aligned",
-  "BRA", "Brazil",      "Opposed/critical",
-  "CHL", "Chile",       "Aligned",
-  "COL", "Colombia",    "Aligned",
-  "ECU", "Ecuador",     "Aligned",
-  "GUY", "Guyana",      "Aligned",
-  "PRY", "Paraguay",    "Aligned",
-  "PER", "Peru",        "Aligned",
-  "SUR", "Suriname",    "Neutral",
-  "URY", "Uruguay",     "Neutral",
-  "VEN", "Venezuela",   "Aligned"
+  "ARG", "Argentine",   "Align\u00e9",
+  "BOL", "Bolivie",     "Align\u00e9",
+  "BRA", "Br\u00e9sil",      "Oppos\u00e9/critique",
+  "CHL", "Chili",       "Align\u00e9",
+  "COL", "Colombie",    "Align\u00e9",
+  "ECU", "\u00c9quateur",     "Align\u00e9",
+  "GUY", "Guyana",      "Align\u00e9",
+  "PRY", "Paraguay",    "Align\u00e9",
+  "PER", "P\u00e9rou",        "Align\u00e9",
+  "SUR", "Suriname",    "Neutre",
+  "URY", "Uruguay",     "Neutre",
+  "VEN", "Venezuela",   "Align\u00e9"
 )
 
 align_cols <- c(
-  "Aligned"          = "#1F5FA8",
-  "Neutral"          = "#F8D69B",
-  "Opposed/critical" = "#6E6E6E"
+  "Align\u00e9"           = "#1F5FA8",
+  "Neutre"           = "#F8D69B",
+  "Oppos\u00e9/critique" = "#6E6E6E"
 )
 china_red <- "#E6392E"
 bar_grey  <- "#B4B4B4"
@@ -1104,9 +1104,9 @@ map_bg    <- "#F5F4F0"
 sa_inset_pos <- tribble(
   ~iso, ~ox,     ~oy,
   "COL", -89.0,   8.0,
-  "ECU", -92.0, -10.0,
-  "PER", -92.0, -18.5,
-  "BOL", -92.0, -24.0,
+  "ECU", -92.0,  -6.0,
+  "PER", -89.0, -15.0,
+  "BOL", -86.5, -21.0,
   "CHL", -84.0, -34.5,
   "BRA", -33.0,  -12.0,
   "PRY", -55.0, -21.4,
@@ -1118,9 +1118,9 @@ sa_inset_pos <- tribble(
 # the country's mini chart.
 sa_label_pos <- tribble(
   ~iso,  ~lx,    ~ly,
-  "COL", -73.0,   3.0,
-  "ECU", -93.5,  -0.5,
-  "PER", -74.0, -10.5,
+  "COL", -72.8,   3.0,
+  "ECU", -87.3,  -2.5,
+  "PER", -74.0, -11.0,
   "BOL", -64.5, -17.0,
   "BRA", -52.0, -11.0,
   # Paraguay's name sits on Brazil with a pointer to the country
@@ -1194,14 +1194,24 @@ plot_sa_alignment <- function(bars = TRUE) {
                colour = "#4D4D4D", size = 1.2) +
     geom_text(data = sa_plain_labels, aes(lx, ly, label = country, colour = txt_col, hjust = hj),
               size = 9, fontface = "bold") +
-    # Lollipop from Paraguay's name to Asunción
-    geom_segment(aes(x = -58.4, y = -23.4, xend = -57.65, yend = -25.3),
+    # Curved lollipop from "\u00c9quateur" to Ecuador itself
+    geom_curve(aes(x = -84.6, y = -1.2, xend = -78.8, yend = -1.8),
+               curvature = -0.35, colour = "#4D4D4D", linewidth = 0.35,
+               arrow = NULL) +
+    geom_point(aes(-78.8, -1.8), colour = "#4D4D4D", size = 1.2) +
+    # Straight lollipop from Bolivia's chart to the country itself
+    geom_segment(aes(x = -75.5, y = -20.4, xend = -66.3, yend = -18.9),
                  colour = "#4D4D4D", linewidth = 0.35) +
-    geom_point(aes(-57.65, -25.3), colour = "#4D4D4D", size = 1.2) +
+    geom_point(aes(-66.3, -18.9), colour = "#4D4D4D", size = 1.2) +
+    # Curved lollipop from below Paraguay's chart down to Asunci\u00f3n
+    geom_curve(aes(x = -53.4, y = -23.4, xend = -56.6, yend = -24.9),
+               curvature = -0.35, colour = "#4D4D4D", linewidth = 0.35,
+               arrow = NULL) +
+    geom_point(aes(-56.6, -24.9), colour = "#4D4D4D", size = 1.2) +
     # Lollipop from Uruguay's name to the country itself
-    geom_segment(aes(x = -53.4, y = -33.5, xend = -55.9, yend = -32.9),
+    geom_segment(aes(x = -52.6, y = -34.6, xend = -55.2, yend = -32.9),
                  colour = "#4D4D4D", linewidth = 0.35) +
-    geom_point(aes(-55.9, -32.9), colour = "#4D4D4D", size = 1.2)
+    geom_point(aes(-55.2, -32.9), colour = "#4D4D4D", size = 1.2)
 
   if (bars) {
     # Chart geometry in degrees: bar width, gap between bars, tallest bar height
@@ -1264,29 +1274,26 @@ plot_sa_alignment <- function(bars = TRUE) {
   p +
     scale_colour_identity() +
     scale_fill_manual(values = align_cols, name = NULL, na.value = map_bg) +
-    coord_sf(crs = 4326, xlim = c(-99, -18), ylim = c(-58, 20.5), expand = FALSE) +
+    coord_sf(crs = 4326, xlim = c(-99, -18), ylim = c(-58, 16.5), expand = FALSE) +
     labs(
-      title = "Political alignment with Donald Trump",
+      title = "Alignement politique avec Donald Trump",
       # The trade claim only makes sense on the version that carries the charts
-      subtitle = if (bars) {
-        "Economic displacement by <b style='color:#E6392E'>China</b> (imports + exports in USD billions, 2025)"
-      } else {
-        "Fill = alignment with the US (The Economist, Nov 2026)"
-      },
-      caption = "Source: UN Comtrade \u00b7 Map by Philippe Decker"
+      subtitle = "La <b style='color:#E6392E'>Chine</b> parmi les deux premiers partenaires commerciaux de chaque pays<br>(importations + exportations, milliards de dollars, 2025)",
+      caption = "Source: UN Comtrade \u00b7 Carte: Philippe Decker"
     ) +
     theme_void(base_size = 15) +
     theme(
       legend.position = "top",
       legend.direction = "horizontal",
-      # Push the legend down so it clears the subtitle
-      legend.margin = margin(6, 0, 0, 0),
+      # More air above the legend, less below it so the map sits close
+      legend.margin = margin(34, 0, 0, 0),
+      legend.box.margin = margin(0, 0, -16, 0),
       legend.text = element_text(size = 16),
       legend.key.size = unit(0.6, "cm"),
       plot.title.position = "plot",
       plot.title = element_text(face = "bold", hjust = 0, size = 46, margin = margin(6, 0, 4, 8)),
       plot.subtitle = ggtext::element_markdown(hjust = 0, size = 26, colour = "grey30", margin = margin(0, 0, 0, 8)),
-      plot.caption = element_text(colour = "grey40", hjust = 1, size = 11),
+      plot.caption = element_text(colour = "grey40", hjust = 1, size = 18),
       plot.caption.position = "plot",
       plot.background = element_rect(fill = map_bg, colour = NA),
       panel.background = element_rect(fill = map_bg, colour = NA),
