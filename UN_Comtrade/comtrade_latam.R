@@ -1104,7 +1104,7 @@ map_bg    <- "#F5F4F0"
 sa_inset_pos <- tribble(
   ~iso, ~ox,     ~oy,
   "COL", -89.0,   8.0,
-  "ECU", -92.0,  -6.0,
+  "ECU", -92.6,  -6.0,
   "PER", -89.0, -15.0,
   "BOL", -86.5, -21.0,
   "CHL", -84.0, -34.5,
@@ -1281,8 +1281,20 @@ plot_sa_alignment <- function(bars = TRUE) {
       subtitle = "La <b style='color:#E6392E'>Chine</b> parmi les deux premiers partenaires commerciaux de chaque pays<br>(importations + exportations, milliards de dollars, 2025)",
       caption = "Source: UN Comtrade \u00b7 Carte: Philippe Decker"
     ) +
-    theme_void(base_size = 15) +
+    bbplot::bbc_style() +
     theme(
+      # BBC style is built for charts; drop the axes and gridlines a map
+      # doesn't need
+      axis.title = element_blank(),
+      axis.text = element_blank(),
+      axis.text.x = element_blank(),
+      axis.text.y = element_blank(),
+      # the graticule itself
+      panel.grid = element_blank(),
+      axis.ticks = element_blank(),
+      axis.line = element_blank(),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
       legend.position = "top",
       legend.direction = "horizontal",
       # More air above the legend, less below it so the map sits close
